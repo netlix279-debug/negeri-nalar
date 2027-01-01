@@ -33,6 +33,12 @@ Setiap petunjuk mengurangi kekuatan jurus 20%, dan jawaban dengan petunjuk tidak
 - Ramuan memulihkan 20 HP, harga 8 koin. Pedang 30 koin (+3 Attack). Perisai 25 koin (serangan musuh −2).
 - HP habis: Dara kembali ke api unggun dengan HP penuh. Level dan barang tetap.
 
+## Agar semua materi dikerjakan
+
+- Jurus yang baru dipakai terkunci sampai jurus lain dipakai. Hutan Angka hanya punya satu jurus, jadi tidak dikunci.
+- Penjaga wilayah (dan Raksasa Pecahan) baru bisa ditantang setelah setiap materinya dijawab benar beserta alasannya minimal 5 kali.
+- Kemajuan per materi ada di **Tas → Buku Kompetensi**.
+
 ## Agar soal tidak dilewati
 
 - Pilihan jawaban dan alasan baru bisa diketuk setelah waktu baca (1,2 sampai 5 detik, menurut panjang teks).

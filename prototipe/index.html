@@ -776,7 +776,7 @@ const JURUS={
 const KELOMPOK={dasar:['L1','L2','L3'],hutan:['M1'],pasar:['P1','P2','P3','P4'],alam:['I1','I2','I3','I4'],kata:['V1','V2','E1','E2'],nusa:['N1','N2','N3','N4']};
 const MUSUH={
  pecahan:{n:'Bayangan Pecahan',lemah:'M1',set:'hutan',hp:18,atk:4,xp:6,koin:4,v:2.1},
- raksasa:{n:'Raksasa Pecahan',lemah:'M1',set:'hutan',hp:44,atk:6,xp:14,koin:12,v:0,besar:1.7},
+ raksasa:{n:'Raksasa Pecahan',lemah:'M1',set:'hutan',jaga:['M1'],hp:44,atk:6,xp:14,koin:12,v:0,besar:1.7},
  opini:{n:'Gumpal Opini',lemah:'L2',hp:28,atk:5,xp:9,koin:6,v:1.7},
  rincian:{n:'Ngengat Rincian',lemah:'L1',hp:26,atk:5,xp:9,koin:6,v:2.6},
  loncat:{n:'Laba-laba Loncat Simpul',lemah:'L3',hp:32,atk:6,xp:11,koin:7,v:2.3},
@@ -1062,7 +1062,7 @@ const BATU=3;
 
 /* ================= Simpanan ================= */
 const KUNCI='negeri-nalar-rpg-v1';
-const baru=()=>({peta:'hutan',x:PETA.hutan.mulai[0],y:PETA.hutan.mulai[1],simpan:null,hp:AWAL.hp,xp:0,lv:1,koin:0,ramuan:1,pedang:0,perisai:0,batu:0,ambil:{},tebas:{},segel:{},halaman:{},jembatan:false,menang:0,menang4:0,menang5:0,survei:{},dibuka:{},tokoh:null,milik:{},pakai:{},laga:null,tunda:null,belajar:{},kenal:{},sesi:1,waktu:Date.now(),bukti:{},lencana:{},dicoba:{},ingatan:[],main:0,soal:0,benar:0,tanya:0,suara:true,aturan:null});
+const baru=()=>({peta:'hutan',x:PETA.hutan.mulai[0],y:PETA.hutan.mulai[1],simpan:null,hp:AWAL.hp,xp:0,lv:1,koin:0,ramuan:1,pedang:0,perisai:0,batu:0,ambil:{},tebas:{},segel:{},halaman:{},jembatan:false,menang:0,menang4:0,menang5:0,survei:{},dibuka:{},tokoh:null,milik:{},pakai:{},laga:null,tunda:null,belajar:{},jurusLalu:null,kenal:{},sesi:1,waktu:Date.now(),bukti:{},lencana:{},dicoba:{},ingatan:[],main:0,soal:0,benar:0,tanya:0,suara:true,aturan:null});
 let S=baru(),bisaSimpan=true,adaSimpanan=false;
 try{const d=JSON.parse(localStorage.getItem(KUNCI));if(d){S={...S,...d};adaSimpanan=true}localStorage.setItem(KUNCI+'-uji','1');localStorage.removeItem(KUNCI+'-uji')}catch{bisaSimpan=false}
 if(adaSimpanan&&Date.now()-S.waktu>JEDA_SESI){S.sesi++;S.dicoba={}}
@@ -1435,7 +1435,7 @@ async function pakai(a){
  if(a.j==='api'){S.hp=hpMaks();S.simpan={peta:S.peta,x:S.x,y:S.y};isiMusuh();kebal=1;bunyi.naik();percik(a.x,a.y-.4,'#ff9f59',14);kabar('HP pulih dan perjalanan tersimpan');simpan();return perbarui()}
  if(a.j==='jembatan'){if(S.batu<BATU)return kata('Jembatan patah',[`Tiang jembatan punya ${BATU} lubang. Kamu baru membawa ${S.batu} Batu Angka.`,'Batu Angka tersebar di hutan. Cari di jalan samping, di balik semak, dan di sarang monster.']);
   S.jembatan=true;guncang=.5;bunyi.naik();percik(a.x,a.y,'#7fe0e6',26);simpan();perbarui();return kata('Jembatan pulih',['Ketiga batu menyala dan papan jembatan tersambung lagi. Jalan ke Perpustakaan Kota terbuka.'])}
- if(a.j==='papan')return kata('Papan jalan',['Utara: Perpustakaan Kota. Hati-hati, jembatan patah.','Alun-alun selatan: gedung Kerajaan Nusantara, Taman Kata, dan Balai Cermin. Pintunya terbuka setelah kabut perpustakaan pergi.','Tips: tebas monster di peta untuk menyergapnya. Tekan Lari untuk menghindar.','Inti kabut monster hanya pecah oleh jurus yang dijawab benar.','Saat bertarung, ketuk tepat waktu: Tebas jadi lebih keras, dan serangan musuh bisa ditahan.']);
+ if(a.j==='papan')return kata('Papan jalan',['Utara: Perpustakaan Kota. Hati-hati, jembatan patah.','Alun-alun selatan: gedung Kerajaan Nusantara, Taman Kata, dan Balai Cermin. Pintunya terbuka setelah kabut perpustakaan pergi.','Tips: tebas monster di peta untuk menyergapnya. Tekan Lari untuk menghindar.','Inti kabut monster hanya pecah oleh jurus yang dijawab benar.','Jurus yang baru dipakai terkunci sampai jurus lain dipakai. Penjaga baru bisa ditantang setelah tiap materinya dijawab benar 5 kali.','Saat bertarung, ketuk tepat waktu: Tebas jadi lebih keras, dan serangan musuh bisa ditahan.']);
  if(a.j==='segel')return bukaSegel(a);
  if(a.j==='cermin')return cermin(a.id);
  if(a.j==='gapurabalai')return kata('Pintu Balai Cermin',['Pintu gedung ini tertutup kabut dari perpustakaan.','Kalahkan Penjaga Kutipan dulu, lalu kembali ke sini.']);
@@ -1497,15 +1497,21 @@ function jedakan(){
  const s=tombol(S.suara?'Matikan suara':'Nyalakan suara',()=>{S.suara=!S.suara;simpan();s.textContent=S.suara?'Matikan suara':'Nyalakan suara'},'sepi');
  $('jeda').replaceChildren(el('h2','','Permainan dijeda'),el('p','',bisaSimpan?'Kemajuanmu sudah disimpan. Boleh ditutup, lalu dilanjutkan nanti.':'Peramban ini tidak menyimpan kemajuan. Jangan tutup halaman ini.'),tombol('Lanjutkan',teruskan),s);$('jeda').hidden=false}
 function teruskan(){dijeda=false;lamaJeda+=performance.now()-mulaiJeda;kebal=Math.max(kebal,1.5);$('jeda').hidden=true}
+const WILAYAH=[['Hutan Angka','hutan','Raksasa Pecahan'],['Perpustakaan Kota','dasar','Penjaga Kutipan'],['Pasar Angka','pasar','Saudagar Kabut'],['Laboratorium Alam','alam','Profesor Kabut'],['Taman Kata','kata','Penyair Kabut'],['Kerajaan Nusantara','nusa','Raja Lupa']];
+function bukuKompetensi(){
+ const d=el('div','daftar');
+ for(const [nama,set,penjaga] of WILAYAH){d.append(el('h3','',nama));for(const k of KELOMPOK[set]){const e=el('div'),n=benarUntuk(k),b=el('div','bar'),i=el('i');i.style.width=Math.min(1,n/SYARAT)*100+'%';b.append(i);
+  e.append(el('b','',JURUS[k].n),document.createTextNode(` (${JURUS[k].k}): ${Math.min(SYARAT,n)} dari ${SYARAT} untuk menantang ${penjaga}.${S.lencana[k]?' Lencana diraih.':''}`),b);d.append(e)}}
+ buka(el('h2','','Buku Kompetensi'),el('p','','Yang dihitung: jawaban benar beserta alasannya. Lencana diraih jika terbukti tanpa petunjuk di dua sesi berbeda.'),d,tombol('Tutup',tutupBicara))}
 function tas(){
  if(mode!=='jelajah')return;
  const d=el('div','daftar');const bar=(p)=>{const b=el('div','bar'),i=el('i');i.style.width=p*100+'%';b.append(i);return b};
  const info=el('div','',`Level ${S.lv}. HP maksimal ${hpMaks()}. Attack ${atk()}.${S.pedang?' Pedang Tajam.':''}${S.perisai?' Perisai Kayu.':''}${S.lv>=2?' Kemampuan: Tangkis.':''}${S.lv>=3?' Kemampuan: Hantaman.':''}`);d.append(info);
- for(const k in JURUS){const n=buktiUntuk(k),e=el('div');e.append(el('b','',JURUS[k].n),document.createTextNode(` (${JURUS[k].k}): `+(S.lencana[k]?'lencana diraih':`${Math.min(3,n.length)} dari 3 soal terbukti`)),bar(Math.min(1,n.length/3)));d.append(e)}
+ 
  const tot=S.main+S.soal||1;d.append(el('div','',`Catatan uji: ${Math.round(S.main/tot*100)}% waktu bermain, ${Math.round(S.soal/tot*100)}% waktu soal. Total ${Math.max(1,Math.round(tot/60))} menit.`));
  const b=el('div','baris');const r=tombol(`Minum ramuan (${S.ramuan})`,()=>{S.ramuan--;S.hp=Math.min(hpMaks(),S.hp+PULIH);bunyi.koin();simpan();tutupBicara();tas()});r.disabled=!S.ramuan||S.hp>=hpMaks();
  b.append(r,tombol(S.suara?'Matikan suara':'Nyalakan suara',()=>{S.suara=!S.suara;simpan();tutupBicara();tas()},'sepi'),tombol('Ulang dari awal',()=>buka(el('h3','','Ulang dari awal?'),el('p','','Level, barang, dan catatan jurus di HP ini akan hilang.'),tombol('Batal',()=>{tutupBicara();tas()}),tombol('Ya, ulangi',()=>{const s=S.suara;S=baru();S.suara=s;masuk('hutan');simpan();pilihTokoh()},'sepi')),'sepi'));
- buka(el('h2','',`Tas ${namaku()}`),d,b,tombol('Lemari Baju',lemari,'sepi'),tombol('Buku Perjalanan',bukuPerjalanan,'sepi'),...(akun?[tombol('Main bareng',layarBareng,'sepi'),tombol(`Akun: ${akun.nama}`,layarKelola,'sepi')]:[]),tombol('Tutup',tutupBicara))}
+ buka(el('h2','',`Tas ${namaku()}`),d,b,tombol('Buku Kompetensi',bukuKompetensi,'sepi'),tombol('Lemari Baju',lemari,'sepi'),tombol('Buku Perjalanan',bukuPerjalanan,'sepi'),...(akun?[tombol('Main bareng',layarBareng,'sepi'),tombol(`Akun: ${akun.nama}`,layarKelola,'sepi')]:[]),tombol('Tutup',tutupBicara))}
 
 /* ================= Soal ================= */
 const buktiUntuk=k=>Object.keys(S.bukti).filter(id=>soalId(id)?.komp===k);
@@ -1553,7 +1559,8 @@ async function bukaSegel(a){
 let L=null;
 const giliranPemain=()=>new Promise(r=>{
  const isi=$('isi'),e=L.e,g=el('div','jurus'),lemah=L.lemah;
- for(const k of KELOMPOK[L.e.d.set||'dasar']){const b=tombol(JURUS[k].n,()=>r(k));b.append(el('small','',k===lemah?'Kritis! '+JURUS[k].k:JURUS[k].k));b.style.background=JURUS[k].w;if(k===lemah)b.classList.add('lemah');g.append(b)}
+ const set=KELOMPOK[L.e.d.set||'dasar'];
+ for(const k of set){const kunci=set.length>1&&S.jurusLalu===k,b=tombol(JURUS[k].n,()=>r(k));b.append(el('small','',kunci?'Pakai jurus lain dulu':k===lemah?'Kritis! '+JURUS[k].k:JURUS[k].k));b.style.background=JURUS[k].w;b.disabled=kunci;if(k===lemah)b.classList.add('lemah');g.append(b)}
  const d=el('div','biasa'),aksiB=(n,ket,f,mati)=>{const b=tombol(n,()=>r(f),'sepi');b.append(el('small','',ket));b.disabled=!!mati;d.append(b)};
  aksiB('Tebas','adu tepat','serang');
  if(S.lv>=2)aksiB('Tangkis',L.tangkis?'sudah dipakai':'1 kali','tangkis',L.tangkis);
@@ -1582,8 +1589,15 @@ async function serangMusuh(){
  else{const n=Math.max(1,Math.round((L.e.d.atk-(S.perisai?2:0)+(Math.random()*3|0)-1)*(tahan?.5:1)));S.hp=Math.max(0,S.hp-n);L.kena=.35;if(!tenang)guncang=.2;bunyi.kena();getar(50);L.efek.push({s:'-'+n,u:1,w:'#ff8d7d'});perbarui()}
  await tunda(380);L.majuM=0}
 function dapat(x,k){S.xp+=x;S.koin+=k;let naik=false;while(S.lv<XP.length&&S.xp>=XP[S.lv]){S.lv++;naik=true}if(naik){S.hp=hpMaks();bunyi.naik();percik(S.x,S.y-.5,'#ffd23f',30);setTimeout(()=>kabar(`Naik ke level ${S.lv}! HP +${NAIK.hp}, Attack +${NAIK.atk}${S.lv===2?'. Jurus baru: Tangkis':S.lv===3?'. Jurus baru: Hantaman':''}`,3200),900*laju)}perbarui();return naik}
+// Penjaga baru bisa ditantang setelah setiap materinya dijawab benar (jawaban dan alasan) sebanyak SYARAT.
+const SYARAT=5;
+const benarUntuk=k=>Math.max(S.belajar[k]?.benar||0,buktiUntuk(k).length);
+const syaratDari=d=>d.bos||d.jaga||null;
+const kurang=d=>(syaratDari(d)||[]).filter(k=>benarUntuk(k)<SYARAT);
 async function mulaiLaga(e,sergap,lanjutan){
- if(mode!=='jelajah')return;mode='laga';kendali(false);joyLepas();
+ if(mode!=='jelajah')return;
+ if(!lanjutan&&kurang(e.d).length){kebal=3;const j=Math.hypot(S.x-e.x,S.y-e.y)||1;geser(S,(S.x-e.x)/j*.6,(S.y-e.y)/j*.6);joyLepas();
+  return kata(e.d.n,['Kamu belum siap menantangku. Jawab benar, beserta alasannya, minimal '+SYARAT+' soal untuk tiap materi.',syaratDari(e.d).map(k=>`${JURUS[k].n}: ${Math.min(SYARAT,benarUntuk(k))} dari ${SYARAT}`).join('. ')+'.','Berlatihlah dengan monster biasa. Istirahat di api unggun memanggil mereka lagi. Lihat kemajuanmu di Tas, Buku Kompetensi.'])}mode='laga';kendali(false);joyLepas();
  const d=e.d,bos=!!d.bos;L={e,hp:d.hp,lemah:d.lemah,efek:[],nalar:0,pesan:'',maju:0,majuM:0,mx:0,mxM:0,sakit:0,kena:0,masuk:0};
  if(sergap&&!bos)L.hp-=Math.round(d.hp*SERGAP);
  if(lanjutan){const {hp,lemah,nalar,tangkis,terjawab}=lanjutan;Object.assign(L,{hp,lemah,nalar,tangkis,terjawab})}
@@ -1601,7 +1615,7 @@ async function mulaiLaga(e,sergap,lanjutan){
   else if(p==='hantam'){L.nalar=0;$('isi').replaceChildren(el('div','soal','Hantaman Kabut!'));await pukul(atk()*KRITIS,'kritis');L.pesan='Pilih langkahmu.'}
   else{const cocok=p===L.lemah,a=bos&&cocok&&antreBos[p]?antreBos[p]:antre[p],s=ambilSoal(a),atasan=[];
    if(s.ucap)atasan.push(el('div','ucap',`Penjaga Kutipan: “${s.ucap}”`));
-   S.tunda=s.id;simpan();const h=await tanya(s,atasan);S.tunda=null;
+   S.tunda=s.id;S.jurusLalu=p;simpan();const h=await tanya(s,atasan);S.tunda=null;
    if(h.benar){L.terjawab=true;const n=Math.max(1,Math.round(atk()*(cocok?KRITIS:BIASA)*(1-POTONG_PETUNJUK*Math.min(3,h.petunjuk))));L.nalar=Math.min(NALAR_MAKS,L.nalar+1);
     $('isi').replaceChildren(el('div','soal',`${JURUS[p].n}!`));await pukul(n,cocok?'kritis':'');
     if(h.alasan){if(L.hp>0)await pukul(Math.round(atk()*KOMBO),'kombo');balas=false;L.pesan='Alasanmu kuat. Musuh goyah dan tidak membalas.'}else L.pesan='Alasan yang tepat membuat musuh goyah.'}
@@ -1658,7 +1672,7 @@ function gambar(){
  cx.fillStyle=P.nama!=='pustaka'?'#1c6b4a':'#3b1a34';cx.fillRect(0,0,W,H);
  cx.save();cx.translate(-kx,-ky);cx.scale(zoom,zoom);
  {const s=dasar.s,vx=Math.max(0,kx/zoom),vy=Math.max(0,ky/zoom),vw=Math.min(P.w*U-vx,W/zoom+2),vh=Math.min(P.h*U-vy,H/zoom+50);if(vw>0&&vh>0)cx.drawImage(dasar,vx*s,vy*s,vw*s,vh*s,vx,vy,vw,vh)}
- const x0=Math.floor(kx/sg)-2,x1=Math.ceil((kx+W)/sg)+2,y0=Math.floor(ky/sg)-1,y1=Math.ceil((ky+H)/sg)+3,daftar=[];
+ const x0=Math.floor(kx/sg)-2,x1=Math.ceil((kx+W)/sg)+2,y0=Math.floor(ky/sg)-1,y1=Math.ceil((ky+H)/sg)+3,daftar=[],atasSemua=[];
  const cap=(n,x,y,dx,dy)=>{const s=gambarBenda(n);cx.drawImage(s.c,x+dx,y+dy,s.w,s.h)};
  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const c=tile(x,y),X=x*U,Y=y*U;
   if(c==='#'){if(P.nama!=='pustaka'){if(y<P.h+1&&(x>=-1&&x<=P.w))daftar.push([y+.8,()=>cap('pohon',X,Y,-24+((x*7+y*3)%5-2)*2,-58)])}else if(P.b[y]&&P.b[y][x])daftar.push([y+.9,()=>cap('dinding',X,Y,0,-24)])}
@@ -1674,19 +1688,20 @@ function gambar(){
    if(!S.menang)for(let i=0;i<6;i++){bulat(cx,X+104+i*16,Y+118+Math.sin(t*2+i)*6,17,'#a56be0cc');if(g.belakang)bulat(cx,X+104+i*16,Y-34+Math.sin(t*2+i)*4,13,'#a56be0cc')}}])}
  const tanda=(x,y)=>{const b=Math.sin(t*4)*3;poli(cx,[[x-6,y-9+b],[x+6,y-9+b],[x,y+b]],'#ffd23f')};
  for(const a of P.ak){if(a.j==='musuh')continue;const X=a.x*U,Y=a.y*U,sudah=S.ambil[a.kunci];
-  if(a.j==='peti')daftar.push([a.y,()=>{elips(cx,X,Y+13,19,5,'#00000038');kotak(cx,X-17,Y-8,34,21,4,'#a5622b');kotak(cx,X-17,Y-8,34,5,0,'#7a4118');if(sudah){kotak(cx,X-17,Y-22,34,12,5,'#7a4118');kotak(cx,X-13,Y-10,26,6,2,'#2c1208')}else{kotak(cx,X-18,Y-18,36,13,6,'#c47a38');kotak(cx,X-4,Y-10,8,10,2,'#ffd23f')}}]);
+  if(a.j==='peti')(sudah?daftar:atasSemua).push(sudah?[a.y,()=>{kotak(cx,X-17,Y-8,34,21,4,'#a5622b');kotak(cx,X-17,Y-22,34,12,5,'#7a4118');kotak(cx,X-13,Y-10,26,6,2,'#2c1208')}]:()=>{elips(cx,X,Y+13,19,5,'#00000038');kotak(cx,X-17,Y-8,34,21,4,'#a5622b');kotak(cx,X-17,Y-8,34,5,0,'#7a4118');kotak(cx,X-18,Y-18,36,13,6,'#c47a38');kotak(cx,X-4,Y-10,8,10,2,'#ffd23f')});
   else if(sudah)continue;
   else if(a.j==='npc')daftar.push([a.y,()=>{cx.save();cx.translate(X,Y+10);orang(cx,WARGA[a.id],Math.abs(S.x-a.x)>Math.abs(S.y-a.y)&&Math.hypot(S.x-a.x,S.y-a.y)<2?(S.x<a.x?2:3):0,t*6+a.x,false);cx.restore();tanda(X,Y-50)}]);
   else if(a.j==='cermin')daftar.push([a.y,()=>{elips(cx,X,Y+13,17,5,'#00000033');kotak(cx,X-4,Y+4,8,10,2,'#8a6a10');elips(cx,X,Y-14,17,23,'#c9a227');elips(cx,X,Y-14,13,19,'#dff4ff');garis(cx,[[X-6,Y-22],[X+1,Y-29]],3,'#fff');if(!S.dibuka[a.id])tanda(X,Y-46)}]);
   else if(a.j==='papan')daftar.push([a.y,()=>{kotak(cx,X-3,Y-8,6,24,2,'#7a4a24');kotak(cx,X-19,Y-26,38,21,4,'#c98f55');garis(cx,[[X-12,Y-19],[X+12,Y-19]],2.5,'#7a4a24');garis(cx,[[X-12,Y-12],[X+6,Y-12]],2.5,'#7a4a24')}]);
   else if(a.j==='api')daftar.push([a.y,()=>{elips(cx,X,Y+10,26+Math.sin(t*7)*2,12,'#ffb34a55');garis(cx,[[X-13,Y+12],[X+13,Y+6]],6,'#6b3a17');garis(cx,[[X-13,Y+6],[X+13,Y+12]],6,'#8a4e22');const f=Math.sin(t*11)*3;poli(cx,[[X-11,Y+6],[X-7,Y-10+f],[X-2,Y-4],[X+1,Y-22-f],[X+7,Y-6],[X+10,Y-10],[X+11,Y+6]],'#ef6a2c');poli(cx,[[X-6,Y+6],[X,Y-10+f],[X+6,Y+6]],'#ffd23f')}]);
-  else if(a.j==='batu')daftar.push([a.y,()=>{const b=Math.sin(t*3)*3;bulat(cx,X,Y-4+b,20+Math.sin(t*4)*3,'#7fe0e644');elips(cx,X,Y+14,10,4,'#00000033');poli(cx,[[X,Y-20+b],[X+12,Y-6+b],[X,Y+10+b],[X-12,Y-6+b]],'#1f9aa5');poli(cx,[[X,Y-20+b],[X+12,Y-6+b],[X,Y-4+b]],'#7fe0e6')}]);
-  else if(a.j==='halaman')daftar.push([a.y,()=>{const b=Math.sin(t*3)*3;bulat(cx,X,Y-4+b,21+Math.sin(t*4)*3,'#fff6c866');cx.save();cx.translate(X,Y-4+b);cx.rotate(.15);kotak(cx,-10,-13,20,26,2,'#fffaf0');[-7,-2,3].forEach(q=>garis(cx,[[-6,q],[6,q]],2,'#7a3fae'));cx.restore()}])}
+  else if(a.j==='batu')atasSemua.push(()=>{const b=Math.sin(t*3)*3;bulat(cx,X,Y-4+b,20+Math.sin(t*4)*3,'#7fe0e644');elips(cx,X,Y+14,10,4,'#00000033');poli(cx,[[X,Y-20+b],[X+12,Y-6+b],[X,Y+10+b],[X-12,Y-6+b]],'#1f9aa5');poli(cx,[[X,Y-20+b],[X+12,Y-6+b],[X,Y-4+b]],'#7fe0e6');tanda(X,Y-32)});
+  else if(a.j==='halaman')atasSemua.push(()=>{const b=Math.sin(t*3)*3;bulat(cx,X,Y-4+b,21+Math.sin(t*4)*3,'#fff6c866');cx.save();cx.translate(X,Y-4+b);cx.rotate(.15);kotak(cx,-10,-13,20,26,2,'#fffaf0');[-7,-2,3].forEach(q=>garis(cx,[[-6,q],[6,q]],2,'#7a3fae'));cx.restore();tanda(X,Y-32)})}
  for(const e of musuh)daftar.push([e.y,()=>{const s=e.d.besar||1;cx.save();cx.translate(e.x*U,e.y*U+12);if(e.g>0)cx.globalAlpha=.5;cx.scale(s,s);monster(cx,e.id,t+(e.a.x%3));cx.restore()}]);
  daftar.push([S.y,()=>{cx.save();cx.translate(S.x*U,S.y*U+10);if(kebal>0&&Math.sin(t*22)>0.2)cx.globalAlpha=.55;orang(cx,pemain(),arah,fase,jalan||lariT>0);cx.restore();
   if(tebasT>0){const a=[Math.PI/2,-Math.PI/2,Math.PI,0][arah],p=1-tebasT/.28;cx.save();cx.translate(S.x*U,S.y*U-8);cx.rotate(a-1.1+p*2.2);cx.strokeStyle='#ffffffd0';cx.lineWidth=9*(1-p)+2;cx.beginPath();cx.arc(0,0,40,-1,.15);cx.stroke();kotak(cx,14,-3,34,6,3,S.pedang?'#7fe0e6':'#f4f1fa');kotak(cx,10,-7,5,14,2,'#9a6a35');cx.restore()}}]);
  gambarTeman(daftar);
  daftar.sort((a,b)=>a[0]-b[0]).forEach(d=>d[1]());
+ atasSemua.forEach(f=>f());
  gambarBalon(S.x*U,S.y*U-56);
  for(const p of partikel)bulat(cx,p.x*U,p.y*U,5*p.u+1,p.w);
  for(const p of angka)teksKanvas(p.s,p.x*U,p.y*U-(1-p.u)*26,p.s==='!'?34:17,p.w);

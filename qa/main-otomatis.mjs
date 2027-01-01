@@ -27,7 +27,7 @@ const hasil = await p.evaluate(async () => {
       const wadah = N.mode === 'bicara' ? '#bicaraisi' : '#isi';
       const tombol = $$(wadah + ' button:not(:disabled)');
       if (!tombol.length) continue;
-      const jurus = $('#isi .jurus .lemah');
+      const jurus = $('#isi .jurus .lemah:not(:disabled)') || $('#isi .jurus button:not(:disabled)');
       if (N.mode === 'laga' && jurus) {
         const ramuan = tombol.find(t => t.textContent.startsWith('Ramuan'));
         (N.S.hp < 12 && ramuan ? ramuan : jurus).click();
@@ -108,6 +108,8 @@ const hasil = await p.evaluate(async () => {
     laga++;
   }
 
+  // Syarat latihan sebelum menantang penjaga diperiksa di qa/fitur.mjs; di sini dianggap sudah dipenuhi.
+  for (const k of ['M1','L1','L2','L3','P1','P2','P3','P4','I1','I2','I3','I4','V1','V2','E1','E2','N1','N2','N3','N4']) N.S.belajar[k] = { benar: 5, salah: 0, petunjuk: 0 };
   await beres();
   await pakai(cari(a => a.id === 'wira')[0]);
   for (let i = 0; i < 4; i++) { const e = N.musuh.find(m => m.id === 'pecahan' && m.y > 8); if (e) await lawan(e); }
