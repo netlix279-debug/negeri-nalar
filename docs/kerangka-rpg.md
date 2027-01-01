@@ -36,6 +36,7 @@
 | Pasar Angka | Perbandingan, geometri, kecepatan, data dan pola | Ada di prototipe |
 | Menara Logika | Logika deduktif | Rencana |
 | Laboratorium Alam | Konsep IPA: makhluk hidup, zat dan kalor, gaya, cahaya, listrik, bumi | Ada di prototipe |
+| Taman Kata | Verbal dan Bahasa Inggris dasar: sinonim, antonim, analogi, kosakata, kalimat | Ada di prototipe |
 
 ## Monster dan kelemahan
 

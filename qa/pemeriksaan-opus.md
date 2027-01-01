@@ -15,3 +15,10 @@ Label tidak dipaksakan 50/50. Perpustakaan 57 MOTS / 43 HOTS, Pasar 49 / 51, Ala
 ## Belum dilakukan
 - Soal yang mirip dibiarkan: d4/lt51, d5/lt39, c5/lt36, k8/mt45, k5/mt48, k7/mt47, u2/mt27, g4/ip44, g1/ip46, y6/ip72.
 - Tinjauan guru.
+
+## Taman Kata (100 soal)
+Model Opus membaca 100 soal, lalu memeriksa ulang soal yang diganti.
+- Tidak ada kunci yang salah.
+- 5 soal wajib diperbaiki (fakta atau bahasa Inggris keliru): vk28, vk44, vk47, vk56, vk76. Pada pemeriksaan ulang, vk52 juga. Semua diperbaiki.
+- Saran bahasa dan umpan balik diterapkan. Beberapa label HOTS yang terlalu tinggi diturunkan, dan 14 soal MOTS diganti soal HOTS baru. Hasilnya 52 MOTS / 48 HOTS.
+- Perbaikan vk23, vk55, vk77 memakai teks pengganti dari Opus dan tidak dibaca ulang olehnya.

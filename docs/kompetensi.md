@@ -71,8 +71,8 @@ Daftar dari pengguna (2027-01-01). Tanda: ✅ ada di prototipe, 🟡 baru sebagi
 |---|---|
 | Ide pokok, menyimpulkan, fakta dan opini | ✅ |
 | Makna tersirat | 🟡 lewat soal kesimpulan |
-| Sinonim, antonim, analogi, klasifikasi kata, kosakata dalam konteks | ⬜ |
-| Bahasa Inggris dasar (tergantung ketentuan sekolah tujuan) | ⬜ |
+| Sinonim, antonim, analogi, klasifikasi kata, kosakata dalam konteks | ✅ Taman Kata |
+| Bahasa Inggris dasar (tergantung ketentuan sekolah tujuan) | ✅ Taman Kata |
 
 ### 3. IPA dan IPS
 

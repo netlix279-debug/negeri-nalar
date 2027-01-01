@@ -1,6 +1,6 @@
 # Soal Jurus
 
-Soal singkat yang muncul saat pemain memakai jurus atau membuka segel pasar dan laboratorium. Semua ditulis Claude dan **belum diperiksa guru**. Pemeriksaan oleh Claude ada di `qa/`.
+Soal singkat yang muncul saat pemain memakai jurus atau membuka segel pasar, laboratorium, dan taman. Semua ditulis Claude dan **belum diperiksa guru**. Pemeriksaan oleh Claude ada di `qa/`.
 
 Isi dokumen ini sama dengan data `soal-singkat` di `prototipe/index.html`. Jika salah satu diubah, ubah juga yang lain, lalu jalankan `node qa/periksa.mjs`.
 
@@ -5706,3 +5706,1911 @@ Alasan:
 - Planet jauh selalu diam. *(Planet jauh tetap bergerak.)*
 
 **Petunjuk:** Bandingkan jarak dan waktu orbit.
+
+## Taman Kata: Cermin Makna (sinonim, antonim, kosakata dalam konteks)
+
+### vs1 · MOTS [perlu diperiksa guru]
+
+> Di pintu taman tertulis: "Air kolam ini jernih, sampai ikan di dasarnya tampak satu per satu."
+
+**Soal:** Kata yang paling berlawanan arti dengan "jernih" di kalimat itu adalah …
+
+Jawaban:
+
+- ✔ keruh
+- dingin *(Dingin menyatakan suhu, bukan mudah atau tidaknya air ditembus pandang.)*
+- dangkal *(Dangkal menyatakan kedalaman. Air dangkal bisa jernih juga.)*
+
+Alasan:
+
+- ✔ Air yang keruh membuat ikan di dasar tidak terlihat.
+- Kata keruh sering muncul di dekat kata air. *(Sering berdampingan belum berarti berlawanan arti.)*
+
+**Petunjuk:** Apa yang membuat ikan tidak bisa dilihat?
+
+### vk01 · HOTS [perlu diperiksa guru]
+
+> Rani menangis, tetapi wajahnya berseri-seri. Namanya baru saja disebut sebagai juara.
+
+**Soal:** Perasaan Rani yang paling tepat adalah …
+
+Jawaban:
+
+- ✔ terharu karena sangat senang
+- sedih karena kalah dalam lomba *(Ia justru disebut sebagai juara, dan wajahnya berseri-seri.)*
+- takut karena namanya dipanggil *(Wajah yang berseri-seri tidak menunjukkan takut.)*
+
+Alasan:
+
+- ✔ Wajah berseri dan kabar juara menunjukkan tangisnya tangis bahagia.
+- Setiap orang yang menangis pasti sedang sedih. *(Orang juga bisa menangis karena terharu.)*
+
+**Petunjuk:** Gabungkan dua hal: wajahnya dan kabar yang ia dengar.
+
+### vk02 · MOTS [perlu diperiksa guru]
+
+> Pak Budi dikenal hemat. Uang belanjanya selalu tersisa.
+
+**Soal:** Antonim kata "hemat" adalah …
+
+Jawaban:
+
+- ✔ boros
+- pelit *(Pelit masih soal enggan mengeluarkan uang, bukan lawan hemat.)*
+- kaya raya *(Kaya menyatakan banyaknya harta, bukan cara memakainya.)*
+
+Alasan:
+
+- ✔ Orang boros menghabiskan uang, berlawanan dengan menyisakannya.
+- Orang hemat pasti tidak punya uang. *(Justru uangnya tersisa.)*
+
+**Petunjuk:** Apa yang dilakukan orang yang uangnya cepat habis?
+
+### vk03 · MOTS [perlu diperiksa guru]
+
+> Perpustakaan itu menyediakan buku bacaan untuk segala usia.
+
+**Soal:** Arti kata "menyediakan" yang paling tepat adalah …
+
+Jawaban:
+
+- ✔ menyiapkan agar bisa dipakai
+- menjual kepada siapa saja *(Perpustakaan meminjamkan, dan kalimat ini tidak menyebut jual beli.)*
+- menulis sendiri *(Buku yang disediakan tidak harus ditulis oleh perpustakaan.)*
+
+Alasan:
+
+- ✔ Buku itu ada di sana supaya pengunjung dapat membacanya.
+- Semua kata berawalan me- berarti menjual. *(Awalan me- tidak menentukan arti seperti itu.)*
+
+**Petunjuk:** Apa yang bisa dilakukan pengunjung dengan buku itu?
+
+### vk04 · HOTS [perlu diperiksa guru]
+
+> Lomba ditunda karena hujan. Panitia akan mengadakannya minggu depan.
+
+**Soal:** Kata "ditunda" tidak sama dengan "dibatalkan" karena …
+
+Jawaban:
+
+- ✔ lomba yang ditunda tetap akan diadakan
+- lomba yang ditunda tidak akan pernah diadakan *(Itu arti dibatalkan. Teks menyebut minggu depan.)*
+- penundaan hanya terjadi karena hujan *(Penundaan bisa disebabkan hal lain juga.)*
+
+Alasan:
+
+- ✔ Kalimat kedua menyebut waktu pengganti.
+- Kata "ditunda" lebih pendek daripada "dibatalkan". *(Panjang kata tidak menentukan arti.)*
+
+**Petunjuk:** Baca kalimat kedua. Apakah lombanya hilang?
+
+### vk05 · MOTS [perlu diperiksa guru]
+
+> Jalan menuju desa itu terjal sehingga sepeda harus dituntun.
+
+**Soal:** Arti kata "terjal" adalah …
+
+Jawaban:
+
+- ✔ sangat curam
+- sempit dan berkelok-kelok *(Sempit soal lebar jalan. Terjal soal kemiringannya.)*
+- ramai oleh kendaraan *(Keramaian tidak ada hubungannya dengan kemiringan jalan.)*
+
+Alasan:
+
+- ✔ Sepeda sampai dituntun karena tanjakannya sangat miring.
+- Terjal mirip bunyinya dengan "terjual". *(Bunyi yang mirip tidak memberi arti.)*
+
+**Petunjuk:** Mengapa orang turun dari sepedanya?
+
+### vk06 · HOTS [perlu diperiksa guru]
+
+> Dulu Dimas pemalu. Sekarang ia berani memimpin doa di depan kelas.
+
+**Soal:** Lawan kata "pemalu" yang paling sesuai dengan cerita ini adalah …
+
+Jawaban:
+
+- ✔ percaya diri
+- pemarah *(Marah adalah emosi lain, bukan lawan dari malu.)*
+- suka bercanda di kelas *(Orang pemalu pun bisa bercanda dengan teman dekat.)*
+
+Alasan:
+
+- ✔ Perubahan Dimas terlihat dari beraninya tampil di depan orang.
+- Semua pemimpin doa suka marah. *(Tidak ada bukti soal marah.)*
+
+**Petunjuk:** Sifat apa yang membuat ia berani tampil?
+
+### vk07 · MOTS [perlu diperiksa guru]
+
+> Ibu membeli sayur yang masih segar di pasar pagi.
+
+**Soal:** Antonim "segar" untuk sayuran adalah …
+
+Jawaban:
+
+- ✔ layu
+- mentah *(Mentah berarti belum dimasak. Sayur segar juga mentah.)*
+- lesu *(Lesu dipakai untuk orang yang kurang bersemangat, bukan sayur.)*
+
+Alasan:
+
+- ✔ Sayur yang lama disimpan daunnya menjadi layu.
+- Sayur segar selalu sudah dimasak. *(Sayur di pasar umumnya belum dimasak.)*
+
+**Petunjuk:** Bagaimana rupa daun yang sudah lama dipetik?
+
+### vk08 · HOTS [perlu diperiksa guru]
+
+> "Kakek menanam pohon mangga." "Warga menanam rasa saling percaya."
+
+**Soal:** Pada kalimat kedua, "menanam" berarti …
+
+Jawaban:
+
+- ✔ menumbuhkan sedikit demi sedikit
+- mengubur benda di dalam tanah *(Rasa percaya bukan benda yang bisa dikubur.)*
+- menjual kepada tetangga *(Rasa percaya tidak diperjualbelikan.)*
+
+Alasan:
+
+- ✔ Rasa percaya tumbuh perlahan seperti tanaman, walau tidak ditaruh di tanah.
+- Kata "menanam" selalu berhubungan dengan tanah. *(Kalimat kedua memakai makna kiasan.)*
+
+**Petunjuk:** Apa persamaan pohon dan rasa percaya?
+
+### vk09 · MOTS [perlu diperiksa guru]
+
+> Guru memberi apresiasi kepada murid yang mengembalikan dompet temuannya.
+
+**Soal:** Arti "apresiasi" dalam kalimat itu adalah …
+
+Jawaban:
+
+- ✔ penghargaan
+- hukuman ringan *(Mengembalikan dompet adalah perbuatan baik, bukan pelanggaran.)*
+- pertanyaan *(Apresiasi bukan meminta keterangan.)*
+
+Alasan:
+
+- ✔ Perbuatan baik murid itu dihargai.
+- Setiap yang diberi guru pasti berupa nilai rapor. *(Penghargaan bisa berupa pujian atau hal lain.)*
+
+**Petunjuk:** Apa yang pantas diterima orang jujur?
+
+### vk10 · HOTS [perlu diperiksa guru]
+
+> Sinta berkata, "Soal ini mudah." Beni berkata, "Soal ini gampang." Dodi berkata, "Soal ini rumit."
+
+**Soal:** Siapa yang pendapatnya berbeda arti dari dua yang lain?
+
+Jawaban:
+
+- ✔ Dodi
+- Beni *("Gampang" searti dengan "mudah", jadi Beni sependapat dengan Sinta.)*
+- Sinta *("Mudah" searti dengan "gampang" yang dipakai Beni.)*
+
+Alasan:
+
+- ✔ "Rumit" berarti sulit, sedangkan "mudah" dan "gampang" searti.
+- Dodi bicara paling akhir. *(Urutan bicara tidak menentukan arti kata.)*
+
+**Petunjuk:** Cari dua kata yang bisa saling menggantikan.
+
+### vk11 · MOTS [perlu diperiksa guru]
+
+> Suasana kelas hening ketika ujian berlangsung.
+
+**Soal:** Sinonim "hening" adalah …
+
+Jawaban:
+
+- ✔ sunyi
+- bening *(Bening dipakai untuk benda yang tembus pandang.)*
+- tertib berbaris *(Tertib berarti teratur. Ruang yang tertib belum tentu tanpa suara.)*
+
+Alasan:
+
+- ✔ Keduanya berarti tidak ada suara.
+- Keduanya sama-sama berakhiran -ing. *("Sunyi" tidak berakhiran -ing, dan akhiran bunyi bukan penentu arti.)*
+
+**Petunjuk:** Apa yang kamu dengar saat ujian?
+
+### vk12 · HOTS [perlu diperiksa guru]
+
+> Pedagang itu jujur. Ia memberi tahu pembeli bahwa sebagian apelnya sudah memar.
+
+**Soal:** Perbuatan yang merupakan lawan dari kejujuran itu adalah …
+
+Jawaban:
+
+- ✔ menyembunyikan apel memar di bawah apel bagus
+- memberi tahu pembeli lalu menurunkan harga apel yang memar *(Pembeli tahu keadaan apelnya, jadi tidak ada yang ditipu.)*
+- menolak menjual apel yang memar *(Tidak menjual juga tidak membohongi pembeli.)*
+
+Alasan:
+
+- ✔ Cacatnya sengaja dibuat tidak diketahui pembeli.
+- Apel di bawah selalu lebih murah. *(Letak apel tidak menentukan harganya.)*
+
+**Petunjuk:** Perbuatan mana yang membuat pembeli tertipu?
+
+### vk13 · MOTS [perlu diperiksa guru]
+
+> Banjir itu mengakibatkan sawah gagal panen.
+
+**Soal:** Kata "mengakibatkan" dapat diganti dengan …
+
+Jawaban:
+
+- ✔ menyebabkan
+- disebabkan *("Disebabkan" membalik arah: banjir jadi akibat, bukan penyebab.)*
+- menghindarkan *(Itu berarti mencegah, berlawanan dengan isi kalimat.)*
+
+Alasan:
+
+- ✔ Banjir adalah penyebab dan gagal panen adalah akibatnya.
+- Semua kata berawalan me- sama artinya. *(Awalan yang sama tidak membuat arti sama.)*
+
+**Petunjuk:** Mana penyebab dan mana akibat?
+
+### vk14 · HOTS [perlu diperiksa guru]
+
+> Ayah berpesan, "Jangan berkecil hati. Nilaimu bisa naik kalau terus berlatih."
+
+**Soal:** Ungkapan "berkecil hati" berarti …
+
+Jawaban:
+
+- ✔ merasa kecewa dan kurang bersemangat
+- memiliki hati yang ukurannya kecil *(Ini ungkapan, bukan ukuran tubuh.)*
+- merasa paling hebat *(Itu lebih dekat dengan besar kepala.)*
+
+Alasan:
+
+- ✔ Ayah menyemangati agar anaknya tidak menyerah.
+- Ayah sedang membahas kesehatan jantung. *(Pesannya tentang nilai dan latihan.)*
+
+**Petunjuk:** Perasaan apa yang muncul saat nilai jelek?
+
+### vk15 · MOTS [perlu diperiksa guru]
+
+> Toko itu tutup pada hari libur nasional.
+
+**Soal:** Antonim "tutup" dalam kalimat itu adalah …
+
+Jawaban:
+
+- ✔ buka
+- kunci *(Mengunci justru bagian dari menutup.)*
+- istirahat *(Istirahat juga berarti berhenti sebentar, bukan lawan tutup.)*
+
+Alasan:
+
+- ✔ Toko yang buka melayani pembeli, kebalikan dari tutup.
+- Kunci dipakai untuk menutup, jadi ia lawannya. *(Alat untuk menutup bukan lawan kata.)*
+
+**Petunjuk:** Apa kata di papan pintu toko saat melayani?
+
+### vk16 · MOTS [perlu diperiksa guru]
+
+> Dua warga berdebat. Keduanya akhirnya mufakat untuk bergotong royong hari Minggu.
+
+**Soal:** Arti "mufakat" adalah …
+
+Jawaban:
+
+- ✔ sepakat setelah berunding
+- tetap berselisih pendapat *(Mereka akhirnya punya satu rencana bersama.)*
+- dipaksa oleh satu pihak *(Kalimat itu menyebut keduanya, tidak ada paksaan.)*
+
+Alasan:
+
+- ✔ Perdebatan berakhir dengan rencana yang disetujui keduanya.
+- Gotong royong hanya bisa dilakukan hari Minggu. *(Hari pelaksanaan tidak menjelaskan arti mufakat.)*
+
+**Petunjuk:** Bagaimana akhir perdebatan itu?
+
+### vk17 · HOTS [perlu diperiksa guru]
+
+> Kancil itu lincah, sedangkan kura-kura sebaliknya. Karena itu, kura-kura berangkat jauh lebih pagi.
+
+**Soal:** Kata yang paling tepat menggambarkan kura-kura adalah …
+
+Jawaban:
+
+- ✔ lamban
+- gesit *(Gesit searti dengan lincah, padahal kura-kura sebaliknya.)*
+- pemalas *(Berangkat lebih pagi justru menunjukkan ia rajin.)*
+
+Alasan:
+
+- ✔ Ia kebalikan dari lincah dan perlu waktu lebih lama di jalan.
+- Siapa pun yang berangkat pagi pasti lincah. *(Ia berangkat pagi justru karena geraknya pelan.)*
+
+**Petunjuk:** Apa arti "sebaliknya", dan mengapa ia berangkat pagi?
+
+### vk18 · MOTS [perlu diperiksa guru]
+
+> Iklan berkata: "Harga miring! Semua sepatu dijual murah."
+
+**Soal:** Ungkapan "harga miring" berarti …
+
+Jawaban:
+
+- ✔ harga lebih rendah daripada biasanya
+- label harga yang dipasang tidak lurus *(Itu arti harfiah. Iklan memakai kiasan.)*
+- harga yang berubah setiap jam *(Teks tidak menyebut harga yang berubah-ubah.)*
+
+Alasan:
+
+- ✔ Kalimat kedua menjelaskannya dengan kata "murah".
+- Semua iklan memakai kata miring. *(Tidak semua iklan memakai ungkapan ini.)*
+
+**Petunjuk:** Lihat kalimat kedua iklan itu.
+
+### vk19 · MOTS [perlu diperiksa guru]
+
+> Lani gemar membaca cerita rakyat sebelum tidur.
+
+**Soal:** Sinonim "gemar" adalah …
+
+Jawaban:
+
+- ✔ suka
+- hafal *(Orang bisa suka membaca tanpa menghafalnya.)*
+- terpaksa *(Terpaksa berarti melakukan sesuatu karena harus, bukan karena senang.)*
+
+Alasan:
+
+- ✔ Keduanya menyatakan rasa senang melakukan sesuatu.
+- Keduanya berarti pandai. *(Suka belum tentu pandai.)*
+
+**Petunjuk:** Perasaan Lani terhadap cerita rakyat bagaimana?
+
+### vk20 · MOTS [perlu diperiksa guru]
+
+> "Obat itu manjur. Demam adik turun setelah meminumnya sesuai petunjuk dokter."
+
+**Soal:** Kata "manjur" paling dekat artinya dengan …
+
+Jawaban:
+
+- ✔ ampuh
+- mahal *(Teks tidak membicarakan harga.)*
+- pahit di lidah *(Rasa obat tidak disebut dan tidak menunjukkan khasiatnya.)*
+
+Alasan:
+
+- ✔ Kalimat kedua menunjukkan obat itu berhasil bekerja.
+- Obat yang baik pasti rasanya pahit. *(Rasa tidak menentukan khasiat.)*
+
+**Petunjuk:** Apa yang terjadi pada demam adik?
+
+### vk21 · MOTS [perlu diperiksa guru]
+
+> Jumlah pengunjung taman bertambah pada hari Minggu.
+
+**Soal:** Antonim "bertambah" adalah …
+
+Jawaban:
+
+- ✔ berkurang
+- berkumpul *(Berkumpul berarti datang ke satu tempat, bukan soal turun jumlah.)*
+- berlipat ganda *(Itu justru bertambah dengan banyak.)*
+
+Alasan:
+
+- ✔ Berkurang berarti jumlahnya menjadi lebih sedikit.
+- Berlipat ganda berarti jumlahnya tetap. *(Berlipat ganda berarti menjadi jauh lebih banyak.)*
+
+**Petunjuk:** Apa yang terjadi jika banyak orang pulang?
+
+### vk22 · MOTS [perlu diperiksa guru]
+
+> Nenek menyimpan surat itu dengan cermat, dibungkus plastik agar tidak rusak.
+
+**Soal:** Dalam kalimat ini, "cermat" berarti …
+
+Jawaban:
+
+- ✔ teliti dan hati-hati
+- cepat dan terburu-buru *(Membungkus agar tidak rusak dilakukan dengan hati-hati.)*
+- diam-diam supaya tidak ketahuan *(Tidak ada petunjuk bahwa suratnya dirahasiakan.)*
+
+Alasan:
+
+- ✔ Nenek memikirkan cara agar surat tidak rusak.
+- Plastik selalu dipakai untuk menyembunyikan barang. *(Tujuannya disebut: agar tidak rusak.)*
+
+**Petunjuk:** Mengapa nenek memakai plastik?
+
+### vk23 · HOTS [perlu diperiksa guru]
+
+> "Istana itu megah. Sebaliknya, pondok penjaga di sampingnya …, tetapi selalu rapi."
+
+**Soal:** Kata yang paling tepat untuk mengisi titik-titik adalah …
+
+Jawaban:
+
+- ✔ sederhana
+- mewah *(Mewah searti dengan megah, padahal kalimatnya meminta kebalikan.)*
+- berantakan *(Kalimat itu menyebut pondoknya selalu rapi.)*
+
+Alasan:
+
+- ✔ Sifatnya harus berlawanan dengan megah dan tetap cocok dengan "rapi".
+- Pondok selalu berada di samping istana. *(Letak tidak menentukan sifat yang diminta.)*
+
+**Petunjuk:** Ada dua petunjuk: kata "sebaliknya" dan kata "rapi".
+
+### vk24 · MOTS [perlu diperiksa guru]
+
+> Saat rapat, Tono hanya diam seribu bahasa ketika ditanya siapa yang memecahkan vas.
+
+**Soal:** Ungkapan "diam seribu bahasa" berarti Tono …
+
+Jawaban:
+
+- ✔ sama sekali tidak menjawab
+- menjawab memakai banyak bahasa daerah *(Angka seribu di sini hanya penegas.)*
+- mengaku dengan suara pelan *(Mengaku berarti bicara, padahal ia diam.)*
+
+Alasan:
+
+- ✔ Ungkapan itu menegaskan bahwa tidak ada kata yang keluar.
+- Tono pasti pelakunya. *(Diam belum membuktikan siapa yang memecahkan vas.)*
+
+**Petunjuk:** Berapa kata yang Tono ucapkan?
+
+## Taman Kata: Rantai Analogi (analogi, golongan kata, urutan)
+
+### vs2 · MOTS [perlu diperiksa guru]
+
+> Di jembatan taman tertulis: "Burung : sarang = kuda : …"
+
+**Soal:** Kata yang melengkapi hubungan itu adalah …
+
+Jawaban:
+
+- ✔ kandang
+- rumput yang dimakan kuda *(Rumput adalah makanan, bukan tempat tinggal.)*
+- pelana *(Pelana dipasang di punggung kuda, bukan rumahnya.)*
+
+Alasan:
+
+- ✔ Pasangan pertama adalah hewan dan tempat tinggalnya.
+- Kuda dan rumput sering terlihat bersama. *(Hubungannya harus sama dengan pasangan pertama.)*
+
+**Petunjuk:** Apa hubungan burung dengan sarang?
+
+### vk25 · HOTS [perlu diperiksa guru]
+
+> "Nelayan : jaring" sama polanya dengan pasangan yang mana?
+
+**Soal:** Pilih pasangan yang hubungannya sama.
+
+Jawaban:
+
+- ✔ petani : cangkul
+- petani : sawah *(Sawah adalah tempat bekerja, sedangkan jaring adalah alat.)*
+- petani : padi *(Padi adalah hasil, sedangkan jaring adalah alat.)*
+
+Alasan:
+
+- ✔ Kedua pasangan berisi pekerja dan alat yang dipakainya.
+- Kedua pasangan sama-sama berhubungan dengan air. *(Yang dicocokkan adalah jenis hubungannya.)*
+
+**Petunjuk:** Apa hubungan nelayan dengan jaring? Periksa tiap pilihan.
+
+### vk26 · MOTS [perlu diperiksa guru]
+
+> Apel, jeruk, wortel, mangga.
+
+**Soal:** Kata yang tidak segolongan adalah …
+
+Jawaban:
+
+- ✔ wortel
+- jeruk *(Jeruk adalah buah, sama seperti apel dan mangga.)*
+- mangga *(Mangga juga buah.)*
+
+Alasan:
+
+- ✔ Tiga kata lain adalah buah, sedangkan wortel adalah sayur umbi.
+- Wortel satu-satunya yang berwarna jingga. *(Jeruk juga sering jingga.)*
+
+**Petunjuk:** Mana yang biasanya dimasak sebagai sayur?
+
+### vk27 · MOTS [perlu diperiksa guru]
+
+> Pisau : memotong = sapu : …
+
+**Soal:** Kata yang tepat adalah …
+
+Jawaban:
+
+- ✔ menyapu
+- lantai *(Lantai adalah yang dibersihkan, bukan kegunaan.)*
+- ijuk *(Ijuk adalah bahan sapu.)*
+
+Alasan:
+
+- ✔ Pasangan pertama adalah alat dan kegunaannya.
+- Sapu dibuat dari ijuk. *(Bahan bukan kegunaan.)*
+
+**Petunjuk:** Untuk apa pisau dipakai?
+
+### vk28 · HOTS [perlu diperiksa guru]
+
+> Semua ikan memiliki insang. Paus tidak memiliki insang dan bernapas dengan paru-paru.
+
+**Soal:** Kesimpulan yang sejalan dengan kedua kalimat itu adalah …
+
+Jawaban:
+
+- ✔ Paus bukan ikan.
+- Paus adalah ikan yang malas. *(Menurut kalimat pertama, semua ikan memiliki insang. Paus tidak.)*
+- Semua hewan di air adalah ikan. *(Paus justru contoh hewan air yang bukan ikan.)*
+
+Alasan:
+
+- ✔ Paus tidak memiliki ciri yang dimiliki semua ikan dalam pernyataan itu.
+- Paus hidup di air, sama seperti ikan. *(Tempat hidup sama belum berarti golongannya sama.)*
+
+**Petunjuk:** Apakah paus memenuhi ciri di kalimat pertama?
+
+### vk29 · HOTS [perlu diperiksa guru]
+
+> 2, 4, 8, 14, 22, …
+
+**Soal:** Bilangan berikutnya adalah …
+
+Jawaban:
+
+- ✔ 32
+- 30 *(Selisih terakhir 8, jadi selisih berikutnya bukan 8 lagi.)*
+- 44 *(Polanya tidak selalu dikali dua: 8 ke 14 bukan. Periksa selisihnya.)*
+
+Alasan:
+
+- ✔ Selisihnya 2, 4, 6, 8, lalu 10.
+- Setiap bilangan dua kali bilangan sebelumnya. *(14 bukan dua kali 8.)*
+
+**Petunjuk:** Hitung selisih dua bilangan yang berurutan.
+
+### vk30 · HOTS [perlu diperiksa guru]
+
+> Andi lebih tinggi daripada Bayu. Citra lebih tinggi daripada Andi.
+
+**Soal:** Urutan dari yang paling tinggi adalah …
+
+Jawaban:
+
+- ✔ Citra, Andi, Bayu
+- Andi, Citra, Bayu *(Citra lebih tinggi daripada Andi, jadi Citra di depan Andi.)*
+- Bayu, Andi, Citra *(Itu urutan dari yang paling pendek.)*
+
+Alasan:
+
+- ✔ Citra di atas Andi, dan Andi di atas Bayu.
+- Nama yang disebut pertama pasti paling tinggi. *(Andi disebut pertama tetapi bukan yang tertinggi.)*
+
+**Petunjuk:** Bandingkan dua orang setiap kali, mulai dari Citra.
+
+### vk31 · MOTS [perlu diperiksa guru]
+
+> Kursi, meja, lemari, perabot.
+
+**Soal:** Kata yang menjadi nama golongan bagi yang lain adalah …
+
+Jawaban:
+
+- ✔ perabot
+- lemari *(Lemari hanya salah satu jenisnya.)*
+- meja *(Meja juga salah satu anggota golongan.)*
+
+Alasan:
+
+- ✔ Kursi, meja, dan lemari semuanya termasuk perabot.
+- Lemari paling besar, jadi ia golongannya. *(Ukuran tidak membuat sesuatu menjadi nama golongan.)*
+
+**Petunjuk:** Mana yang bisa dipakai menyebut ketiganya?
+
+### vk32 · HOTS [perlu diperiksa guru]
+
+> Jika hari hujan, halaman basah. Pagi ini halaman tidak basah.
+
+**Soal:** Kesimpulan yang pasti benar adalah …
+
+Jawaban:
+
+- ✔ Pagi ini tidak hujan di halaman itu.
+- Pagi ini hujan sangat deras. *(Kalau hujan, halaman akan basah. Nyatanya tidak.)*
+- Halaman itu tidak pernah basah. *(Teks hanya membicarakan pagi ini.)*
+
+Alasan:
+
+- ✔ Hujan pasti membasahi halaman, padahal halaman kering.
+- Halaman hanya bisa basah karena hujan. *(Halaman bisa juga basah karena disiram. Teks tidak mengatakan hanya hujan penyebabnya.)*
+
+**Petunjuk:** Apa yang terjadi seandainya pagi ini hujan?
+
+### vk33 · MOTS [perlu diperiksa guru]
+
+> Panas : dingin = tinggi : …
+
+**Soal:** Kata yang tepat adalah …
+
+Jawaban:
+
+- ✔ rendah
+- besar *(Besar bukan lawan tinggi.)*
+- menjulang *(Menjulang searti dengan tinggi.)*
+
+Alasan:
+
+- ✔ Pasangan pertama adalah dua kata yang berlawanan.
+- Menjulang juga menggambarkan tinggi, jadi paling cocok. *(Yang diminta hubungan berlawanan.)*
+
+**Petunjuk:** Apa hubungan panas dan dingin?
+
+### vk34 · MOTS [perlu diperiksa guru]
+
+> Telur, ulat, kepompong, …
+
+**Soal:** Tahap berikutnya adalah …
+
+Jawaban:
+
+- ✔ kupu-kupu
+- telur lagi tanpa ada hewan dewasa *(Telur dihasilkan oleh hewan dewasa, jadi dewasa muncul dulu.)*
+- lebah *(Lebah bukan tahap hidup dari ulat ini.)*
+
+Alasan:
+
+- ✔ Urutannya adalah daur hidup, dan dari kepompong keluar hewan dewasa.
+- Kata berikutnya harus diawali huruf k. *(Huruf awal bukan pola daur hidup.)*
+
+**Petunjuk:** Apa yang keluar dari kepompong?
+
+### vk35 · HOTS [perlu diperiksa guru]
+
+> Semua siswa kelas 6 ikut kerja bakti. Lina tidak ikut kerja bakti.
+
+**Soal:** Yang dapat disimpulkan adalah …
+
+Jawaban:
+
+- ✔ Lina bukan siswa kelas 6.
+- Lina siswa kelas 6 yang sakit. *(Itu bertentangan dengan kalimat pertama: semua siswa kelas 6 ikut.)*
+- Semua yang ikut kerja bakti siswa kelas 6. *(Guru atau warga pun bisa ikut.)*
+
+Alasan:
+
+- ✔ Seandainya Lina kelas 6, ia pasti ikut.
+- Lina tidak suka kerja bakti. *(Perasaan Lina tidak disebut.)*
+
+**Petunjuk:** Bagaimana jika Lina murid kelas 6?
+
+### vk36 · MOTS [perlu diperiksa guru]
+
+> Roda : sepeda = sayap : …
+
+**Soal:** Kata yang tepat adalah …
+
+Jawaban:
+
+- ✔ pesawat
+- terbang *(Terbang adalah kegiatan, bukan benda yang memiliki sayap.)*
+- bulu *(Bulu adalah bagian dari sayap burung.)*
+
+Alasan:
+
+- ✔ Pasangan pertama adalah bagian dan benda yang memilikinya.
+- Sayap dipakai untuk terbang. *(Itu hubungan alat dan kegunaan, berbeda dengan pasangan pertama.)*
+
+**Petunjuk:** Roda itu bagian dari apa?
+
+### vk37 · HOTS [perlu diperiksa guru]
+
+> Di rak, buku cerita ada di kiri kamus. Atlas ada di kiri buku cerita.
+
+**Soal:** Benda yang berada paling kanan adalah …
+
+Jawaban:
+
+- ✔ kamus
+- atlas *(Atlas ada di kiri buku cerita, jadi ia paling kiri.)*
+- buku cerita *(Masih ada kamus di kanannya.)*
+
+Alasan:
+
+- ✔ Urutan dari kiri: atlas, buku cerita, lalu kamus.
+- Benda yang disebut terakhir pasti paling kanan. *(Atlas disebut terakhir tetapi ada di paling kiri.)*
+
+**Petunjuk:** Gambarlah tiga kotak dan susun.
+
+### vk38 · MOTS [perlu diperiksa guru]
+
+> Harimau, singa, macan tutul, kambing.
+
+**Soal:** Yang berbeda golongan adalah …
+
+Jawaban:
+
+- ✔ kambing
+- singa *(Singa pemakan daging, sama seperti harimau.)*
+- macan tutul *(Macan tutul juga pemakan daging.)*
+
+Alasan:
+
+- ✔ Kambing pemakan tumbuhan, yang lain pemakan daging.
+- Kambing tidak memiliki kaki empat. *(Kambing berkaki empat, sama seperti yang lain.)*
+
+**Petunjuk:** Lihat makanannya.
+
+### vk39 · HOTS [perlu diperiksa guru]
+
+> Lapar : makan = haus : minum = lelah : …
+
+**Soal:** Kata yang tepat adalah …
+
+Jawaban:
+
+- ✔ istirahat
+- bekerja *(Bekerja justru menambah lelah.)*
+- mengantuk *(Mengantuk adalah keadaan, bukan tindakan untuk mengatasi lelah.)*
+
+Alasan:
+
+- ✔ Pola itu adalah keadaan tubuh dan tindakan untuk mengatasinya.
+- Mengantuk sering datang bersama lelah. *(Yang dicari adalah tindakan penyelesaian.)*
+
+**Petunjuk:** Apa yang dilakukan orang lapar?
+
+### vk40 · MOTS [perlu diperiksa guru]
+
+> Senin, Rabu, Jumat, …
+
+**Soal:** Hari berikutnya menurut pola itu adalah …
+
+Jawaban:
+
+- ✔ Minggu
+- Sabtu *(Sabtu tepat sesudah Jumat, tidak ada hari yang dilompati.)*
+- Selasa *(Dari Jumat ke Selasa ada tiga hari yang dilompati, bukan satu.)*
+
+Alasan:
+
+- ✔ Polanya melompati satu hari setiap kali.
+- Polanya menyebut hari sekolah saja. *(Pola ini dibentuk oleh lompatan hari.)*
+
+**Petunjuk:** Hari apa yang dilompati antara Senin dan Rabu?
+
+### vk41 · HOTS [perlu diperiksa guru]
+
+> Sebagian anggota klub catur juga anggota klub baca. Semua anggota klub baca punya kartu perpustakaan.
+
+**Soal:** Pernyataan yang pasti benar adalah …
+
+Jawaban:
+
+- ✔ Sebagian anggota klub catur punya kartu perpustakaan.
+- Semua anggota klub catur punya kartu perpustakaan. *(Hanya sebagian yang juga anggota klub baca.)*
+- Semua pemilik kartu adalah anggota klub baca. *(Orang di luar klub baca pun bisa punya kartu.)*
+
+Alasan:
+
+- ✔ Anggota catur yang ikut klub baca pasti punya kartu.
+- Pemain catur pasti gemar membaca. *(Hanya sebagian, dan kegemaran tidak disebut.)*
+
+**Petunjuk:** Siapa yang ikut kedua klub?
+
+### vk42 · MOTS [perlu diperiksa guru]
+
+> Benih : tanaman = anak ayam : …
+
+**Soal:** Kata yang tepat adalah …
+
+Jawaban:
+
+- ✔ ayam
+- kandang *(Kandang adalah tempat tinggal.)*
+- telur *(Telur mendahului anak ayam, sedangkan polanya menuju bentuk dewasa.)*
+
+Alasan:
+
+- ✔ Pasangan pertama adalah bentuk muda dan bentuk setelah tumbuh.
+- Telur menetas menjadi anak ayam. *(Urutannya terbalik dari yang diminta.)*
+
+**Petunjuk:** Benih tumbuh menjadi apa?
+
+### vk43 · HOTS [perlu diperiksa guru]
+
+> Empat teman antre: Edo tepat di belakang Fani. Gita paling depan. Hadi paling belakang.
+
+**Soal:** Orang yang berada di urutan kedua adalah …
+
+Jawaban:
+
+- ✔ Fani
+- Edo *(Edo di belakang Fani, jadi ia urutan ketiga.)*
+- Hadi *(Hadi paling belakang, urutan keempat.)*
+
+Alasan:
+
+- ✔ Urutan dua dan tiga tersisa untuk Fani lalu Edo.
+- Nama yang disebut pertama berada di urutan kedua. *(Edo disebut pertama tetapi urutannya ketiga.)*
+
+**Petunjuk:** Isi dulu posisi depan dan belakang.
+
+### vk44 · MOTS [perlu diperiksa guru]
+
+> Kata-kata ini akan diurutkan seperti di kamus: pagi, padi, pahat.
+
+**Soal:** Urutan yang benar adalah …
+
+Jawaban:
+
+- ✔ padi, pagi, pahat
+- pagi, padi, pahat *(Huruf ketiga d lebih dulu daripada g.)*
+- pahat, padi, pagi *(Huruf h berada setelah d dan g.)*
+
+Alasan:
+
+- ✔ Dua huruf awal sama, jadi huruf ketiga yang dibandingkan.
+- Kata terpendek selalu di depan. *(Kamus mengurutkan menurut abjad.)*
+
+**Petunjuk:** Bandingkan huruf ketiganya.
+
+### vk45 · HOTS [perlu diperiksa guru]
+
+> Kode rahasia: KATA ditulis LBUB.
+
+**Soal:** Dengan aturan yang sama, BUKU ditulis …
+
+Jawaban:
+
+- ✔ CVLV
+- ATJT *(Itu mundur satu huruf, padahal K menjadi L berarti maju.)*
+- CULU *(Hanya huruf pertama dan ketiga yang diubah, padahal semua huruf berubah.)*
+
+Alasan:
+
+- ✔ Setiap huruf diganti huruf sesudahnya dalam abjad.
+- Hanya huruf vokal yang diganti. *(K dan T juga berubah.)*
+
+**Petunjuk:** Huruf apa sesudah K?
+
+### vk46 · HOTS [perlu diperiksa guru]
+
+> Lima anak duduk sebaris. Oki di tengah. Putu di ujung kiri. Qori tepat di kanan Oki. Rara tidak di ujung kanan. Satu anak lagi bernama Sari.
+
+**Soal:** Siapa yang duduk di ujung kanan?
+
+Jawaban:
+
+- ✔ Sari
+- Qori *(Qori tepat di kanan Oki, yaitu kursi keempat, bukan kelima.)*
+- Rara *(Teks menyebut Rara tidak di ujung kanan.)*
+
+Alasan:
+
+- ✔ Kursi lain sudah terisi atau tertutup bagi Rara, tersisa Sari untuk kursi kelima.
+- Nama yang disebut terakhir pasti duduk paling kanan. *(Posisi ditentukan oleh petunjuk, bukan urutan penyebutan.)*
+
+**Petunjuk:** Gambar lima kursi dan isi yang sudah pasti.
+
+### vk47 · HOTS [perlu diperiksa guru]
+
+> "Setiap benda logam ditarik magnet," kata Riko. Lalu ia menemukan sendok aluminium yang tidak ditarik magnet.
+
+**Soal:** Temuan itu menunjukkan bahwa …
+
+Jawaban:
+
+- ✔ pernyataan Riko terlalu luas
+- magnetnya pasti rusak *(Aluminium memang tidak ditarik magnet.)*
+- sendok itu bukan logam *(Aluminium adalah logam.)*
+
+Alasan:
+
+- ✔ Satu contoh yang bertentangan sudah cukup untuk membantah kata "setiap".
+- Satu contoh tidak pernah berarti apa-apa. *(Untuk pernyataan "setiap", satu pengecualian sangat berarti.)*
+
+**Petunjuk:** Apa arti kata "setiap"?
+
+### vk48 · MOTS [perlu diperiksa guru]
+
+> Merah, kuning, hijau, cerah.
+
+**Soal:** Kata yang bukan nama warna adalah …
+
+Jawaban:
+
+- ✔ cerah
+- kuning *(Kuning adalah nama warna.)*
+- hijau *(Hijau adalah nama warna.)*
+
+Alasan:
+
+- ✔ Cerah menggambarkan terang, bukan menamai warna tertentu.
+- Cerah adalah warna paling muda. *(Cerah bisa dipakai untuk warna apa pun.)*
+
+**Petunjuk:** Bisakah kamu mengecat dengan "cerah"?
+
+## Taman Kata: Word Spark (kosakata Bahasa Inggris)
+
+### vk49 · HOTS [perlu diperiksa guru]
+
+> Nina wants to borrow a storybook. She does not want to buy it.
+
+**Soal:** Ke mana Nina sebaiknya pergi?
+
+Jawaban:
+
+- ✔ to the library
+- to the bookstore *(Di bookstore buku dibeli, padahal Nina tidak mau membeli.)*
+- to the bakery *(Bakery menjual roti.)*
+
+Alasan:
+
+- ✔ Borrow berarti meminjam, dan buku dipinjam di library.
+- Storybook hanya ada di toko. *(Perpustakaan juga punya buku cerita.)*
+
+**Petunjuk:** Apa bedanya borrow dan buy?
+
+### vk50 · HOTS [perlu diperiksa guru]
+
+> Mother is in the kitchen. She is holding a knife and some carrots.
+
+**Soal:** Kegiatan yang paling mungkin ia lakukan adalah …
+
+Jawaban:
+
+- ✔ preparing food
+- washing the car *(Mobil tidak dicuci di dapur dengan pisau.)*
+- taking a nap *(Orang yang tidur siang tidak memegang pisau.)*
+
+Alasan:
+
+- ✔ Dapur, pisau, dan wortel menunjukkan ia menyiapkan makanan.
+- Knife berarti bantal, jadi ia akan tidur. *(Knife berarti pisau.)*
+
+**Petunjuk:** Gabungkan tempat dan benda yang dipegang.
+
+### vk51 · HOTS [perlu diperiksa guru]
+
+> It is raining. Please take your ______.
+
+**Soal:** Kata yang paling tepat untuk mengisi titik-titik adalah …
+
+Jawaban:
+
+- ✔ umbrella
+- sunglasses *(Kacamata hitam dipakai saat terik, bukan hujan.)*
+- swimming trunks *(Celana renang tidak melindungi dari hujan.)*
+
+Alasan:
+
+- ✔ Saat raining, orang memerlukan pelindung dari air hujan.
+- Semua benda yang bisa dibawa cocok. *(Harus cocok dengan keadaan hujan.)*
+
+**Petunjuk:** Apa arti raining?
+
+### vk52 · HOTS [perlu diperiksa guru]
+
+> You use us to hear. You have two of us. What are we?
+
+**Soal:** Jawaban teka-teki itu adalah …
+
+Jawaban:
+
+- ✔ ears
+- eyes *(Jumlahnya dua, tetapi dipakai untuk melihat.)*
+- nose *(Hidung hanya satu dan dipakai untuk mencium.)*
+
+Alasan:
+
+- ✔ Hanya telinga yang berjumlah dua dan dipakai untuk mendengar.
+- Semua bagian tubuh yang berjumlah dua bisa jadi jawaban. *(Harus juga cocok dengan kegunaannya.)*
+
+**Petunjuk:** Ada dua syarat. Apa saja?
+
+### vk53 · MOTS [perlu diperiksa guru]
+
+> The opposite of "big" is ______.
+
+**Soal:** Lengkapi kalimat itu.
+
+Jawaban:
+
+- ✔ small
+- tall *(Tall berarti tinggi.)*
+- enormous *(Enormous berarti sangat besar, searti dengan big.)*
+
+Alasan:
+
+- ✔ Small berarti kecil, lawan dari big.
+- Tall adalah lawan big karena sama-sama ukuran. *(Sama-sama ukuran belum berarti berlawanan.)*
+
+**Petunjuk:** Big artinya besar. Apa lawannya?
+
+### vk54 · HOTS [perlu diperiksa guru]
+
+> She is a ______. She helps sick people in a hospital.
+
+**Soal:** Kata yang tepat adalah …
+
+Jawaban:
+
+- ✔ nurse
+- farmer *(Farmer bekerja di ladang.)*
+- firefighter *(Firefighter memadamkan kebakaran.)*
+
+Alasan:
+
+- ✔ Petunjuknya adalah sick people dan hospital.
+- Kata she selalu berarti perawat. *(She hanya berarti dia (perempuan).)*
+
+**Petunjuk:** Siapa yang merawat orang sakit?
+
+### vk55 · HOTS [perlu diperiksa guru]
+
+> Yesterday was Wednesday. The test is tomorrow.
+
+**Soal:** Pada hari apa ulangan itu?
+
+Jawaban:
+
+- ✔ Friday
+- Thursday *(Thursday adalah hari ini, padahal ulangannya besok.)*
+- Tuesday *(Tuesday adalah sehari sebelum Wednesday, sudah lewat.)*
+
+Alasan:
+
+- ✔ Kemarin Rabu, jadi hari ini Kamis dan besok Jumat.
+- Tomorrow berarti kemarin. *(Kemarin adalah yesterday.)*
+
+**Petunjuk:** Cari dulu hari ini hari apa.
+
+### vk56 · MOTS [perlu diperiksa guru]
+
+> The soup is very hot. Blow on it before you eat it.
+
+**Soal:** Kata "blow" berarti …
+
+Jawaban:
+
+- ✔ meniup
+- membuang ke tempat sampah *(Sup itu masih akan dimakan.)*
+- memasak ulang *(Sup sudah panas, tidak perlu dipanaskan lagi.)*
+
+Alasan:
+
+- ✔ Sup panas didinginkan dengan ditiup sebelum dimakan.
+- Blow berarti biru. *(Biru adalah blue.)*
+
+**Petunjuk:** Apa yang kamu lakukan pada sup panas?
+
+### vk57 · MOTS [perlu diperiksa guru]
+
+> We have breakfast at six o'clock in the morning.
+
+**Soal:** "Breakfast" artinya …
+
+Jawaban:
+
+- ✔ sarapan
+- makan malam *(Makan malam adalah dinner.)*
+- waktu istirahat sekolah *(Istirahat adalah break time.)*
+
+Alasan:
+
+- ✔ Breakfast adalah makan pertama di pagi hari.
+- Break berarti patah, jadi artinya makanan patah. *(Arti kata gabungan tidak dibaca seperti itu.)*
+
+**Petunjuk:** Apa nama kegiatan makan pada pukul enam pagi?
+
+### vk58 · MOTS [perlu diperiksa guru]
+
+> There are seven colors in a rainbow.
+
+**Soal:** "Rainbow" artinya …
+
+Jawaban:
+
+- ✔ pelangi
+- hujan deras *(Hujan deras adalah heavy rain.)*
+- awan mendung *(Awan adalah cloud.)*
+
+Alasan:
+
+- ✔ Pelangi dikenal memiliki tujuh warna.
+- Rain berarti hujan, jadi rainbow juga hujan. *(Rainbow adalah kata tersendiri.)*
+
+**Petunjuk:** Apa yang punya tujuh warna di langit?
+
+### vk59 · HOTS [perlu diperiksa guru]
+
+> Dina is thirsty. She opens the fridge.
+
+**Soal:** Benda yang paling mungkin ia ambil adalah …
+
+Jawaban:
+
+- ✔ a bottle of water
+- a pair of shoes *(Sepatu tidak menghilangkan haus.)*
+- a pencil case *(Kotak pensil tidak bisa diminum.)*
+
+Alasan:
+
+- ✔ Thirsty berarti haus, jadi ia mencari minuman.
+- Thirsty berarti lapar. *(Lapar adalah hungry.)*
+
+**Petunjuk:** Apa arti thirsty?
+
+### vk60 · MOTS [perlu diperiksa guru]
+
+> My father's sister is my ______.
+
+**Soal:** Lengkapi kalimat itu.
+
+Jawaban:
+
+- ✔ aunt
+- uncle *(Uncle adalah paman, laki-laki.)*
+- grandmother *(Grandmother adalah nenek.)*
+
+Alasan:
+
+- ✔ Saudara perempuan ayah disebut bibi, yaitu aunt.
+- Semua keluarga ayah disebut uncle. *(Uncle hanya untuk paman.)*
+
+**Petunjuk:** Sister berarti saudara perempuan.
+
+### vk61 · HOTS [perlu diperiksa guru]
+
+> The box is very heavy. I cannot ______ it alone.
+
+**Soal:** Kata yang tepat adalah …
+
+Jawaban:
+
+- ✔ lift
+- read *(Read berarti membaca.)*
+- drink *(Drink berarti minum.)*
+
+Alasan:
+
+- ✔ Benda yang berat sulit diangkat sendirian.
+- Heavy berarti menarik untuk dibaca. *(Heavy berarti berat.)*
+
+**Petunjuk:** Apa yang sulit dilakukan pada benda berat?
+
+### vk62 · MOTS [perlu diperiksa guru]
+
+> An elephant has a long trunk.
+
+**Soal:** "Trunk" pada kalimat itu berarti …
+
+Jawaban:
+
+- ✔ belalai
+- ekor *(Ekor adalah tail.)*
+- gading *(Gading adalah tusk.)*
+
+Alasan:
+
+- ✔ Bagian panjang yang khas pada gajah adalah belalainya.
+- Trunk berarti gajah. *(Gajah adalah elephant.)*
+
+**Petunjuk:** Bagian apa yang panjang di wajah gajah?
+
+### vk63 · MOTS [perlu diperiksa guru]
+
+> The shop is closed, so we go home.
+
+**Soal:** Kata "closed" berarti …
+
+Jawaban:
+
+- ✔ tutup
+- dekat *(Dekat adalah close tanpa d, dan dibaca berbeda.)*
+- murah *(Murah adalah cheap.)*
+
+Alasan:
+
+- ✔ Karena tidak bisa berbelanja, mereka pulang.
+- Closed berarti pakaian. *(Pakaian adalah clothes.)*
+
+**Petunjuk:** Mengapa mereka pulang?
+
+### vk64 · MOTS [perlu diperiksa guru]
+
+> I use a ruler to draw a straight line.
+
+**Soal:** "Ruler" pada kalimat itu berarti …
+
+Jawaban:
+
+- ✔ penggaris
+- penghapus *(Penghapus adalah eraser.)*
+- raja yang berkuasa *(Ruler bisa berarti penguasa, tetapi tidak untuk membuat garis.)*
+
+Alasan:
+
+- ✔ Garis lurus dibuat dengan bantuan penggaris.
+- Ruler selalu berarti penguasa. *(Arti kata bergantung pada kalimatnya.)*
+
+**Petunjuk:** Alat apa untuk membuat garis lurus?
+
+### vk65 · HOTS [perlu diperiksa guru]
+
+> Budi wakes up late. He is in a ______ to catch the bus.
+
+**Soal:** Kata yang tepat adalah …
+
+Jawaban:
+
+- ✔ hurry
+- holiday *(Orang yang libur tidak perlu mengejar bus.)*
+- garden *(Garden berarti kebun, tidak cocok dengan pola kalimat.)*
+
+Alasan:
+
+- ✔ Bangun kesiangan membuat orang terburu-buru.
+- In a hurry berarti sedang tidur. *(In a hurry berarti tergesa-gesa.)*
+
+**Petunjuk:** Bagaimana sikap orang yang kesiangan?
+
+### vk66 · MOTS [perlu diperiksa guru]
+
+> The cat is under the table.
+
+**Soal:** "Under" artinya …
+
+Jawaban:
+
+- ✔ di bawah
+- di atas *(Di atas adalah on.)*
+- di sebelah *(Di sebelah adalah next to.)*
+
+Alasan:
+
+- ✔ Under menunjukkan posisi lebih rendah dari meja.
+- Under berarti di dalam. *(Di dalam adalah in.)*
+
+**Petunjuk:** Jika kucing bersembunyi di dekat meja, di bagian mana biasanya ia berada?
+
+### vk67 · MOTS [perlu diperiksa guru]
+
+> A butterfly has beautiful wings.
+
+**Soal:** "Wings" artinya …
+
+Jawaban:
+
+- ✔ sayap
+- warna-warni *(Warna-warni adalah colorful.)*
+- kaki *(Kaki serangga adalah legs.)*
+
+Alasan:
+
+- ✔ Kupu-kupu memiliki sayap yang indah.
+- Wings berarti angin. *(Angin adalah wind.)*
+
+**Petunjuk:** Bagian apa yang dipakai kupu-kupu untuk terbang?
+
+### vk68 · HOTS [perlu diperiksa guru]
+
+> Sari always helps her friends. She is very ______.
+
+**Soal:** Kata yang paling tepat adalah …
+
+Jawaban:
+
+- ✔ kind
+- lazy *(Lazy berarti malas, bertentangan dengan suka menolong.)*
+- noisy *(Noisy berarti berisik, tidak berhubungan dengan menolong.)*
+
+Alasan:
+
+- ✔ Suka menolong menunjukkan sifat baik hati.
+- Semua kata sifat cocok sesudah very. *(Harus cocok dengan kalimat pertama.)*
+
+**Petunjuk:** Sifat apa yang dimiliki penolong?
+
+### vk69 · HOTS [perlu diperiksa guru]
+
+> Rio drinks milk twice a day.
+
+**Soal:** Berapa gelas susu yang ia minum dalam tiga hari, jika sekali minum satu gelas?
+
+Jawaban:
+
+- ✔ six
+- five *(Hitung lagi: dua gelas setiap hari selama tiga hari.)*
+- three *(Itu kalau ia minum sekali sehari.)*
+
+Alasan:
+
+- ✔ Twice a day berarti dua kali sehari, lalu dikali tiga hari.
+- Twice berarti tiga kali. *(Twice berarti dua kali.)*
+
+**Petunjuk:** Berapa kali sehari ia minum?
+
+### vk70 · HOTS [perlu diperiksa guru]
+
+> The road is slippery after the rain. Walk ______.
+
+**Soal:** Kata yang tepat adalah …
+
+Jawaban:
+
+- ✔ carefully
+- quickly *(Berjalan cepat di jalan licin berbahaya.)*
+- sleepily *(Berjalan sambil mengantuk menambah risiko jatuh.)*
+
+Alasan:
+
+- ✔ Slippery berarti licin, jadi perlu hati-hati.
+- Slippery berarti kering. *(Sesudah hujan jalan menjadi licin.)*
+
+**Petunjuk:** Apa arti slippery?
+
+### vk71 · MOTS [perlu diperiksa guru]
+
+> We plant rice in the field.
+
+**Soal:** "Field" artinya …
+
+Jawaban:
+
+- ✔ ladang atau sawah
+- halaman buku *(Halaman buku adalah page.)*
+- gudang *(Gudang adalah warehouse.)*
+
+Alasan:
+
+- ✔ Padi ditanam di lahan terbuka.
+- Field berarti perasaan. *(Perasaan adalah feeling.)*
+
+**Petunjuk:** Di mana petani menanam padi?
+
+### vk72 · HOTS [perlu diperiksa guru]
+
+> Tom does not like sweet food. He says no to the ______.
+
+**Soal:** Makanan yang paling mungkin ia tolak adalah …
+
+Jawaban:
+
+- ✔ cake
+- salted fish *(Ikan asin rasanya asin, bukan manis.)*
+- fried tofu *(Tahu goreng umumnya gurih.)*
+
+Alasan:
+
+- ✔ Sweet berarti manis, dan kue rasanya manis.
+- Sweet berarti asin. *(Asin adalah salty.)*
+
+**Petunjuk:** Mana yang rasanya manis?
+
+### vk73 · MOTS [perlu diperiksa guru]
+
+> Please be quiet. The baby is sleeping.
+
+**Soal:** "Quiet" artinya …
+
+Jawaban:
+
+- ✔ tenang, tidak berisik
+- cukup atau lumayan *(Itu quite, ejaannya berbeda.)*
+- cepat *(Cepat adalah quick.)*
+
+Alasan:
+
+- ✔ Bayi yang tidur tidak boleh terganggu suara.
+- Quiet berarti keluar. *(Keluar adalah out.)*
+
+**Petunjuk:** Apa yang diminta agar bayi tidak bangun?
+
+## Taman Kata: Sentence Shield (kalimat dan bacaan Bahasa Inggris)
+
+### vs3 · HOTS [perlu diperiksa guru]
+
+> A note says: "Dear Dara, I cannot come at three. Let's meet one hour later. From Lia."
+
+**Soal:** Pukul berapa Lia ingin bertemu?
+
+Jawaban:
+
+- ✔ pukul empat
+- pukul dua *(Later berarti sesudahnya, bukan sebelumnya.)*
+- pukul tiga tepat *(Lia menulis ia tidak bisa datang pukul tiga.)*
+
+Alasan:
+
+- ✔ One hour later berarti satu jam setelah pukul tiga.
+- Angka yang disebut di surat pasti jawabannya. *(Pukul tiga justru waktu yang tidak bisa.)*
+
+**Petunjuk:** Apa arti later?
+
+### vk74 · MOTS [perlu diperiksa guru]
+
+> She ______ to school every day.
+
+**Soal:** Kata yang tepat adalah …
+
+Jawaban:
+
+- ✔ goes
+- go *(Subjek she memerlukan tambahan -es pada kalimat kebiasaan.)*
+- going *(Going memerlukan is di depannya.)*
+
+Alasan:
+
+- ✔ Untuk he, she, it pada kebiasaan, kata kerja mendapat -s atau -es.
+- Every day menunjukkan kejadian kemarin. *(Every day berarti setiap hari.)*
+
+**Petunjuk:** Subjeknya she. Apa yang ditambahkan pada go?
+
+### vk75 · MOTS [perlu diperiksa guru]
+
+> They ______ playing football now.
+
+**Soal:** Lengkapi kalimat itu.
+
+Jawaban:
+
+- ✔ are
+- is *(Is dipakai untuk he, she, it, bukan they.)*
+- am *(Am hanya untuk I.)*
+
+Alasan:
+
+- ✔ They adalah jamak, jadi memakai are.
+- Now selalu memakai am. *(Pilihan am, is, are bergantung pada subjek.)*
+
+**Petunjuk:** They berarti mereka.
+
+### vk76 · HOTS [perlu diperiksa guru]
+
+> Andi has a red bag. Beni's bag is blue. Cici's bag is the same color as Andi's.
+
+**Soal:** Warna tas Cici adalah …
+
+Jawaban:
+
+- ✔ red
+- blue *(Biru adalah tas Beni, sedangkan Cici sama dengan Andi.)*
+- green *(Warna hijau tidak disebut sama sekali.)*
+
+Alasan:
+
+- ✔ "The same color as Andi's" berarti warnanya sama dengan tas Andi.
+- Cici disebut setelah Beni, jadi sama dengan Beni. *(Urutan tidak menentukan. Baca frasa "as Andi's".)*
+
+**Petunjuk:** Tas siapa yang warnanya sama dengan tas Cici?
+
+### vk77 · HOTS [perlu diperiksa guru]
+
+> "______ is the ball?" "It is under the chair." "______ put it there?" "Rio did."
+
+**Soal:** Pasangan kata tanya yang tepat adalah …
+
+Jawaban:
+
+- ✔ Where … Who
+- What … Who *(Jawaban pertama menyebut letak, jadi bukan what.)*
+- Where … When *(Jawaban kedua menyebut orang, bukan waktu.)*
+
+Alasan:
+
+- ✔ Jawaban pertama menyebut letak, jawaban kedua menyebut orang.
+- Pertanyaan tentang bola selalu memakai what. *(Kata tanya ditentukan oleh jawabannya.)*
+
+**Petunjuk:** Lihat kedua jawabannya. Masing-masing menjelaskan apa?
+
+### vk78 · HOTS [perlu diperiksa guru]
+
+> The sign says: "Keep off the grass."
+
+**Soal:** Apa yang harus dilakukan pengunjung?
+
+Jawaban:
+
+- ✔ tidak menginjak rumput
+- merawat dan menyiram rumput *(Keep off berarti menjauh, bukan merawat.)*
+- duduk di atas rumput *(Itu justru yang dilarang.)*
+
+Alasan:
+
+- ✔ Keep off berarti jangan berada di atasnya.
+- Keep berarti menyimpan, jadi rumput boleh dibawa pulang. *(Keep off adalah satu ungkapan larangan.)*
+
+**Petunjuk:** Mengapa taman memasang tanda seperti itu?
+
+### vk79 · MOTS [perlu diperiksa guru]
+
+> There ______ three apples on the table.
+
+**Soal:** Lengkapi kalimat itu.
+
+Jawaban:
+
+- ✔ are
+- is *(Three apples jamak, jadi bukan is.)*
+- has *(Pola ini memakai there is atau there are.)*
+
+Alasan:
+
+- ✔ Benda yang disebut lebih dari satu.
+- Table berjumlah satu, jadi memakai is. *(Yang menentukan adalah benda sesudah there, yaitu apples.)*
+
+**Petunjuk:** Berapa jumlah apelnya?
+
+### vk80 · MOTS [perlu diperiksa guru]
+
+> Rudi: "I was sick yesterday, so I stayed at home."
+
+**Soal:** Mengapa Rudi tinggal di rumah?
+
+Jawaban:
+
+- ✔ karena ia sakit kemarin
+- karena hari itu libur sekolah *(Libur tidak disebut.)*
+- karena ia akan sakit besok *(Yesterday berarti kemarin, sudah terjadi.)*
+
+Alasan:
+
+- ✔ Kata "so" menghubungkan sebab dengan akibatnya.
+- Kalimat sesudah "so" adalah penyebab. *(Terbalik: sesudah so adalah akibat.)*
+
+**Petunjuk:** Apa yang disebut sebelum kata so?
+
+### vk81 · HOTS [perlu diperiksa guru]
+
+> "Sinta and I ______ in the same class. Sinta ______ my best friend."
+
+**Soal:** Pasangan kata yang tepat adalah …
+
+Jawaban:
+
+- ✔ are … is
+- am … is *("Sinta and I" berjumlah dua orang, jadi tidak memakai am.)*
+- are … are *(Kalimat kedua hanya tentang Sinta, satu orang.)*
+
+Alasan:
+
+- ✔ Subjek pertama jamak, subjek kedua tunggal.
+- Kalimat yang memuat I selalu memakai am. *("Sinta and I" berarti kami berdua.)*
+
+**Petunjuk:** Hitung jumlah orang pada tiap subjek.
+
+### vk82 · HOTS [perlu diperiksa guru]
+
+> Mira gets up at 5. She takes a bath, then has breakfast. After that, she goes to school.
+
+**Soal:** Apa yang dilakukan Mira tepat sebelum sarapan?
+
+Jawaban:
+
+- ✔ mandi
+- pergi ke sekolah *(Itu dilakukan setelah sarapan.)*
+- tidur siang *(Tidur siang tidak disebut.)*
+
+Alasan:
+
+- ✔ Kata "then" menunjukkan sarapan dilakukan setelah mandi.
+- Kegiatan pertama di teks selalu tepat sebelum sarapan. *(Bangun tidur bukan kegiatan tepat sebelumnya.)*
+
+**Petunjuk:** Perhatikan kata then.
+
+### vk83 · MOTS [perlu diperiksa guru]
+
+> Yesterday we ______ a movie.
+
+**Soal:** Lengkapi kalimat itu.
+
+Jawaban:
+
+- ✔ watched
+- watch *(Yesterday menunjukkan waktu lampau.)*
+- watching *(Watching memerlukan was atau were.)*
+
+Alasan:
+
+- ✔ Kejadian lampau memakai bentuk -ed pada kata kerja ini.
+- We selalu memakai watching. *(Bentuk kata kerja ditentukan oleh waktunya.)*
+
+**Petunjuk:** Yesterday artinya kemarin.
+
+### vk84 · HOTS [perlu diperiksa guru]
+
+> "The museum is open from Tuesday to Sunday."
+
+**Soal:** Pada hari apa museum tutup?
+
+Jawaban:
+
+- ✔ Monday
+- Sunday *(Sunday termasuk hari buka.)*
+- Tuesday *(Tuesday adalah hari pertama buka.)*
+
+Alasan:
+
+- ✔ Rentang Selasa sampai Minggu hanya tidak mencakup Senin.
+- Museum selalu tutup di hari terakhir yang disebut. *("To Sunday" berarti sampai dan termasuk Minggu.)*
+
+**Petunjuk:** Sebutkan tujuh hari, lalu coret yang buka.
+
+### vk85 · MOTS [perlu diperiksa guru]
+
+> This is ______ umbrella.
+
+**Soal:** Kata yang tepat adalah …
+
+Jawaban:
+
+- ✔ an
+- a *(Umbrella diawali bunyi vokal.)*
+- two *(Umbrella tanpa -s hanya satu.)*
+
+Alasan:
+
+- ✔ Sebelum bunyi vokal dipakai an.
+- Semua benda memakai a. *(Bunyi awal kata menentukan a atau an.)*
+
+**Petunjuk:** Bunyi awal umbrella apa?
+
+### vk86 · HOTS [perlu diperiksa guru]
+
+> Ana is taller than Bela. Bela is taller than Citra.
+
+**Soal:** Siapa yang paling pendek?
+
+Jawaban:
+
+- ✔ Citra
+- Ana *(Ana lebih tinggi daripada Bela, jadi paling tinggi.)*
+- Bela *(Masih ada Citra yang lebih pendek daripada Bela.)*
+
+Alasan:
+
+- ✔ Citra lebih pendek daripada Bela, yang lebih pendek daripada Ana.
+- Taller berarti lebih pendek. *(Taller berarti lebih tinggi.)*
+
+**Petunjuk:** Tulis urutan tingginya.
+
+### vk87 · HOTS [perlu diperiksa guru]
+
+> "Can your brother swim?" "No, ______. He is still learning."
+
+**Soal:** Lengkapi jawaban singkat itu.
+
+Jawaban:
+
+- ✔ he can't
+- he can *(Jawabannya diawali No dan ia masih belajar.)*
+- he isn't *(Pertanyaan diawali can, jadi jawabannya memakai can.)*
+
+Alasan:
+
+- ✔ Kata bantunya can, dalam bentuk tidak karena ia belum bisa.
+- Sesudah No selalu memakai isn't. *(Kata bantu mengikuti pertanyaan.)*
+
+**Petunjuk:** Lihat kata pertama pertanyaan, lalu kata No.
+
+### vk88 · MOTS [perlu diperiksa guru]
+
+> A recipe says: "Wash the vegetables before you cut them."
+
+**Soal:** Mana yang harus dilakukan lebih dulu?
+
+Jawaban:
+
+- ✔ mencuci sayur
+- memotong sayur *("Before you cut" berarti mencuci dilakukan sebelum memotong.)*
+- memasak sayur *(Memasak tidak disebut dalam kalimat itu.)*
+
+Alasan:
+
+- ✔ Before menunjukkan mencuci terjadi lebih awal daripada memotong.
+- Yang disebut terakhir dilakukan lebih dulu. *(Lihat arti before, bukan urutan kata saja.)*
+
+**Petunjuk:** Cari kata yang menunjukkan urutan. Apa artinya?
+
+### vk89 · MOTS [perlu diperiksa guru]
+
+> ______ do you live? I live in Bogor.
+
+**Soal:** Kata tanya yang tepat adalah …
+
+Jawaban:
+
+- ✔ Where
+- Who *(Who menanyakan orang.)*
+- How old *(How old menanyakan umur.)*
+
+Alasan:
+
+- ✔ Jawabannya nama tempat, jadi pertanyaannya where.
+- Bogor adalah nama orang. *(Bogor adalah nama kota.)*
+
+**Petunjuk:** Jawabannya berupa apa?
+
+### vk90 · HOTS [perlu diperiksa guru]
+
+> "Although it was raining, Joni went to the field to play."
+
+**Soal:** Apa yang dilakukan Joni?
+
+Jawaban:
+
+- ✔ tetap pergi bermain walaupun hujan
+- tidak jadi bermain karena hujan *(Kalimat menyebut ia pergi ke lapangan.)*
+- pergi bermain setelah hujan reda *(Tidak disebut hujannya berhenti.)*
+
+Alasan:
+
+- ✔ Although berarti walaupun, menunjukkan hal yang berlawanan.
+- Although berarti karena. *(Karena adalah because.)*
+
+**Petunjuk:** Apa arti although?
+
+### vk91 · MOTS [perlu diperiksa guru]
+
+> My bag is ______ than yours.
+
+**Soal:** Lengkapi kalimat itu.
+
+Jawaban:
+
+- ✔ bigger
+- big *(Perbandingan dengan than memerlukan akhiran -er.)*
+- biggest *(Biggest dipakai untuk yang paling besar.)*
+
+Alasan:
+
+- ✔ Than dipakai untuk membandingkan dua benda.
+- Than berarti paling. *(Than berarti daripada.)*
+
+**Petunjuk:** Dua tas dibandingkan.
+
+### vk92 · HOTS [perlu diperiksa guru]
+
+> "No food or drink in the computer room."
+
+**Soal:** Siapa yang melanggar aturan itu?
+
+Jawaban:
+
+- ✔ anak yang minum jus di ruang komputer
+- anak yang makan roti di kantin sekolah *(Aturan hanya berlaku di ruang komputer.)*
+- anak yang mengetik di ruang komputer *(Mengetik bukan makan atau minum.)*
+
+Alasan:
+
+- ✔ Drink termasuk yang dilarang di ruang itu.
+- Aturan itu berlaku di seluruh sekolah. *(Disebut khusus ruang komputer.)*
+
+**Petunjuk:** Di mana dan apa yang dilarang?
+
+### vk93 · MOTS [perlu diperiksa guru]
+
+> He ______ not like milk.
+
+**Soal:** Kata yang tepat adalah …
+
+Jawaban:
+
+- ✔ does
+- do *(Subjek he memakai does.)*
+- is *(Is tidak dipakai sebelum not like.)*
+
+Alasan:
+
+- ✔ Kalimat negatif untuk he memakai does not.
+- Milk tidak bisa dihitung, jadi memakai is. *(Yang menentukan adalah subjek he.)*
+
+**Petunjuk:** Subjeknya he.
+
+### vk94 · HOTS [perlu diperiksa guru]
+
+> Dodi: "I have ten marbles. I give three to Eko and get two from Fajar."
+
+**Soal:** Berapa kelereng Dodi sekarang?
+
+Jawaban:
+
+- ✔ nine
+- five *(Dua kelereng dari Fajar menambah, bukan mengurangi.)*
+- fifteen *(Tiga kelereng untuk Eko mengurangi, bukan menambah.)*
+
+Alasan:
+
+- ✔ Give mengurangi milik Dodi, sedangkan get menambahnya.
+- Give dan get sama artinya. *(Give berarti memberi, get berarti menerima.)*
+
+**Petunjuk:** Apa arti give dan get?
+
+### vk95 · MOTS [perlu diperiksa guru]
+
+> Sit down, ______.
+
+**Soal:** Kata yang membuat perintah itu sopan adalah …
+
+Jawaban:
+
+- ✔ please
+- sorry *(Sorry dipakai untuk meminta maaf.)*
+- goodbye *(Goodbye dipakai saat berpisah.)*
+
+Alasan:
+
+- ✔ Please berarti tolong atau silakan.
+- Sorry berarti silakan. *(Sorry berarti maaf.)*
+
+**Petunjuk:** Kata ajaib untuk meminta dengan sopan.
+
+### vk96 · HOTS [perlu diperiksa guru]
+
+> Eka looks at the clock. "Oh no, the class started ten minutes ago!"
+
+**Soal:** Bagaimana keadaan Eka?
+
+Jawaban:
+
+- ✔ ia terlambat masuk kelas
+- ia datang sepuluh menit lebih awal *(Ago menunjukkan sudah lewat.)*
+- ia sudah selesai belajar *(Kelas baru dimulai sepuluh menit yang lalu, belum selesai.)*
+
+Alasan:
+
+- ✔ Kelas sudah mulai sepuluh menit yang lalu.
+- Ago berarti lagi atau nanti. *(Ago berarti yang lalu.)*
+
+**Petunjuk:** Apa arti ago?
+
+### vk97 · MOTS [perlu diperiksa guru]
+
+> We are happy. ______ smile at our teacher.
+
+**Soal:** Kata ganti yang tepat adalah …
+
+Jawaban:
+
+- ✔ We
+- Us *(Us dipakai sebagai objek, bukan subjek.)*
+- Our *(Our menunjukkan milik.)*
+
+Alasan:
+
+- ✔ Kata itu menjadi subjek kalimat, jadi dipakai we.
+- Smile selalu diawali our. *(Our harus diikuti benda miliknya.)*
+
+**Petunjuk:** Siapa yang tersenyum?
