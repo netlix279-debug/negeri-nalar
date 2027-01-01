@@ -1184,7 +1184,7 @@ function gambarTeman(daftar){
   let p=posTeman[uid];if(!p||p.m!==o.m)p=posTeman[uid]={m:o.m,x:o.x,y:o.y,f:0};
   const dx=o.x-p.x,dy=o.y-p.y,jalan=Math.hypot(dx,dy)>.06;p.x+=dx*.12;p.y+=dy*.12;p.f+=jalan?.22:.05;
   const rupa=Object.assign({},TOKOH[o.t]||TOKOH.dara,...String(o.k||'').split(',').map(id=>KOSTUM.find(k=>k.id===id)?.o));
-  daftar.push([p.y,()=>{cx.save();cx.translate(p.x*U,p.y*U+10);orang(cx,rupa,o.a|0,p.f,jalan);cx.restore();teksKanvas(o.n,p.x*U,p.y*U+30,13,'#bff3f6');if(PESAN[o.p])balonDi(p.x*U,p.y*U-56,PESAN[o.p])}])}}
+  daftar.push([p.y,()=>{cx.save();cx.translate(p.x*U,p.y*U+10);orang(cx,rupa,o.a|0,p.f,jalan);cx.restore();teksKanvas(o.n,p.x*U,p.y*U-48,11,'#bff3f6');if(PESAN[o.p])balonDi(p.x*U,p.y*U-66,PESAN[o.p])}])}}
 function layarBareng(){
  if(ruang){const t=temanAktif();return buka(el('h2','','Ruang '+ruang.kode),el('p','',ruang.putus?'Sambungan terputus, mencoba lagi…':'Bagikan kode ini ke temanmu.'),el('p','',t.length?'Di ruang ini: '+t.map(([,o])=>o.n).join(', '):'Belum ada teman di ruang ini.'),tombol('Perbarui daftar',layarBareng,'sepi'),tombol('Keluar dari ruang',()=>{tinggalkanRuang();layarBareng()},'sepi'),tombol('Tutup',tutupBicara))}
  const i=el('input');i.maxLength=5;i.placeholder='Kode ruang';i.setAttribute('aria-label','Kode ruang');i.autocapitalize='characters';const ket=el('p','','');
@@ -1733,7 +1733,8 @@ function gambar(){
  gambarTeman(daftar);
  daftar.sort((a,b)=>a[0]-b[0]).forEach(d=>d[1]());
  atasSemua.forEach(f=>f());
- gambarBalon(S.x*U,S.y*U-56);
+ teksKanvas(akun?akun.nama:namaku(),S.x*U,S.y*U-48,11,'#fffaf0');
+ gambarBalon(S.x*U,S.y*U-66);
  for(const p of partikel)bulat(cx,p.x*U,p.y*U,5*p.u+1,p.w);
  for(const p of angka)teksKanvas(p.s,p.x*U,p.y*U-(1-p.u)*26,p.s==='!'?34:17,p.w);
  cx.restore();
