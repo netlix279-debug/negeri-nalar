@@ -45,3 +45,40 @@ Setiap kompetensi dilacak secara terpisah di Buku Kompetensi. Indikator di bawah
 ## Catatan untuk Prototipe
 
 Untuk tahap awal, lacak **L1, L2, L3, dan M1**. Kompetensi lain ditambahkan setelah wilayahnya dibuat.
+
+## Cakupan Materi Persiapan Masuk
+
+Daftar dari pengguna (2027-01-01). Tanda: ✅ ada di prototipe, 🟡 baru sebagian, ⬜ belum ada. "Ada" berarti sudah ada soalnya, belum berarti cukup banyak atau sudah diperiksa guru.
+
+### 1. Kuantitatif dan matematika
+
+| Materi | Status |
+|---|---|
+| Pecahan | ✅ |
+| Desimal | 🟡 satu soal |
+| Persen, bilangan bulat, FPB/KPK, pola bilangan | ⬜ |
+| Perbandingan senilai dan berbalik nilai, tiga besaran, skala peta, pembesaran bangun | ⬜ |
+| Keliling dan luas, volume, sudut, kecepatan-jarak-waktu | ⬜ |
+| Tabel dan diagram, peluang sederhana, pola dan aljabar dasar | ⬜ |
+
+### 2. Literasi dan kemampuan verbal
+
+| Materi | Status |
+|---|---|
+| Ide pokok, menyimpulkan, fakta dan opini | ✅ |
+| Makna tersirat | 🟡 lewat soal kesimpulan |
+| Sinonim, antonim, analogi, klasifikasi kata, kosakata dalam konteks | ⬜ |
+| Bahasa Inggris dasar (tergantung ketentuan sekolah tujuan) | ⬜ |
+
+### 3. IPA dan IPS
+
+| Materi | Status |
+|---|---|
+| Makhluk hidup dan lingkungan | ⬜ |
+| Zat, energi, dan perubahan | ⬜ |
+| Gaya, cahaya, listrik, dan tata surya | ⬜ |
+| IPS kelas 4–6 (alam dan sumber daya, ekonomi, sosial, sejarah, wilayah Indonesia dan Asia Tenggara) | ⬜ |
+
+### 4. Survei karakter
+
+⬜ Belum ada. Bagian ini tidak punya jawaban benar atau salah yang boleh dijadikan serangan. Anak diminta menjawab jujur, jadi jangan diberi hadiah atau hukuman di dalam permainan.
