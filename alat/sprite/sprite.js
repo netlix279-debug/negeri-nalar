@@ -1,6 +1,7 @@
 import * as X from './model.js';
 import {NAMA,buatMonster} from './monster.js';
 import * as B from './benda.js';
+import * as P from './pahlawan.js';
 const {T,M,F,m,bola,sil,kps,batang,bonyok,U,pilih}=X;
 const R=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.setClearColor(0,0);
 const daftar=[];
@@ -29,25 +30,23 @@ const grup=(...a)=>{const g=new T.Group();g.add(...a);return g};
 const dalam=fn=>{const g=new T.Group();fn(g);return g};
 
 /* ---------- tokoh ---------- */
-const TOKOH={dara:{kulit:0xd8996a,rambut:0x3a2230,bawah:0xe0463c,dasi:'d9402f',pita:'d9402f',ekor:true},
- sinta:{kulit:0xe9b48a,rambut:0x5a3018,bawah:0x2c4a8c,dasi:'23407a',pita:'1f9aa5',ekor:true},
- raka:{kulit:0xc48a5e,rambut:0x251c34,bawah:0xe0463c,dasi:'d9402f',celana:true},
- aji:{kulit:0xa36c46,rambut:0x1e1826,bawah:0x2c4a8c,dasi:'23407a',celana:true}};
 const hex=s=>parseInt(s,16);
-const ARAH={0:0,1:Math.PI,3:Math.PI/2},KOTAK=[-36,-82,72,96];
-function pose(o,arah,k){const g=X.orang(o);g.rotation.y=ARAH[arah];const h=new T.Group();h.add(g);h.rotation.x=-.2;h.scale.setScalar(.68);return h}
+const ARAH={0:0,1:Math.PI,3:Math.PI/2},KOTAK=[-36,-82,72,96],KOTAK_P=[-48,-98,96,114];
+const miringkan=g=>{const h=new T.Group();h.add(g);h.rotation.x=-.2;h.scale.setScalar(.68);return h};
+function pose(o,arah){const g=X.orang(o);g.rotation.y=ARAH[arah];return miringkan(g)}
 const AYUN=[0,.13,-.13];
-const snap=(nama,o,arah,fr,lapis)=>foto(nama,pose({...o,ayun:AYUN[fr]},arah),KOTAK,{f:3.4,bayang:false,lapis});
-for(const arah of [0,1,3])for(const fr of [0,1,2]){const k=`.${arah}.${fr}`,dasar={kulit:0xd8996a,rambut:0x3a2230,bawah:0xe0463c,baju:0xfbf8ff,ekor:true};
- for(const [n,o] of Object.entries(TOKOH))snap('t.'+n+k,{...o,baju:0xfbf8ff,pita:null,dasi:null},arah,fr,'badan');
- // baju dan dasi: badan tokoh rambut ekor dan pendek sedikit beda, cukup dua bentuk
- for(const w of ['ffffff','3f7fd0','2f9e5b','ffd23f','7a3fae'])snap('b.'+w+k,{...dasar,baju:w==='ffffff'?0xfbf8ff:hex(w)},arah,fr,'baju');
- for(const w of ['d9402f','23407a'])if(arah!==1)snap('d.'+w+k,{...dasar,dasi:hex(w)},arah,fr,'dasi');
+const snap=(nama,o,arah,fr,lapis,pakai)=>{const g=P.pahlawan({...o,ayun:AYUN[fr]});if(pakai)pakai(g);g.rotation.y=ARAH[arah];foto(nama,miringkan(g),KOTAK_P,{f:2.6,bayang:false,lapis})};
+const WARNA_JUBAH=[...new Set([...Object.values(P.SET).map(s=>s.jubah.toString(16).padStart(6,'0')),'3f7fd0','2f9e5b','ffd23f','7a3fae'])];
+for(const arah of [0,1,3])for(const fr of [0,1,2]){const k=`.${arah}.${fr}`,dasar={...P.HERO.sinta,set:'hutan'};
+ for(const [n,o] of Object.entries(P.HERO))for(const set of Object.keys(P.SET))snap(`t.${n}.${set}${k}`,{...o,set},arah,fr,'badan');
+ // jubah: dua bentuk (dengan dan tanpa lubang untuk rambut ekor), tanpa bawaan di punggung
+ for(const w of WARNA_JUBAH)for(const [akhir,h] of [['','raka'],['.e','sinta']])snap('b.'+w+akhir+k,{...P.HERO[h],set:'kata',jubah:hex(w)},arah,fr,'baju');
  if(fr)continue;const i=`.${arah}`;
- for(const w of ['d9402f','1f9aa5'])snap('h.pita'+w+i,{...dasar,pita:hex(w)},arah,0,'topi');
- for(const [j,w] of [['pet',0x23a6b4],['petani',0xcfa468],['bunga',0xff8fb3],['mahkota',0xffd23f]])snap('h.'+j+i,{...dasar,jenis:j,topi:w},arah,0,'topi');
- snap('k'+i,{...dasar,kacamata:true},arah,0,'kacamata');
- snap('r'+i,{...dasar,ransel:0xd9402f},arah,0,'ransel');
+ for(const set of Object.keys(P.SET))snap(`h.r_${set}${i}`,dasar,arah,0,'topi',g=>{const t=new T.Group();t.userData.lapis='topi';P.tutupKepala(t,set);g.children.at(-1).add(t)});
+ // topi toko memakai bentuk lama, dipasang di kepala pahlawan
+ for(const [j,w] of [['pet',0x23a6b4],['petani',0xcfa468],['bunga',0xff8fb3],['mahkota',0xffd23f]])snap('h.'+j+i,dasar,arah,0,'topi',g=>{const lama=X.orang({kulit:0,rambut:0,baju:0,bawah:0,jenis:j,topi:w});const kepala=lama.children.find(c=>c.isGroup),t=new T.Group();t.userData.lapis='topi';t.add(...kepala.children.filter(c=>c.userData.lapis==='topi'));g.children.at(-1).add(t)});
+ snap('k'+i,dasar,arah,0,'kacamata',g=>P.tambahan(g,'topeng'));
+ snap('r'+i,dasar,arah,0,'ransel',g=>P.tambahan(g,'sayap'));
 }
 const WARGA={wira:{kulit:0xb57a50,rambut:0xeeeaf6,baju:0x2f7a48,bawah:0x9a6a34,jubah:true,kumis:0xeeeaf6,topi:0x9a6a34},
  tika:{kulit:0xc78a5c,rambut:0x251a30,baju:0x23aab4,bawah:0x2c4a8c,ekor:true},

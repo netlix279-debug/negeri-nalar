@@ -15,7 +15,7 @@ const S = () => p.evaluate(() => JSON.parse(JSON.stringify(window.NN.S)));
 
 await p.goto(url); await p.click('#main');
 cek(await p.locator('.tokoh button').count() === 4, 'pemain baru memilih satu dari 4 tokoh');
-await klik('Raka'); cek((await S()).tokoh === 'raka', 'tokoh tersimpan');
+await klik('Kilat'); cek((await S()).tokoh === 'raka', 'tokoh tersimpan');
 await klik('Lanjut'); await klik('Lanjut'); await klik('Tutup');
 
 await p.click('#pesan'); await klik('Ayo semangat!'); await p.waitForTimeout(300);
@@ -25,7 +25,7 @@ cek((await S()).main === t0 && await p.isVisible('#jeda'), 'jeda menghentikan pe
 await p.screenshot({ path: '/tmp/w/f-jeda.png' }); await klik('Lanjutkan');
 
 await p.evaluate(() => { const N = window.NN; N.S.koin = 60; N.perbarui(); });
-await p.click('#tas'); await klik('Lemari Baju'); await klik('Kaos biru'); await klik('Topi petani');
+await p.click('#tas'); await klik('Lemari Baju'); await klik('Jubah biru'); await klik('Topi petani');
 cek((await S()).koin === 15 && (await S()).pakai.baju === 'biru', 'kostum dibeli dengan koin');
 cek(await p.locator('button:visible', { hasText: 'Mahkota emas' }).isDisabled(), 'kostum lencana terkunci');
 await p.screenshot({ path: '/tmp/w/f-lemari.png' }); await klik('Tutup');

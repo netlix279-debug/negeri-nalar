@@ -18,7 +18,7 @@ async function buat(p, pin) {
   await p.click('#main'); await klik(p, 'Buat akun baru');
   const nama = await p.locator('#bicaraisi h2').innerText();
   await p.fill('input[aria-label="PIN 6 angka"]', pin); await p.fill('input[aria-label="Ulangi PIN"]', pin); await klik(p, 'Buat akun');
-  await p.waitForSelector('.tokoh'); await klik(p, 'Sinta'); await klik(p, 'Lanjut'); await klik(p, 'Lanjut'); await klik(p, 'Tutup');
+  await p.waitForSelector('.tokoh'); await klik(p, 'Bintang'); await klik(p, 'Lanjut'); await klik(p, 'Lanjut'); await klik(p, 'Tutup');
   return nama;
 }
 await fetch(`${DB}/.json?ns=${NS}`, { method: 'DELETE', headers: { authorization: 'Bearer owner' } });

@@ -1253,23 +1253,23 @@ function orang(c,o,arah,fase,gerak){
  else if(o.ransel){garis(c,[[-7,-27],[-7,-17]],3,o.ransel);garis(c,[[7,-27],[7,-17]],3,o.ransel)}
  c.restore()}
 // Tokoh pemain. Nama sudah ditentukan, tidak diketik anak.
-const TOKOH={dara:{nama:'Dara',kulit:'#c98a5e',rambut:'#2a1a22',baju:'#fff',bawah:'#d9402f',dasi:'#d9402f',pita:'#d9402f',ekor:true},
- sinta:{nama:'Sinta',kulit:'#e0a97e',rambut:'#4a2512',baju:'#fff',bawah:'#23407a',dasi:'#23407a',pita:'#1f9aa5',ekor:true},
- raka:{nama:'Raka',kulit:'#b97a50',rambut:'#1b1426',baju:'#fff',bawah:'#d9402f',dasi:'#d9402f',celana:true},
- aji:{nama:'Aji',kulit:'#8f5a38',rambut:'#15101c',baju:'#fff',bawah:'#23407a',dasi:'#23407a',celana:true}};
+const TOKOH={raka:{nama:'Kilat',kulit:'#f0bd95',rambut:'#31479c',baju:'#2456d6',bawah:'#1a2a63',celana:true},
+ sinta:{nama:'Bintang',kulit:'#f3c6a2',rambut:'#ff6fb5',baju:'#7b3fd1',bawah:'#3d1f73',ekor:true},
+ aji:{nama:'Bara',kulit:'#bd8057',rambut:'#d9432a',baju:'#e8622a',bawah:'#332a4f',celana:true},
+ dara:{nama:'Rimba',kulit:'#dc9f70',rambut:'#74462a',baju:'#1f9a63',bawah:'#17503f',ekor:true}};
 // Kostum hanya mengubah tampilan. harga = koin permainan, lencana = jumlah lencana yang dibutuhkan. Tidak ada uang asli.
 const KOSTUM=[
- {id:'biru',j:'baju',n:'Kaos biru',harga:15,o:{baju:'#3f7fd0',dasi:null}},
- {id:'hijau',j:'baju',n:'Kaos hijau',harga:15,o:{baju:'#2f9e5b',dasi:null}},
- {id:'kuning',j:'baju',n:'Kaos kuning',harga:20,o:{baju:'#ffd23f',dasi:null}},
- {id:'ungu',j:'baju',n:'Kaos ungu',harga:20,o:{baju:'#7a3fae',dasi:null}},
- {id:'pet',j:'topi',n:'Topi olahraga',harga:25,o:{topi:'#1f9aa5',jenis:'pet',pita:null}},
+ {id:'biru',j:'baju',n:'Jubah biru',harga:15,o:{baju:'#3f7fd0',jubah:'#3f7fd0'}},
+ {id:'hijau',j:'baju',n:'Jubah hijau',harga:15,o:{baju:'#2f9e5b',jubah:'#2f9e5b'}},
+ {id:'kuning',j:'baju',n:'Jubah kuning',harga:20,o:{baju:'#ffd23f',jubah:'#ffd23f'}},
+ {id:'ungu',j:'baju',n:'Jubah ungu',harga:20,o:{baju:'#7a3fae',jubah:'#7a3fae'}},
+ {id:'pet',j:'topi',n:'Topi penjelajah',harga:25,o:{topi:'#1f9aa5',jenis:'pet',pita:null}},
  {id:'petani',j:'topi',n:'Topi petani',harga:30,o:{topi:'#c99c62',jenis:'petani',pita:null}},
  {id:'bunga',j:'topi',n:'Mahkota bunga',lencana:1,o:{topi:'#ff8fb3',jenis:'bunga',pita:null}},
  {id:'mahkota',j:'topi',n:'Mahkota emas',lencana:3,o:{topi:'#ffd23f',jenis:'mahkota',pita:null}},
- {id:'kacamata',j:'aksesori',n:'Kacamata',harga:20,o:{kacamata:true}},
- {id:'ransel',j:'aksesori',n:'Ransel merah',harga:30,o:{ransel:'#d9402f'}}];
-const namaku=()=>TOKOH[S.tokoh]?.nama||'Dara';
+ {id:'kacamata',j:'aksesori',n:'Topeng pahlawan',harga:20,o:{kacamata:true}},
+ {id:'ransel',j:'aksesori',n:'Sayap cahaya',harga:30,o:{ransel:'#d9402f'}}];
+const namaku=()=>TOKOH[S.tokoh]?.nama||'Rimba';
 const pemain=()=>Object.assign({},TOKOH[S.tokoh]||TOKOH.dara,...Object.values(S.pakai||{}).map(id=>KOSTUM.find(k=>k.id===id)?.o));
 const WARGA={wira:{nama:'Pak Wira',kulit:'#a86d45',rambut:'#e9e4f2',baju:'#2b6b3f',bawah:'#8a5a2b',jubah:true,kumis:'#e9e4f2',topi:'#8a5a2b'},
  sari:{nama:'Bu Sari',kulit:'#d79a6c',rambut:'#4b2f7f',baju:'#ffd23f',bawah:'#1f9aa5',jubah:true},
@@ -1338,18 +1338,19 @@ const hd=()=>hdSiap&&!!P;
 if(HD){gbrHD.onload=()=>{hdSiap=true;if(P)lukisDasar()};gbrHD.src=HD.url}
 function spr(c,n,x,y,balik){const q=HD.peta[n];if(!q)return;
  if(balik){c.save();c.translate(x,y);c.scale(-1,1);c.drawImage(gbrHD,q[0],q[1],q[2],q[3],q[4],q[5],q[6],q[7]);c.restore()}else c.drawImage(gbrHD,q[0],q[1],q[2],q[3],x+q[4],y+q[5],q[6],q[7])}
-const HD_TOKOH={Dara:'dara',Sinta:'sinta',Raka:'raka',Aji:'aji'},HD_WARGA={'Pak Wira':'wira',Tika:'tika','Bu Sari':'sari','Bu Ranti':'ranti','Kak Sekar':'sekar','Empu Wikan':'empu','Bu Ratna':'ratna','Pak Lurah':'lurah','Bu Lala':'lala'};
+const HD_TOKOH={Rimba:'dara',Bintang:'sinta',Kilat:'raka',Bara:'aji'},HD_JUBAH={hutan:'2f6b34',dasar:'4a2f8c',pasar:'b0552a',alam:'f4f8ff',kata:'7fcf7a',nusa:'6a3a1c',balai:'8fb4ee'},HD_WARGA={'Pak Wira':'wira',Tika:'tika','Bu Sari':'sari','Bu Ranti':'ranti','Kak Sekar':'sekar','Empu Wikan':'empu','Bu Ratna':'ratna','Pak Lurah':'lurah','Bu Lala':'lala'};
 function orangHD(c,o,arah,fase,gerak){
  const tk=HD_TOKOH[o.nama],w=HD_WARGA[o.nama];if(!tk&&!w)return false;
  const naik=gerak?-Math.abs(Math.sin(fase))*2.5:Math.sin(fase*.25)*.7,balik=arah===2,d=arah===2?3:arah;
  elips(c,2,0,15,6,'#0c24184d');
  if(w){spr(c,`n.${w}.${d===1?0:d}`,0,naik,balik);return true}
  const f=gerak?(Math.sin(fase)>0?1:2):0,k=`.${d}.${f}`,y=naik,warna=h=>h.slice(1).length===3?[...h.slice(1)].map(v=>v+v).join(''):h.slice(1);
- spr(c,'t.'+tk+k,0,y,balik);spr(c,'b.'+warna(o.baju)+k,0,y,balik);
- if(o.dasi&&d!==1)spr(c,'d.'+warna(o.dasi)+k,0,y,balik);
+ // kostum mengikuti wilayah; jubah dan topi dari Lemari Baju menggantikan bawaan wilayah
+ const set=HD_JUBAH[S.peta]?S.peta:'hutan';
+ spr(c,`t.${tk}.${set}${k}`,0,y,balik);spr(c,'b.'+(o.jubah?warna(o.jubah):HD_JUBAH[set])+(tk==='sinta'?'.e':'')+k,0,y,balik);
  if(o.kacamata)spr(c,'k.'+d,0,y,balik);
  if(o.ransel)spr(c,'r.'+d,0,y,balik);
- if(o.jenis)spr(c,`h.${o.jenis}.${d}`,0,y,balik);else if(o.pita)spr(c,`h.pita${warna(o.pita)}.${d}`,0,y,balik);
+ spr(c,`h.${o.jenis||'r_'+set}.${d}`,0,y,balik);
  return true}
 const HD_TERBANG={kunang:1,lebah:1,rincian:1};
 function monsterHD(c,id,t){const g=Math.sin(t*3);

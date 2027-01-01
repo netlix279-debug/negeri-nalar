@@ -31,7 +31,7 @@ Setiap petunjuk mengurangi kekuatan jurus 20%, dan jawaban dengan petunjuk tidak
 - Penjaga Kutipan hanya menerima 25% kerusakan dari Tebas.
 - Segel: salah menjawab mengurangi 4 HP (tidak sampai 0) dan segel tetap tertutup.
 - Ramuan memulihkan 20 HP, harga 8 koin. Pedang 30 koin (+3 Attack). Perisai 25 koin (serangan musuh −2).
-- HP habis: Dara kembali ke api unggun dengan HP penuh. Level dan barang tetap.
+- HP habis: Pemain kembali ke api unggun dengan HP penuh. Level dan barang tetap.
 
 ## Agar semua materi dikerjakan
 
@@ -50,7 +50,7 @@ Setiap petunjuk mengurangi kekuatan jurus 20%, dan jawaban dengan petunjuk tidak
 ## Jeda, tokoh, dan kostum
 
 - Tombol **Jeda** menghentikan peta dan adu ketepatan, serta menyimpan. Permainan juga terjeda saat layar ditinggalkan.
-- Tokoh: Dara, Sinta, Raka, atau Aji. Nama tidak diketik sendiri.
+- Tokoh: Kilat dan Bara (laki-laki), Bintang dan Rimba (perempuan). Kostum berganti mengikuti wilayah. Nama tidak diketik sendiri.
 - **Pesan** menampilkan balon berisi kalimat siap pilih, tanpa ketik bebas.
 - **Lemari Baju** (dari Tas atau Toko Bu Sari): kaos, topi, dan aksesori dibeli dengan koin, dua mahkota dibuka dengan lencana. Hanya tampilan, tanpa uang asli atau kotak acak.
 
