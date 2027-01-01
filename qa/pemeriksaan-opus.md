@@ -22,3 +22,10 @@ Model Opus membaca 100 soal, lalu memeriksa ulang soal yang diganti.
 - 5 soal wajib diperbaiki (fakta atau bahasa Inggris keliru): vk28, vk44, vk47, vk56, vk76. Pada pemeriksaan ulang, vk52 juga. Semua diperbaiki.
 - Saran bahasa dan umpan balik diterapkan. Beberapa label HOTS yang terlalu tinggi diturunkan, dan 14 soal MOTS diganti soal HOTS baru. Hasilnya 52 MOTS / 48 HOTS.
 - Perbaikan vk23, vk55, vk77 memakai teks pengganti dari Opus dan tidak dibaca ulang olehnya.
+
+## Kerajaan Nusantara (100 soal IPS)
+Model Opus membaca 100 soal, lalu memeriksa ulang 31 soal pengganti.
+- Tidak ada kunci yang salah.
+- Wajib diperbaiki: nk31 (lokasi candi), nk71 (petunjuk), nk78 (kunci menyentuh hal yang diperselisihkan), lalu nk37, nk44, nk21. Semua diperbaiki.
+- 31 soal yang hanya menguji ingatan diganti soal penerapan. Label HOTS yang terlalu tinggi diturunkan. Hasilnya 58 MOTS / 42 HOTS.
+- Perbaikan terakhir memakai teks pengganti dari Opus dan tidak dibaca ulang olehnya.

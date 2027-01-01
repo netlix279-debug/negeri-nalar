@@ -81,7 +81,7 @@ Daftar dari pengguna (2027-01-01). Tanda: ✅ ada di prototipe, 🟡 baru sebagi
 | Makhluk hidup dan lingkungan | ✅ |
 | Zat, energi, dan perubahan | ✅ |
 | Gaya, cahaya, listrik, dan tata surya | 🟡 planet dalam tata surya belum ada soalnya |
-| IPS kelas 4–6 (alam dan sumber daya, ekonomi, sosial, sejarah, wilayah Indonesia dan Asia Tenggara) | ⬜ |
+| IPS kelas 4–6 (alam dan sumber daya, ekonomi, sosial, sejarah, wilayah Indonesia dan Asia Tenggara) | ✅ Kerajaan Nusantara |
 
 ### 4. Survei karakter
 

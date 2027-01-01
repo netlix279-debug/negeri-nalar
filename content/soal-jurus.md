@@ -1,6 +1,6 @@
 # Soal Jurus
 
-Soal singkat yang muncul saat pemain memakai jurus atau membuka segel pasar, laboratorium, dan taman. Semua ditulis Claude dan **belum diperiksa guru**. Pemeriksaan oleh Claude ada di `qa/`.
+Soal singkat yang muncul saat pemain memakai jurus atau membuka segel pasar, laboratorium, taman, dan kerajaan. Semua ditulis Claude dan **belum diperiksa guru**. Pemeriksaan oleh Claude ada di `qa/`.
 
 Isi dokumen ini sama dengan data `soal-singkat` di `prototipe/index.html`. Jika salah satu diubah, ubah juga yang lain, lalu jalankan `node qa/periksa.mjs`.
 
@@ -7614,3 +7614,1911 @@ Alasan:
 - Smile selalu diawali our. *(Our harus diikuti benda miliknya.)*
 
 **Petunjuk:** Siapa yang tersenyum?
+
+## Kerajaan Nusantara: Peta Buana (peta, wilayah, alam)
+
+### ns1 · HOTS [perlu diperiksa guru]
+
+> Pada peta, jarak dua desa 3 cm. Di sudut peta tertulis skala 1 : 100.000.
+
+**Soal:** Jarak sebenarnya kedua desa adalah …
+
+Jawaban:
+
+- ✔ 3 km
+- 300 km *(300.000 cm sama dengan 3 km, bukan 300 km.)*
+- 30 meter *(3 cm dikali 100.000 adalah 300.000 cm, jauh lebih dari 30 meter.)*
+
+Alasan:
+
+- ✔ 3 cm dikali 100.000 menjadi 300.000 cm, yaitu 3 km.
+- Angka skala dibagi dengan jarak di peta. *(Jarak di peta dikali angka skala.)*
+
+**Petunjuk:** Setiap 1 cm di peta mewakili berapa cm?
+
+### nk01 · MOTS [perlu diperiksa guru]
+
+> Pagi hari, Sari berdiri menghadap matahari terbit.
+
+**Soal:** Arah di sebelah kanan Sari adalah …
+
+Jawaban:
+
+- ✔ selatan
+- utara *(Saat menghadap timur, utara berada di sebelah kiri.)*
+- barat *(Barat berada di belakang Sari.)*
+
+Alasan:
+
+- ✔ Sari menghadap timur, sehingga kanannya selatan.
+- Arah kanan selalu utara. *(Arah kanan bergantung pada arah hadapan.)*
+
+**Petunjuk:** Di mana matahari terbit?
+
+### nk02 · MOTS [perlu diperiksa guru]
+
+> Indonesia dilalui garis khatulistiwa.
+
+**Soal:** Akibat letak itu, Indonesia beriklim …
+
+Jawaban:
+
+- ✔ tropis
+- kutub *(Iklim kutub terdapat di sekitar ujung utara dan selatan bumi.)*
+- sedang dengan empat musim *(Empat musim terdapat di daerah lintang sedang, jauh dari khatulistiwa.)*
+
+Alasan:
+
+- ✔ Daerah sekitar khatulistiwa mendapat sinar matahari sepanjang tahun.
+- Negara kepulauan selalu beriklim kutub. *(Bentuk kepulauan tidak membuat iklim kutub.)*
+
+**Petunjuk:** Apakah di Indonesia ada musim salju?
+
+### nk03 · HOTS [perlu diperiksa guru]
+
+> Di Jakarta pukul 07.00 WIB. Rani menelepon neneknya di Jayapura.
+
+**Soal:** Saat itu di Jayapura pukul …
+
+Jawaban:
+
+- ✔ 09.00 WIT
+- 05.00 WIT *(Jayapura ada di timur, jadi waktunya lebih dulu, bukan lebih lambat.)*
+- 08.00 WIT *(Selisih satu jam adalah antara WIB dan WITA.)*
+
+Alasan:
+
+- ✔ WIT lebih cepat dua jam daripada WIB.
+- Semua kota di Indonesia memakai jam yang sama. *(Indonesia memiliki tiga pembagian waktu.)*
+
+**Petunjuk:** Berapa selisih WIB dengan WIT?
+
+### nk04 · MOTS [perlu diperiksa guru]
+
+> Beni akan berlibur ke daerah di sekitar khatulistiwa pada bulan Januari.
+
+**Soal:** Perlengkapan yang paling perlu dibawa adalah …
+
+Jawaban:
+
+- ✔ pakaian tipis dan payung
+- jaket salju yang sangat tebal *(Dataran di sekitar khatulistiwa tidak bersalju.)*
+- sepatu untuk berjalan di atas es *(Tidak ada hamparan es di dataran tropis.)*
+
+Alasan:
+
+- ✔ Iklim tropis umumnya hangat dan banyak hujan pada awal tahun di sebagian besar Indonesia.
+- Januari berarti musim salju di semua tempat. *(Musim berbeda menurut letak tempat.)*
+
+**Petunjuk:** Bagaimana cuaca di negerimu?
+
+### nk05 · HOTS [perlu diperiksa guru]
+
+> Desa Suka berada di pegunungan yang sejuk. Desa Bahari berada di tepi pantai.
+
+**Soal:** Mata pencaharian yang paling cocok di kedua desa, berurutan, adalah …
+
+Jawaban:
+
+- ✔ petani sayur dan nelayan
+- nelayan dan petani sayur *(Urutannya terbalik. Nelayan mencari ikan di laut.)*
+- petani garam dan petani teh *(Garam dibuat di pantai, sedangkan teh cocok di pegunungan.)*
+
+Alasan:
+
+- ✔ Suhu sejuk cocok untuk sayur, dan laut menyediakan ikan.
+- Semua desa memiliki pekerjaan yang sama. *(Keadaan alam memengaruhi pekerjaan warga.)*
+
+**Petunjuk:** Cocokkan tiap desa dengan keadaan alamnya.
+
+### nk06 · MOTS [perlu diperiksa guru]
+
+> Minyak bumi, batu bara, dan gas alam.
+
+**Soal:** Ketiganya termasuk sumber daya alam yang …
+
+Jawaban:
+
+- ✔ tidak dapat diperbarui
+- dapat diperbarui dalam beberapa hari *(Pembentukannya memerlukan waktu jutaan tahun.)*
+- dibuat di pabrik dari air laut *(Ketiganya diambil dari dalam bumi.)*
+
+Alasan:
+
+- ✔ Jumlahnya terbatas dan terbentuk sangat lama.
+- Ketiganya bisa ditanam kembali seperti padi. *(Bahan tambang tidak bisa ditanam.)*
+
+**Petunjuk:** Bisakah kita menanam batu bara?
+
+### nk07 · HOTS [perlu diperiksa guru]
+
+> Lereng bukit di atas desa digunduli. Saat hujan deras, tanah dan air meluncur ke bawah.
+
+**Soal:** Tindakan yang paling tepat untuk mencegahnya terulang adalah …
+
+Jawaban:
+
+- ✔ menanami lereng dengan pohon kembali
+- membuang sampah ke sungai agar air melambat *(Sampah menyumbat sungai dan memperparah banjir.)*
+- menebang sisa pohon supaya air cepat turun *(Tanpa akar, tanah makin mudah longsor.)*
+
+Alasan:
+
+- ✔ Akar pohon menahan tanah dan membantu air meresap.
+- Pohon membuat hujan berhenti turun. *(Pohon tidak menghentikan hujan, tetapi menahan tanah.)*
+
+**Petunjuk:** Apa yang hilang setelah bukit digunduli?
+
+### nk08 · MOTS [perlu diperiksa guru]
+
+> Warga memakai air sungai, kayu dari kebun yang ditanami lagi, dan bensin untuk motor.
+
+**Soal:** Dari ketiganya, manakah yang paling cepat habis karena tidak bisa terbentuk lagi dalam waktu singkat?
+
+Jawaban:
+
+- ✔ bensin
+- kayu dari kebun *(Kayunya ditanam lagi sehingga dapat diperbarui.)*
+- air sungai *(Air terisi kembali lewat hujan.)*
+
+Alasan:
+
+- ✔ Bensin berasal dari minyak bumi yang terbentuk sangat lama.
+- Semua yang berbentuk cair tidak dapat diperbarui. *(Air juga cair, tetapi terisi lagi.)*
+
+**Petunjuk:** Dari bahan apa bensin dibuat?
+
+### nk09 · HOTS [perlu diperiksa guru]
+
+> Indonesia terdiri atas ribuan pulau yang dipisahkan laut dan selat.
+
+**Soal:** Sarana yang paling penting untuk mengangkut beras dalam jumlah besar antarpulau adalah …
+
+Jawaban:
+
+- ✔ kapal barang
+- kereta api *(Kereta tidak bisa menyeberangi laut antarpulau yang tidak berjembatan rel.)*
+- sepeda motor *(Muatannya kecil dan tidak bisa melintasi laut.)*
+
+Alasan:
+
+- ✔ Kapal dapat membawa muatan besar melintasi laut.
+- Pulau-pulau di Indonesia semuanya tersambung jalan darat. *(Banyak pulau dipisahkan laut.)*
+
+**Petunjuk:** Perhatikan dua syarat: muatan besar dan menyeberang laut.
+
+### nk10 · MOTS [perlu diperiksa guru]
+
+> Dataran rendah yang subur dan cukup air terbentang luas di sebuah daerah.
+
+**Soal:** Tanaman pangan yang paling cocok ditanam di sana adalah …
+
+Jawaban:
+
+- ✔ padi sawah
+- teh *(Teh lebih cocok di dataran tinggi yang sejuk.)*
+- kaktus *(Kaktus cocok di daerah kering.)*
+
+Alasan:
+
+- ✔ Padi sawah memerlukan banyak air dan lahan datar.
+- Padi hanya tumbuh di puncak gunung. *(Padi sawah justru banyak ditanam di dataran rendah.)*
+
+**Petunjuk:** Tanaman apa yang sering digenangi air?
+
+### nk11 · HOTS [perlu diperiksa guru]
+
+> Peta A berskala 1 : 50.000. Peta B berskala 1 : 500.000. Ukuran kertasnya sama.
+
+**Soal:** Peta mana yang memperlihatkan jalan desa lebih rinci?
+
+Jawaban:
+
+- ✔ Peta A
+- Peta B *(Pada peta B, 1 cm mewakili jarak lebih jauh sehingga rinciannya berkurang.)*
+- Keduanya sama rinci *(Skalanya berbeda sepuluh kali.)*
+
+Alasan:
+
+- ✔ Pada peta A, daerah yang digambar lebih kecil sehingga bisa lebih rinci.
+- Angka skala yang lebih besar selalu berarti lebih rinci. *(Justru penyebut yang kecil yang lebih rinci.)*
+
+**Petunjuk:** Bandingkan jarak yang diwakili 1 cm.
+
+### nk12 · MOTS [perlu diperiksa guru]
+
+> Hasil ternak dan sayur dari Thailand dijual ke Indonesia lewat kesepakatan dagang di kawasan.
+
+**Soal:** Kerja sama antarnegara Asia Tenggara seperti ini berlangsung dalam wadah …
+
+Jawaban:
+
+- ✔ ASEAN
+- OPEC *(OPEC mengurusi minyak.)*
+- Uni Eropa *(Uni Eropa beranggotakan negara di Eropa.)*
+
+Alasan:
+
+- ✔ Thailand dan Indonesia sama-sama anggota perhimpunan Asia Tenggara.
+- Setiap jual beli antarnegara hanya boleh lewat PBB. *(Negara dapat bekerja sama lewat perhimpunan kawasan.)*
+
+**Petunjuk:** Di kawasan mana kedua negara berada?
+
+### nk13 · HOTS [perlu diperiksa guru]
+
+> Di musim kemarau panjang, sumur warga mulai kering. Di dekat desa ada hutan di sekitar mata air yang akan ditebang.
+
+**Soal:** Mengapa warga sebaiknya menolak penebangan itu?
+
+Jawaban:
+
+- ✔ hutan membantu menyimpan air tanah bagi mata air
+- pohon yang ditebang akan membuat hari lebih pendek *(Panjang hari tidak dipengaruhi penebangan.)*
+- hutan membuat air laut menjadi tawar *(Hutan di darat tidak mengubah air laut.)*
+
+Alasan:
+
+- ✔ Akar dan tanah hutan menahan air hujan sehingga meresap.
+- Pohon meminum semua air, jadi menebangnya selalu menambah air. *(Tanpa hutan, air hujan lebih banyak mengalir hilang.)*
+
+**Petunjuk:** Dari mana air sumur berasal?
+
+### nk14 · MOTS [perlu diperiksa guru]
+
+> Gunung berapi yang pernah meletus sering meninggalkan abu di lahan sekitarnya.
+
+**Soal:** Manfaat abu itu dalam jangka panjang adalah …
+
+Jawaban:
+
+- ✔ menyuburkan tanah
+- mencegah gempa bumi *(Abu tidak menghentikan gempa.)*
+- menurunkan permukaan laut *(Abu di lahan tidak berpengaruh pada tinggi laut.)*
+
+Alasan:
+
+- ✔ Abu vulkanik membawa mineral yang diperlukan tanaman.
+- Abu gunung langsung menjadi beras. *(Abu hanya membantu tanah, padi tetap harus ditanam.)*
+
+**Petunjuk:** Mengapa banyak petani tinggal di kaki gunung?
+
+### nk15 · HOTS [perlu diperiksa guru]
+
+> Sebuah kota berada di muara sungai besar. Warga di hulu membuang sampah ke sungai.
+
+**Soal:** Siapa yang paling mungkin terkena dampaknya?
+
+Jawaban:
+
+- ✔ warga kota di muara
+- hanya orang yang membuang sampah *(Sampah hanyut mengikuti aliran ke tempat lain.)*
+- warga di puncak gunung di atas hulu *(Air mengalir turun, bukan naik ke puncak.)*
+
+Alasan:
+
+- ✔ Air sungai mengalir dari hulu menuju muara.
+- Sungai mengalir dari muara ke hulu. *(Air mengalir dari tempat tinggi ke rendah.)*
+
+**Petunjuk:** Ke mana air sungai mengalir?
+
+### nk16 · MOTS [perlu diperiksa guru]
+
+> Siti ingin bepergian dari Jayapura ke Papua Nugini tanpa menyeberangi laut.
+
+**Soal:** Apakah itu mungkin?
+
+Jawaban:
+
+- ✔ mungkin, karena kedua wilayah berada di satu pulau
+- tidak mungkin, karena dipisahkan samudra *(Keduanya tersambung daratan.)*
+- tidak mungkin, karena Papua Nugini ada di Afrika *(Papua Nugini berada di sebelah timur Indonesia.)*
+
+Alasan:
+
+- ✔ Pulau Papua terbagi antara Indonesia dan Papua Nugini.
+- Semua negara tetangga Indonesia dapat dicapai lewat darat. *(Banyak yang dipisahkan laut.)*
+
+**Petunjuk:** Bayangkan peta ujung timur Indonesia.
+
+### nk17 · MOTS [perlu diperiksa guru]
+
+> Pada peta ada segitiga merah, garis biru, dan titik hitam, tetapi kotak keterangannya sobek.
+
+**Soal:** Apa akibatnya bagi pembaca peta?
+
+Jawaban:
+
+- ✔ arti simbol sulit diketahui dengan pasti
+- jarak antarkota di bumi berubah *(Sobeknya kertas tidak mengubah jarak sebenarnya.)*
+- arah mata angin di bumi tertukar *(Arah di bumi tidak berubah.)*
+
+Alasan:
+
+- ✔ Legenda menjelaskan apa yang diwakili tiap simbol.
+- Simbol di semua peta selalu sama sehingga legenda tidak berguna. *(Pembuat peta bisa memakai simbol berbeda.)*
+
+**Petunjuk:** Apa isi kotak keterangan pada peta?
+
+### nk18 · HOTS [perlu diperiksa guru]
+
+> Legenda peta: segitiga merah = gunung api, garis biru = sungai. Desa Rimba ada tepat di kaki segitiga merah, di tepi garis biru.
+
+**Soal:** Bencana yang paling perlu diwaspadai warga Desa Rimba adalah …
+
+Jawaban:
+
+- ✔ letusan gunung dan aliran lahar di sungai
+- gelombang pasang dari laut *(Peta tidak menunjukkan desa di tepi laut.)*
+- badai salju dari puncak gunung *(Indonesia beriklim tropis, badai salju bukan ancaman desa itu.)*
+
+Alasan:
+
+- ✔ Desa dekat gunung api dan sungai dapat dilalui bahan letusan.
+- Garis biru berarti jalan raya sehingga aman. *(Legenda menyebut garis biru adalah sungai.)*
+
+**Petunjuk:** Baca kedua simbol di legenda.
+
+### nk19 · MOTS [perlu diperiksa guru]
+
+> Kapal nelayan berlindung dari ombak di laut yang menjorok masuk ke daratan.
+
+**Soal:** Tempat berlindung itu disebut …
+
+Jawaban:
+
+- ✔ teluk
+- tanjung *(Tanjung adalah daratan yang menjorok ke laut.)*
+- selat *(Selat adalah laut sempit di antara dua daratan.)*
+
+Alasan:
+
+- ✔ Yang menjorok adalah lautnya, dan daratan mengelilinginya.
+- Semua bagian laut disebut tanjung. *(Tanjung adalah daratan.)*
+
+**Petunjuk:** Yang menjorok laut atau daratan?
+
+### nk20 · HOTS [perlu diperiksa guru]
+
+> Harga cabai di kota naik setelah jalan dari desa penghasil cabai putus karena longsor.
+
+**Soal:** Penyebab kenaikan harga itu adalah …
+
+Jawaban:
+
+- ✔ pasokan cabai ke kota berkurang
+- petani di desa berhenti makan cabai *(Itu tidak menjelaskan mengapa kota kekurangan.)*
+- cabai di kota menjadi lebih pedas *(Rasa tidak berhubungan dengan jalan putus.)*
+
+Alasan:
+
+- ✔ Jalan putus menghambat kiriman, sedangkan pembeli tetap banyak.
+- Harga selalu naik setiap kali hujan. *(Teks menunjukkan sebabnya adalah jalan yang putus.)*
+
+**Petunjuk:** Apa yang terjadi pada truk pengangkut cabai?
+
+### nk21 · MOTS [perlu diperiksa guru]
+
+> Andi terbang dari Jakarta ke Tokyo dan tetap berada di benua yang sama.
+
+**Soal:** Benua itu adalah …
+
+Jawaban:
+
+- ✔ Asia
+- Eropa *(Jepang dan Indonesia tidak berada di Eropa.)*
+- Australia *(Tokyo tidak berada di Australia.)*
+
+Alasan:
+
+- ✔ Indonesia dan Jepang sama-sama digolongkan ke Asia.
+- Negara yang berbeda selalu berada di benua berbeda. *(Satu benua memuat banyak negara.)*
+
+**Petunjuk:** Cari Jepang dan Indonesia di peta dunia. Benua apa yang memuat keduanya?
+
+### nk22 · MOTS [perlu diperiksa guru]
+
+> Indonesia berada di antara dua benua dan dua samudra.
+
+**Soal:** Keuntungan letak itu bagi perdagangan adalah …
+
+Jawaban:
+
+- ✔ dilalui jalur pelayaran antarnegara
+- tidak memiliki laut sama sekali *(Indonesia justru dikelilingi laut.)*
+- jauh dari semua negara lain *(Letak di persilangan membuatnya dekat dengan banyak jalur.)*
+
+Alasan:
+
+- ✔ Kapal yang berlayar antara dua samudra melewati perairan Indonesia.
+- Letak itu membuat Indonesia tidak perlu berdagang. *(Letak strategis justru memudahkan berdagang.)*
+
+**Petunjuk:** Bayangkan kapal yang lewat dari samudra satu ke samudra lain.
+
+### nk23 · MOTS [perlu diperiksa guru]
+
+> Sebuah kapal berlayar dari pantai timur laut Papua ke arah timur, menjauhi daratan.
+
+**Soal:** Samudra yang ia masuki adalah Samudra …
+
+Jawaban:
+
+- ✔ Pasifik
+- Hindia *(Samudra Hindia berada di sebelah barat dan selatan Indonesia.)*
+- Atlantik *(Atlantik jauh dari Indonesia.)*
+
+Alasan:
+
+- ✔ Di sebelah timur laut Papua terbentang Samudra Pasifik.
+- Semua laut di sekitar Indonesia adalah Samudra Atlantik. *(Atlantik tidak berbatasan dengan Indonesia.)*
+
+**Petunjuk:** Ada dua samudra yang mengapit Indonesia.
+
+### nk24 · HOTS [perlu diperiksa guru]
+
+> Denah: sekolah di utara lapangan. Pasar di timur sekolah. Rumah Edo di selatan pasar, sejajar dengan lapangan.
+
+**Soal:** Dari lapangan, rumah Edo berada di arah …
+
+Jawaban:
+
+- ✔ timur
+- barat *(Pasar ada di timur sekolah, jadi rumah di selatan pasar juga di sisi timur.)*
+- utara *(Rumah sejajar dengan lapangan, bukan di sebelah utaranya.)*
+
+Alasan:
+
+- ✔ Rumah berada satu garis mendatar dengan lapangan, di selatan pasar.
+- Rumah di selatan pasar pasti di selatan lapangan. *(Teks menyebut rumah sejajar dengan lapangan.)*
+
+**Petunjuk:** Gambar sekolah, lapangan, dan pasar dulu.
+
+## Kerajaan Nusantara: Jejak Sejarah (kerajaan dan kemerdekaan)
+
+### ns2 · HOTS [perlu diperiksa guru]
+
+> Sebuah batu bertulis ditemukan. Tulisannya menceritakan seorang raja membangun saluran air untuk rakyat.
+
+**Soal:** Apa yang paling bisa dipelajari dari batu itu?
+
+Jawaban:
+
+- ✔ raja yang disebut di batu itu mengurus pengairan
+- semua rakyat pada masa itu bisa menulis *(Satu prasasti tidak menunjukkan kemampuan menulis semua orang.)*
+- raja itu masih hidup sekarang *(Prasasti berasal dari masa lampau.)*
+
+Alasan:
+
+- ✔ Prasasti adalah sumber tertulis yang menyebut pekerjaan raja tersebut.
+- Setiap batu besar pasti berisi dongeng. *(Prasasti dipakai sebagai sumber sejarah.)*
+
+**Petunjuk:** Apa yang jelas tertulis di batu itu?
+
+### nk25 · HOTS [perlu diperiksa guru]
+
+> Tugu batu yupa di Kalimantan Timur ditulis dengan huruf Pallawa dan bahasa Sanskerta dari India.
+
+**Soal:** Apa yang dapat disimpulkan dari temuan itu?
+
+Jawaban:
+
+- ✔ sudah ada pengaruh budaya India di daerah itu
+- semua warga Kalimantan lahir di India *(Huruf dan bahasa bisa dipelajari tanpa lahir di sana.)*
+- daerah itu belum pernah berhubungan dengan luar *(Huruf dari India justru menunjukkan hubungan.)*
+
+Alasan:
+
+- ✔ Huruf dan bahasa dari India hanya bisa sampai lewat hubungan antarbangsa.
+- Setiap batu tulis di dunia berasal dari India. *(Banyak bangsa punya tulisan sendiri.)*
+
+**Petunjuk:** Dari mana asal huruf dan bahasanya?
+
+### nk26 · MOTS [perlu diperiksa guru]
+
+> Sebuah kerajaan mengandalkan armada kapal, menjaga selat, dan memungut bea dari pedagang.
+
+**Soal:** Kerajaan yang cocok dengan ciri itu disebut kerajaan …
+
+Jawaban:
+
+- ✔ maritim
+- agraris *(Kerajaan agraris mengandalkan pertanian.)*
+- tambang *(Teks tidak menyebut hasil tambang.)*
+
+Alasan:
+
+- ✔ Sumber kekuatannya ada di laut.
+- Setiap kerajaan yang punya raja disebut maritim. *(Maritim berkaitan dengan laut.)*
+
+**Petunjuk:** Dari mana sumber kekuatannya, darat atau laut?
+
+### nk27 · HOTS [perlu diperiksa guru]
+
+> Sriwijaya berada dekat Selat Malaka yang ramai dilalui kapal dagang.
+
+**Soal:** Mengapa letak itu membuat kerajaan menjadi kaya?
+
+Jawaban:
+
+- ✔ kapal dagang singgah dan membayar di pelabuhannya
+- selat itu menghasilkan padi dalam jumlah besar *(Selat adalah laut, bukan sawah.)*
+- tidak ada kapal asing yang boleh lewat sama sekali *(Kekayaan justru datang dari perdagangan yang ramai.)*
+
+Alasan:
+
+- ✔ Perdagangan yang ramai membawa pemasukan bagi penguasa pelabuhan.
+- Laut selalu membuat semua orang kaya tanpa usaha. *(Keuntungan datang dari pengelolaan pelabuhan dan perdagangan.)*
+
+**Petunjuk:** Apa yang dilakukan kapal dagang saat lewat?
+
+### nk28 · MOTS [perlu diperiksa guru]
+
+> Seorang raja dibantu pejabat yang menjalankan urusan pemerintahan. Di Majapahit, Gajah Mada memegang jabatan itu.
+
+**Soal:** Tugas jabatan Gajah Mada paling mirip dengan …
+
+Jawaban:
+
+- ✔ pembantu utama kepala pemerintahan
+- pedagang yang berkeliling pulau *(Patih mengurus pemerintahan, bukan berdagang.)*
+- pengganti raja saat raja masih memerintah *(Patih membantu raja, bukan menggantikannya.)*
+
+Alasan:
+
+- ✔ Patih menjalankan pemerintahan untuk membantu raja.
+- Patih dan raja adalah orang yang sama. *(Gajah Mada adalah patih, sedangkan Hayam Wuruk raja.)*
+
+**Petunjuk:** Gajah Mada raja atau patih?
+
+### nk29 · HOTS [perlu diperiksa guru]
+
+> Gajah Mada bersumpah tidak akan menikmati "palapa" sebelum Nusantara bersatu.
+
+**Soal:** Sikap yang paling tampak dari sumpah itu adalah …
+
+Jawaban:
+
+- ✔ bersungguh-sungguh mengejar tujuan
+- mudah menyerah sebelum mencoba *(Ia justru menahan diri sampai tujuannya tercapai.)*
+- ingin segera beristirahat *(Ia menunda kesenangannya.)*
+
+Alasan:
+
+- ✔ Ia rela menahan kesenangan pribadi demi tujuan bersama.
+- Bersumpah berarti tujuannya sudah tercapai. *(Sumpah diucapkan sebelum tujuan tercapai.)*
+
+**Petunjuk:** Apa yang ia tunda, dan sampai kapan?
+
+### nk30 · MOTS [perlu diperiksa guru]
+
+> Sebuah bangunan batu berundak memiliki banyak stupa dan arca Buddha, dan tiap hari Waisak dipakai untuk upacara.
+
+**Soal:** Apa yang ditunjukkan hal itu tentang candi tersebut sekarang?
+
+Jawaban:
+
+- ✔ peninggalan lama itu masih bermakna bagi umat Buddha
+- candi itu baru selesai dibangun tahun lalu *(Candi itu peninggalan masa lampau.)*
+- candi itu sekarang menjadi pasar *(Teks menyebut upacara, bukan jual beli.)*
+
+Alasan:
+
+- ✔ Upacara yang masih digelar menunjukkan peninggalan itu tetap dihormati.
+- Peninggalan lama tidak boleh dipakai untuk apa pun. *(Sebagian peninggalan masih dipakai dengan hati-hati.)*
+
+**Petunjuk:** Apa yang masih dilakukan orang di sana?
+
+### nk31 · HOTS [perlu diperiksa guru]
+
+> Di Pulau Jawa bagian tengah berdiri Borobudur (Buddha) dan Prambanan (Hindu) dari masa yang berdekatan.
+
+**Soal:** Kesimpulan yang paling masuk akal adalah …
+
+Jawaban:
+
+- ✔ kedua agama berkembang berdampingan di wilayah itu
+- hanya satu agama yang pernah ada di wilayah itu *(Dua candi berbeda corak menunjukkan dua agama.)*
+- kedua candi dibuat minggu yang sama oleh satu tukang *(Bangunan sebesar itu dibangun bertahun-tahun.)*
+
+Alasan:
+
+- ✔ Dua bangunan besar dengan corak berbeda berasal dari masa yang berdekatan.
+- Candi hanya menunjukkan bentuk atap rumah warga. *(Candi adalah bangunan keagamaan.)*
+
+**Petunjuk:** Apa corak masing-masing candi?
+
+### nk32 · MOTS [perlu diperiksa guru]
+
+> Wisatawan mencoret dinding candi untuk menulis namanya.
+
+**Soal:** Perbuatan itu salah terutama karena …
+
+Jawaban:
+
+- ✔ merusak peninggalan sejarah yang sulit dipulihkan
+- nama orang tidak boleh ditulis di mana pun *(Menulis nama di buku tulis tidak masalah.)*
+- candi akan pindah ke tempat lain *(Coretan tidak memindahkan candi.)*
+
+Alasan:
+
+- ✔ Peninggalan asli tidak dapat dibuat ulang persis.
+- Batu tidak bisa rusak sama sekali. *(Coretan dan goresan dapat merusaknya.)*
+
+**Petunjuk:** Bisakah bangunan kuno diganti dengan yang baru?
+
+### nk33 · HOTS [perlu diperiksa guru]
+
+> Agama Islam menyebar di pesisir lebih dulu, di kota-kota pelabuhan yang didatangi pedagang.
+
+**Soal:** Penjelasan yang paling tepat adalah …
+
+Jawaban:
+
+- ✔ pedagang membawa ajaran sambil berdagang
+- orang pegunungan dilarang mengikuti ajaran baru *(Teks tidak menyebut larangan seperti itu.)*
+- pelabuhan dibangun setelah seluruh pulau memeluk Islam *(Urutannya terbalik dari teks.)*
+
+Alasan:
+
+- ✔ Pelabuhan adalah tempat pertama orang setempat bertemu pedagang dari luar.
+- Ajaran hanya bisa menyebar lewat perang. *(Teks menunjukkan peran perdagangan.)*
+
+**Petunjuk:** Siapa yang datang ke pelabuhan?
+
+### nk34 · MOTS [perlu diperiksa guru]
+
+> Di sebuah kota lama ada masjid agung dari masa kesultanan dan makam para sultannya.
+
+**Soal:** Peninggalan itu paling berguna untuk mempelajari …
+
+Jawaban:
+
+- ✔ sejarah kerajaan Islam di daerah itu
+- cuaca hari ini di daerah itu *(Peninggalan tidak mencatat cuaca hari ini.)*
+- sejarah kerajaan Hindu di daerah itu *(Masjid agung dan makam sultan menunjuk pada kerajaan Islam.)*
+
+Alasan:
+
+- ✔ Bangunan dan makam adalah bukti adanya pemerintahan pada masa itu.
+- Masjid tua hanya berguna sebagai tempat parkir. *(Bangunan itu sumber sejarah.)*
+
+**Petunjuk:** Masa apa yang disebut dalam cerita?
+
+### nk35 · HOTS [perlu diperiksa guru]
+
+> Sebelum 1928, banyak organisasi pemuda bergerak sendiri-sendiri menurut daerah asalnya.
+
+**Soal:** Perubahan penting setelah Sumpah Pemuda adalah …
+
+Jawaban:
+
+- ✔ tumbuh tekad bersatu sebagai satu bangsa
+- setiap daerah dilarang memakai bahasanya *(Bahasa daerah tetap dipakai. Yang dijunjung adalah bahasa persatuan.)*
+- Indonesia langsung merdeka pada hari itu *(Kemerdekaan baru diproklamasikan tahun 1945.)*
+
+Alasan:
+
+- ✔ Ikrarnya menyebut satu tanah air, satu bangsa, dan bahasa persatuan.
+- Organisasi daerah berarti bangsanya sudah bersatu. *(Teks menyebut mereka bergerak sendiri-sendiri.)*
+
+**Petunjuk:** Bandingkan sebelum dan sesudah ikrar.
+
+### nk36 · HOTS [perlu diperiksa guru]
+
+> Dalam sebuah rapat, Rina berkata, "Pakai bahasa Indonesia saja supaya teman dari daerah lain mengerti."
+
+**Soal:** Isi Sumpah Pemuda yang paling sesuai dengan ajakan Rina adalah …
+
+Jawaban:
+
+- ✔ menjunjung bahasa persatuan, bahasa Indonesia
+- bertumpah darah yang satu, tanah Indonesia *(Isi itu tentang tanah air, bukan bahasa.)*
+- menghapus semua bahasa daerah *(Sumpah Pemuda tidak menghapus bahasa daerah.)*
+
+Alasan:
+
+- ✔ Bahasa persatuan dipakai agar orang dari berbagai daerah saling mengerti.
+- Bahasa daerah dilarang dipakai di rumah. *(Bahasa daerah tetap boleh dipakai.)*
+
+**Petunjuk:** Ikrar ketiga berbicara tentang apa?
+
+### nk37 · MOTS [perlu diperiksa guru]
+
+> Saat upacara, lagu kebangsaan dinyanyikan. Tono masih berbincang dengan temannya.
+
+**Soal:** Sikap yang seharusnya Tono lakukan adalah …
+
+Jawaban:
+
+- ✔ berdiri tegak dengan sikap hormat
+- duduk sambil bercerita pelan *(Bercerita pun mengganggu penghormatan.)*
+- berjalan ke kantin lebih dulu *(Upacara belum selesai.)*
+
+Alasan:
+
+- ✔ Lagu kebangsaan adalah simbol kehormatan negara yang perlu dihormati.
+- Lagu kebangsaan sama saja dengan lagu hiburan. *(Lagu kebangsaan punya kedudukan khusus.)*
+
+**Petunjuk:** Bagaimana sikapmu saat Indonesia Raya berkumandang?
+
+### nk38 · HOTS [perlu diperiksa guru]
+
+> Urutan peristiwa: Proklamasi, Sumpah Pemuda, berdirinya Budi Utomo.
+
+**Soal:** Urutan dari yang paling awal terjadi adalah …
+
+Jawaban:
+
+- ✔ Budi Utomo, Sumpah Pemuda, Proklamasi
+- Sumpah Pemuda, Budi Utomo, Proklamasi *(Budi Utomo berdiri 1908, lebih dulu daripada 1928.)*
+- Proklamasi, Sumpah Pemuda, Budi Utomo *(Itu urutan dari yang paling akhir terjadi.)*
+
+Alasan:
+
+- ✔ Tahunnya berturut-turut 1908, 1928, dan 1945.
+- Urutan di soal sudah pasti urutan waktunya. *(Soal menyebutnya secara acak.)*
+
+**Petunjuk:** Ingat tahun masing-masing.
+
+### nk39 · MOTS [perlu diperiksa guru]
+
+> Lani mengajari adik-adik tetangga yang belum bisa membaca setiap sore.
+
+**Soal:** Perbuatan Lani paling meneruskan cita-cita …
+
+Jawaban:
+
+- ✔ R.A. Kartini di bidang pendidikan
+- Gajah Mada menyatukan wilayah *(Lani tidak sedang menyatukan wilayah.)*
+- Diponegoro berperang *(Mengajar membaca bukan peperangan.)*
+
+Alasan:
+
+- ✔ Kartini memperjuangkan kesempatan belajar.
+- Siapa pun yang bekerja sore hari meneladani Kartini. *(Yang diteladani adalah isi perjuangannya.)*
+
+**Petunjuk:** Apa yang Lani berikan kepada adik-adik itu?
+
+### nk40 · HOTS [perlu diperiksa guru]
+
+> Dulu banyak anak perempuan tidak disekolahkan. Kartini menulis bahwa perempuan pun perlu belajar.
+
+**Soal:** Wujud meneladani Kartini di kelas adalah …
+
+Jawaban:
+
+- ✔ memberi kesempatan belajar yang sama bagi semua teman
+- hanya anak perempuan yang boleh menjawab *(Itu membuat ketidakadilan baru.)*
+- memakai kebaya tetapi malas belajar *(Pakaian saja tidak meneruskan cita-citanya.)*
+
+Alasan:
+
+- ✔ Inti perjuangannya adalah kesempatan belajar yang adil.
+- Meneladani tokoh cukup dengan menghafal tanggal lahirnya. *(Teladan diwujudkan dalam sikap.)*
+
+**Petunjuk:** Apa yang diperjuangkan Kartini?
+
+### nk41 · MOTS [perlu diperiksa guru]
+
+> Perang yang dipimpin Pangeran Diponegoro dimulai pada 1825 dan berakhir pada 1830.
+
+**Soal:** Berapa lama kira-kira perang itu berlangsung, dan pada abad ke berapa?
+
+Jawaban:
+
+- ✔ lima tahun, abad ke-19
+- lima tahun, abad ke-18 *(Tahun 1801 sampai 1900 termasuk abad ke-19.)*
+- lima puluh tahun, abad ke-19 *(Selisih 1830 dan 1825 hanya lima tahun.)*
+
+Alasan:
+
+- ✔ 1830 dikurangi 1825 adalah 5, dan tahun 1800-an termasuk abad ke-19.
+- Angka 18 pada 1825 berarti abad ke-18. *(Abad dihitung mulai dari tahun 1 sehingga 1800-an masuk abad ke-19.)*
+
+**Petunjuk:** Kurangkan dua tahun itu.
+
+### nk42 · HOTS [perlu diperiksa guru]
+
+> Perlawanan di banyak daerah sebelum abad ke-20 umumnya gagal. Tiap daerah berjuang sendiri.
+
+**Soal:** Pelajaran yang paling tepat adalah …
+
+Jawaban:
+
+- ✔ persatuan membuat perjuangan lebih kuat
+- berjuang sebaiknya dihindari selamanya *(Masalahnya bukan berjuang, tetapi tidak bersatu.)*
+- tiap daerah lebih baik makin terpisah *(Terpisah justru membuatnya lemah.)*
+
+Alasan:
+
+- ✔ Lawan dapat menghadapi daerah satu per satu jika tidak bersatu.
+- Kegagalan itu karena tidak ada orang berani. *(Banyak pejuang berani. Yang kurang adalah persatuan.)*
+
+**Petunjuk:** Apa akibatnya bila berjuang sendiri-sendiri?
+
+### nk43 · MOTS [perlu diperiksa guru]
+
+> Dalam rapat kelas, Edo memaksakan idenya, padahal yang lain belum bicara.
+
+**Soal:** Sila Pancasila yang paling perlu Edo pelajari adalah sila …
+
+Jawaban:
+
+- ✔ keempat, tentang musyawarah
+- pertama, tentang ketuhanan *(Masalahnya ada pada cara mengambil keputusan.)*
+- ketiga, tentang persatuan *(Persatuan penting, tetapi masalah utamanya cara mengambil keputusan.)*
+
+Alasan:
+
+- ✔ Sila keempat mengajarkan keputusan lewat permusyawaratan.
+- Sila keempat berarti yang paling keras suaranya menang. *(Musyawarah menghargai semua suara.)*
+
+**Petunjuk:** Sila mana yang menyebut permusyawaratan?
+
+### nk44 · MOTS [perlu diperiksa guru]
+
+> Dua teman berbeda suku bekerja sama menyiapkan pentas kelas dan saling mengajarkan tarian daerahnya.
+
+**Soal:** Semboyan yang paling tergambar adalah …
+
+Jawaban:
+
+- ✔ Bhinneka Tunggal Ika
+- Tut Wuri Handayani *(Semboyan itu berkaitan dengan pendidikan.)*
+- Jalesveva Jayamahe *(Itu semboyan Angkatan Laut.)*
+
+Alasan:
+
+- ✔ Mereka berbeda tetapi tetap bersatu.
+- Semboyan itu berarti semua tarian harus sama. *(Semboyan itu mengakui perbedaan.)*
+
+**Petunjuk:** Apa yang berbeda dari mereka, dan apa yang tetap mereka lakukan bersama?
+
+### nk45 · HOTS [perlu diperiksa guru]
+
+> Seorang peneliti punya dua sumber: prasasti dari masa kerajaan dan dongeng yang baru ditulis tahun lalu.
+
+**Soal:** Sumber mana yang lebih kuat untuk mengetahui kejadian masa itu, dan mengapa?
+
+Jawaban:
+
+- ✔ prasasti, karena dibuat pada masa yang dekat dengan kejadian
+- dongeng baru, karena bahasanya lebih mudah dibaca *(Mudah dibaca tidak menjamin isinya benar.)*
+- dongeng baru, karena ditulis paling akhir *(Makin jauh dari kejadian, makin perlu diperiksa.)*
+
+Alasan:
+
+- ✔ Sumber yang sezaman lebih dekat dengan peristiwa yang diceritakan.
+- Semua sumber sama kuatnya. *(Sumber harus dinilai asal dan waktunya.)*
+
+**Petunjuk:** Kapan masing-masing dibuat?
+
+### nk46 · MOTS [perlu diperiksa guru]
+
+> Saat pertempuran Surabaya, banyak pemuda biasa ikut melawan walaupun senjata mereka sederhana.
+
+**Soal:** Sikap yang paling tampak dari mereka adalah …
+
+Jawaban:
+
+- ✔ rela berkorban demi kemerdekaan
+- mencari keuntungan dari perang *(Mereka mempertaruhkan keselamatan, bukan mencari untung.)*
+- tidak peduli pada nasib bangsa *(Ikut melawan menunjukkan kepedulian.)*
+
+Alasan:
+
+- ✔ Mereka tetap berjuang walaupun tahu risikonya besar.
+- Senjata sederhana berarti mereka tidak sungguh-sungguh. *(Mereka tetap melawan walaupun kalah alat.)*
+
+**Petunjuk:** Apa yang mereka pertaruhkan?
+
+### nk47 · MOTS [perlu diperiksa guru]
+
+> Proklamasi dibacakan pada 1945, tetapi rakyat masih harus bertempur beberapa tahun sesudahnya.
+
+**Soal:** Artinya kemerdekaan …
+
+Jawaban:
+
+- ✔ perlu dipertahankan setelah diproklamasikan
+- tidak pernah benar-benar diproklamasikan *(Proklamasi terjadi, lalu dipertahankan.)*
+- selesai dalam satu hari tanpa usaha lagi *(Teks menyebut pertempuran sesudahnya.)*
+
+Alasan:
+
+- ✔ Masih ada pihak yang ingin kembali berkuasa sehingga rakyat melawan.
+- Pertempuran terjadi karena rakyat tidak mau merdeka. *(Rakyat justru membela kemerdekaan.)*
+
+**Petunjuk:** Untuk apa rakyat bertempur sesudah 1945?
+
+### nk48 · HOTS [perlu diperiksa guru]
+
+> Dua buku menulis tahun berbeda untuk satu peristiwa.
+
+**Soal:** Langkah terbaik bagi siswa adalah …
+
+Jawaban:
+
+- ✔ memeriksa sumber lain yang tepercaya
+- memilih tahun yang angkanya lebih besar *(Besar angka tidak menunjukkan kebenaran.)*
+- memilih buku yang sampulnya lebih bagus *(Sampul tidak menjamin isi.)*
+
+Alasan:
+
+- ✔ Membandingkan beberapa sumber membantu menemukan yang keliru.
+- Buku tidak mungkin salah. *(Dua tahun berbeda berarti setidaknya satu keliru.)*
+
+**Petunjuk:** Bisakah keduanya benar untuk satu peristiwa?
+
+## Kerajaan Nusantara: Roda Niaga (kegiatan ekonomi)
+
+### ns3 · HOTS [perlu diperiksa guru]
+
+> Bu Sri menanam tomat. Pak Joko membelinya dari Bu Sri lalu menjualnya di pasar. Bu Rina membeli tomat itu untuk dimasak.
+
+**Soal:** Urutan peran mereka adalah …
+
+Jawaban:
+
+- ✔ produsen, distributor, konsumen
+- konsumen, distributor, produsen *(Bu Sri menghasilkan tomat, jadi ia produsen.)*
+- distributor, produsen, konsumen *(Pak Joko hanya menyalurkan, tidak menanam.)*
+
+Alasan:
+
+- ✔ Yang menanam menghasilkan, yang membeli lalu menjual menyalurkan, yang memasak memakai.
+- Siapa pun yang memegang uang adalah produsen. *(Peran ditentukan oleh kegiatannya.)*
+
+**Petunjuk:** Siapa menghasilkan, menyalurkan, dan memakai?
+
+### nk49 · MOTS [perlu diperiksa guru]
+
+> Dina memakan roti yang dibelinya.
+
+**Soal:** Kegiatan Dina adalah …
+
+Jawaban:
+
+- ✔ konsumsi
+- produksi *(Produksi berarti menghasilkan barang.)*
+- distribusi *(Distribusi berarti menyalurkan barang.)*
+
+Alasan:
+
+- ✔ Memakai atau menghabiskan barang disebut konsumsi.
+- Semua kegiatan membeli adalah produksi. *(Produksi menghasilkan, bukan memakai.)*
+
+**Petunjuk:** Apakah Dina membuat atau memakai?
+
+### nk50 · MOTS [perlu diperiksa guru]
+
+> Pabrik mengubah kapas menjadi kain.
+
+**Soal:** Kegiatan pabrik itu adalah …
+
+Jawaban:
+
+- ✔ produksi
+- konsumsi *(Pabrik tidak menghabiskan kain untuk dirinya.)*
+- distribusi *(Menyalurkan belum terjadi dalam kalimat ini.)*
+
+Alasan:
+
+- ✔ Pabrik mengolah bahan menjadi barang yang lebih berguna.
+- Mengubah bahan berarti mengonsumsinya sampai habis tanpa hasil. *(Ada barang baru yang dihasilkan.)*
+
+**Petunjuk:** Apakah muncul barang baru?
+
+### nk51 · MOTS [perlu diperiksa guru]
+
+> Budi punya uang terbatas. Ia perlu buku tulis untuk sekolah besok dan ingin mainan baru.
+
+**Soal:** Pilihan yang paling bijak adalah membeli …
+
+Jawaban:
+
+- ✔ buku tulis dulu
+- mainan dulu *(Mainan adalah keinginan yang bisa ditunda.)*
+- keduanya dengan berutang *(Berutang untuk keinginan menambah beban.)*
+
+Alasan:
+
+- ✔ Buku tulis adalah kebutuhan yang mendesak.
+- Barang yang paling diinginkan selalu yang paling dibutuhkan. *(Keinginan dan kebutuhan bisa berbeda.)*
+
+**Petunjuk:** Mana yang diperlukan besok?
+
+### nk52 · MOTS [perlu diperiksa guru]
+
+> Warung Bu Ani membeli kerupuk dari pembuatnya, lalu menjual kepada anak sekolah.
+
+**Soal:** Saat menjual kerupuk itu, Bu Ani berperan sebagai …
+
+Jawaban:
+
+- ✔ distributor
+- produsen *(Kerupuknya dibuat orang lain.)*
+- konsumen *(Ia tidak memakan kerupuk yang dijualnya.)*
+
+Alasan:
+
+- ✔ Ia menyalurkan barang dari pembuat ke pembeli.
+- Orang yang punya warung selalu produsen. *(Warung bisa hanya menjual barang buatan orang lain.)*
+
+**Petunjuk:** Siapa yang membuat kerupuknya?
+
+### nk53 · HOTS [perlu diperiksa guru]
+
+> Panen mangga sedang melimpah, sedangkan jumlah pembeli tetap.
+
+**Soal:** Yang paling mungkin terjadi pada harga mangga adalah …
+
+Jawaban:
+
+- ✔ turun
+- naik tajam *(Barang melimpah mendorong penjual menurunkan harga.)*
+- tidak bisa dijual sama sekali *(Pembeli tetap ada.)*
+
+Alasan:
+
+- ✔ Penawaran bertambah sedangkan permintaan tetap.
+- Barang banyak selalu membuatnya lebih mahal. *(Biasanya sebaliknya.)*
+
+**Petunjuk:** Bagaimana penjual menarik pembeli bila stok banyak?
+
+### nk54 · MOTS [perlu diperiksa guru]
+
+> Uang dipakai untuk membeli beras.
+
+**Soal:** Fungsi uang dalam kegiatan itu adalah …
+
+Jawaban:
+
+- ✔ alat tukar
+- alat menabung *(Uang itu dibelanjakan, bukan disimpan.)*
+- bahan makanan *(Uang tidak dimakan.)*
+
+Alasan:
+
+- ✔ Uang ditukarkan dengan barang yang diperlukan.
+- Uang hanya berguna untuk disimpan. *(Uang juga dipakai untuk bertransaksi.)*
+
+**Petunjuk:** Apa yang terjadi antara uang dan beras?
+
+### nk55 · HOTS [perlu diperiksa guru]
+
+> Dulu orang menukar ikan dengan beras. Pemilik beras sering tidak sedang membutuhkan ikan.
+
+**Soal:** Uang mengatasi masalah itu karena …
+
+Jawaban:
+
+- ✔ diterima umum untuk ditukar dengan barang apa saja
+- dapat dimakan bila ikan habis *(Uang bukan makanan.)*
+- membuat semua barang berharga sama *(Harga tiap barang tetap berbeda.)*
+
+Alasan:
+
+- ✔ Orang tidak perlu mencari pasangan tukar yang kebutuhannya cocok.
+- Barter selalu lebih mudah daripada memakai uang. *(Teks menunjukkan kesulitan barter.)*
+
+**Petunjuk:** Apa kesulitan pemilik ikan?
+
+### nk56 · MOTS [perlu diperiksa guru]
+
+> Siswa sekolah menabung bersama, membeli alat tulis untuk dijual kepada anggota, lalu membagi sisa hasilnya.
+
+**Soal:** Usaha itu paling mirip dengan …
+
+Jawaban:
+
+- ✔ koperasi sekolah
+- bank sentral *(Bank sentral mengatur uang negara.)*
+- kantor pajak *(Kantor pajak memungut pajak.)*
+
+Alasan:
+
+- ✔ Dimiliki anggota dan hasilnya dibagi kepada anggota.
+- Setiap usaha yang menjual pensil adalah koperasi. *(Yang menentukan adalah kepemilikan oleh anggota.)*
+
+**Petunjuk:** Siapa pemilik dan penerima hasilnya?
+
+### nk57 · HOTS [perlu diperiksa guru]
+
+> Indonesia menjual kopi ke Jepang dan membeli mesin dari Jepang.
+
+**Soal:** Bagi Indonesia, kedua kegiatan itu berurutan adalah …
+
+Jawaban:
+
+- ✔ ekspor dan impor
+- impor dan ekspor *(Kopi keluar dari Indonesia, jadi itu ekspor.)*
+- konsumsi dan produksi *(Yang dibahas adalah jual beli antarnegara.)*
+
+Alasan:
+
+- ✔ Barang keluar adalah ekspor, barang masuk adalah impor.
+- Keduanya disebut ekspor karena ada Jepang. *(Arah barang yang menentukan.)*
+
+**Petunjuk:** Perhatikan arah barang.
+
+### nk58 · MOTS [perlu diperiksa guru]
+
+> Pekerjaan guru, dokter, dan tukang cukur.
+
+**Soal:** Ketiganya menghasilkan …
+
+Jawaban:
+
+- ✔ jasa
+- bahan tambang *(Mereka tidak menggali dari bumi.)*
+- hasil pertanian *(Mereka tidak bercocok tanam.)*
+
+Alasan:
+
+- ✔ Yang diberikan adalah pelayanan, bukan barang.
+- Semua pekerjaan menghasilkan barang. *(Banyak pekerjaan memberikan layanan.)*
+
+**Petunjuk:** Apa yang kamu dapat dari guru?
+
+### nk59 · MOTS [perlu diperiksa guru]
+
+> Lina menabung Rp5.000 setiap hari sekolah. Ia ingin membeli tas seharga Rp60.000.
+
+**Soal:** Berapa hari sekolah yang ia perlukan?
+
+Jawaban:
+
+- ✔ 12 hari
+- 6 hari *(Enam hari baru terkumpul Rp30.000.)*
+- 55 hari *(Harga tas dibagi tabungan harian, bukan dikurangi.)*
+
+Alasan:
+
+- ✔ Rp60.000 dibagi Rp5.000 adalah 12.
+- Menabung tidak perlu dihitung karena uang bertambah sendiri. *(Jumlahnya bertambah sesuai setoran.)*
+
+**Petunjuk:** Berapa kali Rp5.000 untuk mencapai harga tas?
+
+### nk60 · MOTS [perlu diperiksa guru]
+
+> Tono memberi tukang cukur Rp15.000 setelah rambutnya dipotong.
+
+**Soal:** Yang dibeli Tono adalah …
+
+Jawaban:
+
+- ✔ jasa
+- barang tambang *(Tidak ada hasil tambang yang dibawa pulang.)*
+- hasil pertanian *(Potong rambut bukan hasil panen.)*
+
+Alasan:
+
+- ✔ Ia membayar layanan, bukan benda yang dibawa pulang.
+- Setiap pembayaran pasti untuk barang. *(Layanan juga bisa dibayar.)*
+
+**Petunjuk:** Benda apa yang dibawa Tono pulang?
+
+### nk61 · HOTS [perlu diperiksa guru]
+
+> Warga mengeluh jalan desa rusak, tetapi sebagian tidak mau membayar iuran perbaikan yang sudah disepakati.
+
+**Soal:** Akibat yang paling mungkin adalah …
+
+Jawaban:
+
+- ✔ perbaikan tertunda karena dana kurang
+- jalan membaik dengan sendirinya *(Perbaikan memerlukan bahan dan tenaga.)*
+- iuran bertambah tanpa ada yang membayar *(Itu tidak masuk akal dalam cerita ini.)*
+
+Alasan:
+
+- ✔ Dana yang terkumpul tidak cukup untuk bahan dan tenaga.
+- Kesepakatan sudah cukup memperbaiki jalan. *(Kesepakatan harus dijalankan.)*
+
+**Petunjuk:** Dari mana biaya perbaikan?
+
+### nk62 · MOTS [perlu diperiksa guru]
+
+> Agen mengantar air galon dari pabrik ke toko-toko.
+
+**Soal:** Peran agen itu adalah …
+
+Jawaban:
+
+- ✔ distributor
+- produsen *(Yang membuat air galon adalah pabrik.)*
+- konsumen *(Agen tidak memakai semua air itu sendiri.)*
+
+Alasan:
+
+- ✔ Ia menyalurkan barang dari penghasil ke penjual.
+- Siapa pun yang punya truk adalah produsen. *(Truk dipakai untuk menyalurkan.)*
+
+**Petunjuk:** Apakah agen membuat airnya?
+
+### nk63 · HOTS [perlu diperiksa guru]
+
+> Harga telur naik dan uang belanja ibu tetap.
+
+**Soal:** Cara yang paling masuk akal agar kebutuhan gizi tetap terpenuhi adalah …
+
+Jawaban:
+
+- ✔ mengganti sebagian telur dengan tahu dan tempe
+- tidak makan sama sekali sampai harga turun *(Tubuh tetap memerlukan makanan.)*
+- membeli telur sebanyak mungkin dengan berutang *(Berutang menambah masalah.)*
+
+Alasan:
+
+- ✔ Tahu dan tempe juga sumber protein yang umumnya terjangkau.
+- Semua makanan berharga sama. *(Harga tiap makanan berbeda.)*
+
+**Petunjuk:** Makanan apa lagi yang mengandung protein?
+
+### nk64 · MOTS [perlu diperiksa guru]
+
+> Perajin membuat keranjang dari bambu.
+
+**Soal:** Bahan baku yang dipakai adalah …
+
+Jawaban:
+
+- ✔ bambu
+- keranjang *(Keranjang adalah hasil produksinya.)*
+- pembeli *(Pembeli bukan bahan.)*
+
+Alasan:
+
+- ✔ Bambu diolah menjadi barang.
+- Hasil akhir selalu disebut bahan. *(Bahan ada sebelum diolah.)*
+
+**Petunjuk:** Apa yang ada sebelum keranjang jadi?
+
+### nk65 · HOTS [perlu diperiksa guru]
+
+> Dua toko menjual pensil sama. Toko A: Rp2.000 per batang. Toko B: Rp10.000 per 6 batang.
+
+**Soal:** Harga per batang yang lebih murah ada di …
+
+Jawaban:
+
+- ✔ Toko B
+- Toko A *(Di Toko B satu batang sekitar Rp1.667, lebih murah daripada Rp2.000.)*
+- keduanya sama *(Enam batang di Toko A seharga Rp12.000.)*
+
+Alasan:
+
+- ✔ Enam pensil di B hanya Rp10.000, sedangkan di A Rp12.000.
+- Angka harga yang lebih besar selalu lebih mahal per batang. *(Bandingkan jumlah barang yang sama.)*
+
+**Petunjuk:** Hitung harga 6 batang di Toko A.
+
+### nk66 · MOTS [perlu diperiksa guru]
+
+> Sari melihat banyak teman lupa membawa pulpen, lalu ia menjual pulpen dengan harga wajar.
+
+**Soal:** Sikap Sari menunjukkan ciri wirausaha, yaitu …
+
+Jawaban:
+
+- ✔ jeli melihat peluang
+- menunggu perintah orang lain *(Ia bertindak atas gagasannya sendiri.)*
+- takut mencoba hal baru *(Ia justru mencoba berjualan.)*
+
+Alasan:
+
+- ✔ Ia menjawab kebutuhan yang ia lihat di sekitarnya.
+- Wirausaha berarti menjual semahal mungkin. *(Sari memakai harga wajar.)*
+
+**Petunjuk:** Apa yang ia lihat sebelum mulai berjualan?
+
+### nk67 · HOTS [perlu diperiksa guru]
+
+> Rina menjual es. Saat cuaca sejuk selama seminggu, dagangannya banyak tersisa.
+
+**Soal:** Langkah usaha yang paling tepat adalah …
+
+Jawaban:
+
+- ✔ mengurangi persediaan es saat cuaca sejuk
+- menggandakan persediaan es *(Sisanya akan makin banyak.)*
+- menjual es yang sudah basi *(Itu membahayakan pembeli.)*
+
+Alasan:
+
+- ✔ Persediaan disesuaikan dengan permintaan yang turun.
+- Cuaca tidak memengaruhi penjualan apa pun. *(Teks menunjukkan dagangan tersisa saat sejuk.)*
+
+**Petunjuk:** Apa yang berubah saat cuaca sejuk?
+
+### nk68 · MOTS [perlu diperiksa guru]
+
+> Petani garam bekerja di daerah tertentu.
+
+**Soal:** Daerah yang paling cocok adalah …
+
+Jawaban:
+
+- ✔ pantai
+- puncak gunung *(Garam laut memerlukan air laut.)*
+- hutan lebat *(Penguapan air laut tidak terjadi di hutan.)*
+
+Alasan:
+
+- ✔ Garam dibuat dengan menguapkan air laut.
+- Garam tumbuh di pohon. *(Garam ini berasal dari air laut.)*
+
+**Petunjuk:** Dari air apa garam dibuat?
+
+### nk69 · HOTS [perlu diperiksa guru]
+
+> Sebuah desa punya banyak bambu. Warga biasanya menjual batang bambu mentah.
+
+**Soal:** Cara menambah nilai jualnya adalah …
+
+Jawaban:
+
+- ✔ mengolahnya menjadi kerajinan
+- membakarnya sampai habis *(Membakar menghilangkan barang yang bisa dijual.)*
+- menjualnya setelah dibiarkan lapuk *(Bambu lapuk harganya turun.)*
+
+Alasan:
+
+- ✔ Barang olahan berguna lebih banyak sehingga dihargai lebih tinggi.
+- Bahan mentah selalu lebih mahal daripada hasil olahan. *(Olahan yang baik umumnya lebih bernilai.)*
+
+**Petunjuk:** Mana lebih mahal, bambu atau kursi bambu?
+
+### nk70 · HOTS [perlu diperiksa guru]
+
+> Di pasar, penjual mengurangi isi timbangan agar untung lebih besar.
+
+**Soal:** Dampak jangka panjang yang paling mungkin adalah …
+
+Jawaban:
+
+- ✔ pembeli tidak percaya lagi dan pindah
+- pembeli makin setia karena ditipu *(Orang menghindari penjual yang curang.)*
+- barang di timbangan bertambah sendiri *(Timbangan curang tidak menambah barang.)*
+
+Alasan:
+
+- ✔ Kecurangan yang diketahui merusak kepercayaan.
+- Untung dari curang pasti bertahan selamanya. *(Pembeli bisa mengetahuinya dan pergi.)*
+
+**Petunjuk:** Apa yang kamu lakukan bila tahu ditipu?
+
+### nk71 · MOTS [perlu diperiksa guru]
+
+> Lewat aplikasi di ponsel, Ibu memilih sayur, penjual mengirimnya, lalu Ibu membayar.
+
+**Soal:** Apakah itu termasuk pasar?
+
+Jawaban:
+
+- ✔ ya, karena penjual dan pembeli bertransaksi
+- tidak, karena tidak ada gedungnya *(Pasar tidak harus berupa gedung.)*
+- tidak, karena sayurnya dikirim *(Cara pengiriman tidak menghapus jual belinya.)*
+
+Alasan:
+
+- ✔ Pasar ditandai oleh adanya penawaran dan pembelian.
+- Pasar hanya ada bila orang berdiri berhadapan. *(Transaksi juga bisa daring.)*
+
+**Petunjuk:** Apa yang terjadi antara Ibu dan penjual?
+
+### nk72 · MOTS [perlu diperiksa guru]
+
+> Toko mencatat semua uang masuk dan uang keluar setiap hari.
+
+**Soal:** Manfaat utama catatan itu adalah …
+
+Jawaban:
+
+- ✔ mengetahui untung atau rugi
+- membuat barang tidak bisa rusak *(Catatan tidak memengaruhi keawetan barang.)*
+- membuat barang pasti laku *(Catatan tidak membuat pembeli datang.)*
+
+Alasan:
+
+- ✔ Uang masuk dan keluar dapat dibandingkan.
+- Mencatat membuat uang bertambah sendiri. *(Catatan hanya menunjukkan keadaan uang.)*
+
+**Petunjuk:** Apa yang bisa diketahui dari dua angka itu?
+
+## Kerajaan Nusantara: Tali Warga (hidup bermasyarakat)
+
+### nk73 · MOTS [perlu diperiksa guru]
+
+> Jembatan kecil di kampung rusak. Warga sepakat memperbaikinya bersama pada hari libur.
+
+**Soal:** Manfaat utama bekerja bersama itu adalah …
+
+Jawaban:
+
+- ✔ pekerjaan berat lebih cepat selesai
+- jembatan tidak akan pernah rusak lagi *(Jembatan tetap perlu dirawat.)*
+- warga tidak perlu saling bicara *(Kerja bersama justru perlu bicara.)*
+
+Alasan:
+
+- ✔ Tenaga dan tugas dibagi di antara banyak orang.
+- Gotong royong hanya untuk bersenang-senang. *(Tujuannya menyelesaikan pekerjaan bersama.)*
+
+**Petunjuk:** Apa bedanya dengan dikerjakan seorang diri?
+
+### nk74 · MOTS [perlu diperiksa guru]
+
+> Warga berbeda pendapat tentang hari kerja bakti. Mereka berkumpul, saling mendengar, lalu sepakat hari Minggu.
+
+**Soal:** Cara yang mereka pakai adalah …
+
+Jawaban:
+
+- ✔ musyawarah
+- paksaan dari yang paling kuat *(Mereka saling mendengar sebelum sepakat.)*
+- undian tanpa berbicara *(Teks menyebut mereka berkumpul dan berdiskusi.)*
+
+Alasan:
+
+- ✔ Keputusan diambil bersama setelah bertukar pendapat.
+- Rapat berarti satu orang menentukan semuanya. *(Di sini keputusan dibuat bersama.)*
+
+**Petunjuk:** Bagaimana keputusan itu didapat?
+
+### nk75 · MOTS [perlu diperiksa guru]
+
+> Siswa berhak mendapat pelajaran di sekolah.
+
+**Soal:** Contoh kewajiban siswa adalah …
+
+Jawaban:
+
+- ✔ mengerjakan tugas
+- mendapat nilai bagus tanpa belajar *(Itu bukan kewajiban dan tidak adil.)*
+- menerima buku pinjaman *(Itu termasuk hak.)*
+
+Alasan:
+
+- ✔ Kewajiban adalah hal yang harus dilakukan.
+- Kewajiban adalah segala yang diterima. *(Yang diterima adalah hak.)*
+
+**Petunjuk:** Apa yang harus kamu lakukan, bukan terima?
+
+### nk76 · HOTS [perlu diperiksa guru]
+
+> Saat antre di kantin, Doni menyerobot karena merasa paling lapar.
+
+**Soal:** Mengapa perbuatan itu tidak adil?
+
+Jawaban:
+
+- ✔ ia mengambil giliran orang yang datang lebih dulu
+- ia seharusnya tidak boleh lapar *(Lapar itu wajar. Yang salah caranya.)*
+- antrean hanya berlaku untuk orang dewasa *(Antrean berlaku bagi semua.)*
+
+Alasan:
+
+- ✔ Setiap orang dalam antrean berhak dilayani sesuai urutan.
+- Orang yang paling lapar selalu berhak lebih dulu. *(Perasaan sendiri tidak menghapus hak orang lain.)*
+
+**Petunjuk:** Siapa yang dirugikan?
+
+### nk77 · MOTS [perlu diperiksa guru]
+
+> Di kelas ada teman dari berbagai suku dan agama.
+
+**Soal:** Sikap yang tepat adalah …
+
+Jawaban:
+
+- ✔ saling menghormati
+- hanya berteman dengan yang sesuku *(Itu memisahkan teman.)*
+- mengejek cara ibadah yang berbeda *(Mengejek menyakiti dan memecah persatuan.)*
+
+Alasan:
+
+- ✔ Perbedaan adalah hal wajar yang harus dihargai.
+- Semua orang harus dibuat sama. *(Menghormati tidak berarti menyamakan.)*
+
+**Petunjuk:** Ingat semboyan Bhinneka Tunggal Ika.
+
+### nk78 · HOTS [perlu diperiksa guru]
+
+> Tetangga berbeda agama sedang merayakan hari besarnya. Keluarga Ani ingin bersikap baik.
+
+**Soal:** Tindakan yang paling tepat adalah …
+
+Jawaban:
+
+- ✔ menjaga ketenangan dan tidak mengganggu perayaan mereka
+- menyalakan musik sangat keras saat mereka beribadah *(Itu mengganggu ibadah.)*
+- melarang mereka merayakannya *(Setiap orang berhak menjalankan agamanya.)*
+
+Alasan:
+
+- ✔ Toleransi berarti memberi ruang bagi orang lain beribadah.
+- Toleransi berarti harus mengganti agama. *(Menghormati tidak berarti ikut memeluknya.)*
+
+**Petunjuk:** Bagaimana kamu ingin diperlakukan saat hari rayamu?
+
+### nk79 · MOTS [perlu diperiksa guru]
+
+> Di rumah, Rafi belajar berkata "terima kasih" dan "maaf" dari orang tuanya.
+
+**Soal:** Hal itu menunjukkan peran keluarga sebagai …
+
+Jawaban:
+
+- ✔ tempat pendidikan pertama
+- tempat jual beli *(Tidak ada transaksi dalam cerita itu.)*
+- kantor pemerintahan desa *(Keluarga bukan lembaga pemerintahan.)*
+
+Alasan:
+
+- ✔ Anak pertama kali belajar sikap dari anggota keluarganya.
+- Sopan santun hanya bisa diajarkan di sekolah. *(Rumah juga mengajarkannya.)*
+
+**Petunjuk:** Di mana Rafi mempelajarinya?
+
+### nk80 · MOTS [perlu diperiksa guru]
+
+> Pak Made dipilih langsung oleh warga untuk memimpin wilayah di bawah kecamatan.
+
+**Soal:** Jabatan Pak Made adalah …
+
+Jawaban:
+
+- ✔ kepala desa
+- camat *(Camat memimpin kecamatan dan tidak dipilih langsung warga.)*
+- bupati *(Bupati memimpin kabupaten.)*
+
+Alasan:
+
+- ✔ Desa berada di bawah kecamatan dan pemimpinnya dipilih warga.
+- Semua pemimpin di bawah presiden disebut camat. *(Sebutan mengikuti wilayah yang dipimpin.)*
+
+**Petunjuk:** Wilayah apa yang ada di bawah kecamatan?
+
+### nk81 · MOTS [perlu diperiksa guru]
+
+> Urutan wilayah pemerintahan: kabupaten, desa, provinsi, kecamatan.
+
+**Soal:** Urutan dari yang terkecil adalah …
+
+Jawaban:
+
+- ✔ desa, kecamatan, kabupaten, provinsi
+- kecamatan, desa, kabupaten, provinsi *(Satu kecamatan membawahi beberapa desa.)*
+- desa, kabupaten, kecamatan, provinsi *(Kabupaten lebih luas daripada kecamatan.)*
+
+Alasan:
+
+- ✔ Beberapa desa membentuk kecamatan, beberapa kecamatan membentuk kabupaten.
+- Urutan abjad menentukan luas wilayah. *(Luas ditentukan susunan pemerintahannya.)*
+
+**Petunjuk:** Desamu berada di dalam wilayah apa?
+
+### nk82 · MOTS [perlu diperiksa guru]
+
+> Aturan tidak tertulis tentang sopan santun yang hidup di masyarakat.
+
+**Soal:** Contohnya adalah …
+
+Jawaban:
+
+- ✔ memberi salam saat bertamu
+- memakai helm menurut undang-undang *(Itu aturan tertulis.)*
+- membayar pajak *(Pajak diatur undang-undang.)*
+
+Alasan:
+
+- ✔ Kebiasaan itu dijaga masyarakat tanpa harus ditulis.
+- Semua kebiasaan sopan adalah pasal hukum. *(Banyak yang hanya berupa adat kesopanan.)*
+
+**Petunjuk:** Apa yang biasa dilakukan tamu di depan pintu?
+
+### nk83 · MOTS [perlu diperiksa guru]
+
+> Lampu merah menyala. Jalan sepi, dan Pak Anto sedang terburu-buru.
+
+**Soal:** Yang sebaiknya dilakukan adalah berhenti, karena …
+
+Jawaban:
+
+- ✔ aturan melindungi keselamatan semua pemakai jalan
+- lampu merah hanya berlaku saat jalan ramai *(Aturan berlaku setiap saat.)*
+- terburu-buru boleh mengalahkan aturan *(Terburu-buru justru menambah risiko.)*
+
+Alasan:
+
+- ✔ Bahaya bisa datang tiba-tiba walaupun jalan tampak sepi.
+- Aturan hanya berlaku bila ada polisi. *(Aturan tetap berlaku tanpa pengawas.)*
+
+**Petunjuk:** Untuk apa lampu lalu lintas dipasang?
+
+### nk84 · MOTS [perlu diperiksa guru]
+
+> Ketua kelas dipilih lewat pemungutan suara.
+
+**Soal:** Sikap yang baik bagi yang kalah adalah …
+
+Jawaban:
+
+- ✔ menerima hasil dan tetap membantu
+- merobek surat suara *(Itu merusak hasil yang sah.)*
+- mengajak teman memboikot kelas *(Itu memecah belah.)*
+
+Alasan:
+
+- ✔ Hasil yang jujur mewakili pilihan bersama.
+- Yang kalah tidak lagi menjadi anggota kelas. *(Ia tetap bagian dari kelas.)*
+
+**Petunjuk:** Bagaimana agar kelas tetap rukun?
+
+### nk85 · HOTS [perlu diperiksa guru]
+
+> Dalam pemilihan ketua kelas, seorang calon membagikan permen agar dipilih.
+
+**Soal:** Mengapa itu tidak baik?
+
+Jawaban:
+
+- ✔ pilihan jadi dipengaruhi hadiah, bukan kemampuan
+- permen selalu membuat gigi sakit *(Masalah utamanya pada cara mendapat suara.)*
+- calon ketua tidak boleh punya teman *(Berteman boleh. Membeli pilihan tidak.)*
+
+Alasan:
+
+- ✔ Pemimpin sebaiknya dipilih karena dapat dipercaya bekerja.
+- Memberi hadiah adalah cara mengukur kemampuan. *(Hadiah tidak menunjukkan kemampuan memimpin.)*
+
+**Petunjuk:** Apa yang seharusnya menjadi alasan memilih?
+
+### nk86 · MOTS [perlu diperiksa guru]
+
+> Sejak sering bermain gawai, Dito jarang menyapa tetangga dan tidak tahu ada warga yang sakit.
+
+**Soal:** Akibat yang paling tampak adalah …
+
+Jawaban:
+
+- ✔ hubungan Dito dengan lingkungannya berkurang
+- tetangga Dito pindah ke luar negeri *(Cerita tidak menyebut kepindahan.)*
+- Dito makin akrab dengan semua tetangga *(Ia justru jarang menyapa.)*
+
+Alasan:
+
+- ✔ Interaksi sosial memerlukan sapaan dan perhatian timbal balik.
+- Gawai selalu membuat orang lebih peduli pada tetangga. *(Pada cerita ini yang terjadi sebaliknya.)*
+
+**Petunjuk:** Apa yang hilang dari kebiasaan Dito?
+
+### nk87 · MOTS [perlu diperiksa guru]
+
+> Banjir melanda satu kampung. Warga kampung lain mengirim makanan dan selimut.
+
+**Soal:** Nilai yang paling tampak adalah …
+
+Jawaban:
+
+- ✔ kepedulian terhadap sesama
+- persaingan antarkampung *(Mereka memberi, bukan berlomba.)*
+- mencari keuntungan *(Bantuan itu tidak dijual.)*
+
+Alasan:
+
+- ✔ Mereka menolong tanpa meminta imbalan.
+- Menolong hanya perlu untuk keluarga sendiri. *(Warga menolong kampung lain.)*
+
+**Petunjuk:** Mengapa mereka mengirim bantuan?
+
+### nk88 · MOTS [perlu diperiksa guru]
+
+> Sekolah mengadakan hari budaya. Siswa memakai pakaian adat daerah masing-masing dan saling bertanya artinya.
+
+**Soal:** Manfaat utama kegiatan itu adalah …
+
+Jawaban:
+
+- ✔ siswa mengenal dan menghargai budaya lain
+- semua siswa akhirnya memakai satu pakaian yang sama *(Tujuannya mengenal perbedaan, bukan menyeragamkan.)*
+- siswa bisa menentukan budaya mana yang paling buruk *(Merendahkan budaya lain tidak menghargai.)*
+
+Alasan:
+
+- ✔ Bertanya dan mendengar membuat perbedaan lebih dipahami.
+- Pakaian adat hanya boleh dikenal oleh daerah asalnya. *(Mengenal budaya lain justru baik.)*
+
+**Petunjuk:** Mengapa siswa saling bertanya?
+
+### nk89 · HOTS [perlu diperiksa guru]
+
+> Sanggar tari daerah mulai sepi karena anak-anak merasa tarian itu kuno.
+
+**Soal:** Cara terbaik ikut melestarikannya adalah …
+
+Jawaban:
+
+- ✔ mau belajar dan menampilkannya
+- melarang semua musik lain *(Melarang yang lain tidak membuat tarian dipelajari.)*
+- menyimpan kostumnya tanpa pernah dipakai *(Tarian hidup bila ditarikan.)*
+
+Alasan:
+
+- ✔ Budaya bertahan bila ada generasi yang meneruskannya.
+- Budaya akan lestari sendiri tanpa pelaku. *(Tanpa penerus, tarian bisa hilang.)*
+
+**Petunjuk:** Siapa yang akan menarikannya nanti?
+
+### nk90 · MOTS [perlu diperiksa guru]
+
+> Anak membantu orang tua merapikan rumah.
+
+**Soal:** Manfaatnya bagi keluarga adalah …
+
+Jawaban:
+
+- ✔ pekerjaan terasa lebih ringan
+- rumah menjadi lebih jauh dari sekolah *(Merapikan rumah tidak mengubah jarak.)*
+- anak tidak perlu belajar lagi *(Membantu tidak menggantikan belajar.)*
+
+Alasan:
+
+- ✔ Tugas dibagi sehingga cepat selesai.
+- Pekerjaan rumah hanya tugas satu orang. *(Keluarga dapat berbagi tugas.)*
+
+**Petunjuk:** Apa bedanya dikerjakan sendiri dan bersama?
+
+### nk91 · HOTS [perlu diperiksa guru]
+
+> Sebuah pesan berantai mengatakan air sungai desa beracun. Tidak disebutkan siapa yang memeriksanya.
+
+**Soal:** Tindakan paling bijak adalah …
+
+Jawaban:
+
+- ✔ menanyakan ke perangkat desa sebelum menyebarkan
+- langsung mengirimnya ke semua grup *(Bila keliru, orang bisa panik.)*
+- menambahkan cerita agar lebih meyakinkan *(Itu membuat kabar makin menyesatkan.)*
+
+Alasan:
+
+- ✔ Kabar tanpa sumber perlu diperiksa dulu.
+- Pesan yang sering diteruskan pasti benar. *(Banyak diteruskan tidak sama dengan terbukti.)*
+
+**Petunjuk:** Siapa yang tahu keadaan sungai itu?
+
+### nk92 · MOTS [perlu diperiksa guru]
+
+> Sampah di sekolah dipisahkan menjadi organik dan anorganik.
+
+**Soal:** Contoh sampah organik adalah …
+
+Jawaban:
+
+- ✔ sisa sayur
+- botol plastik *(Plastik termasuk anorganik.)*
+- kaleng bekas *(Logam termasuk anorganik.)*
+
+Alasan:
+
+- ✔ Sisa makhluk hidup mudah terurai.
+- Semua sampah kering adalah organik. *(Plastik kering tetap anorganik.)*
+
+**Petunjuk:** Mana yang bisa membusuk?
+
+### nk93 · HOTS [perlu diperiksa guru]
+
+> Taman bermain desa rusak karena sering dipakai tanpa dirawat. Semua warga memakainya.
+
+**Soal:** Siapa yang sebaiknya ikut merawat?
+
+Jawaban:
+
+- ✔ semua warga yang memakainya
+- hanya anak yang paling kecil *(Anak kecil tidak mampu memikulnya sendiri.)*
+- tidak seorang pun karena milik bersama *(Milik bersama justru tanggung jawab bersama.)*
+
+Alasan:
+
+- ✔ Yang menikmati fasilitas umum ikut bertanggung jawab menjaganya.
+- Fasilitas umum dapat memperbaiki dirinya. *(Perlu orang yang merawat.)*
+
+**Petunjuk:** Siapa yang mendapat manfaatnya?
+
+### nk94 · HOTS [perlu diperiksa guru]
+
+> Desa dulu hanya bisa dicapai dengan jalan setapak. Kini ada jalan aspal dan jaringan internet.
+
+**Soal:** Perubahan sosial yang paling mungkin terjadi adalah …
+
+Jawaban:
+
+- ✔ warga lebih mudah berdagang dan mendapat kabar
+- warga tidak bisa lagi bertemu siapa pun *(Jalan justru memudahkan pertemuan.)*
+- semua kebiasaan lama hilang dalam sehari *(Perubahan umumnya bertahap.)*
+
+Alasan:
+
+- ✔ Jalan dan internet memperluas hubungan warga dengan daerah lain.
+- Teknologi tidak memengaruhi cara hidup apa pun. *(Sarana baru mengubah cara berhubungan.)*
+
+**Petunjuk:** Apa yang jadi lebih mudah?
+
+### nk95 · MOTS [perlu diperiksa guru]
+
+> Upacara bendera diikuti seluruh siswa setiap hari Senin.
+
+**Soal:** Sikap yang tepat saat bendera dikibarkan adalah …
+
+Jawaban:
+
+- ✔ berdiri tegak dan khidmat
+- bercanda dengan teman *(Itu mengganggu upacara.)*
+- duduk sambil makan *(Itu tidak menghormati upacara.)*
+
+Alasan:
+
+- ✔ Sikap itu menunjukkan penghormatan kepada bendera negara.
+- Upacara adalah waktu istirahat. *(Upacara adalah kegiatan resmi.)*
+
+**Petunjuk:** Bagaimana cara menunjukkan hormat?
+
+### nk96 · HOTS [perlu diperiksa guru]
+
+> Kelompok belajar Tia hanya mau menerima satu pendapat, yaitu pendapat anak yang paling pandai.
+
+**Soal:** Kerugian cara itu adalah …
+
+Jawaban:
+
+- ✔ gagasan baik dari anggota lain bisa terlewat
+- anak pandai jadi lupa membaca *(Itu tidak berhubungan dengan cara memutuskan.)*
+- tugas pasti selesai tanpa kesalahan *(Satu orang pun bisa keliru.)*
+
+Alasan:
+
+- ✔ Setiap anggota bisa melihat hal yang tidak dilihat orang lain.
+- Orang pandai tidak pernah salah. *(Siapa pun bisa keliru.)*
+
+**Petunjuk:** Apa yang hilang bila yang lain diam?
+
+### nk97 · MOTS [perlu diperiksa guru]
+
+> Dina mendapat tugas piket, tetapi ia pulang lebih dulu tanpa memberi tahu. Teman-temannya bekerja lebih lama.
+
+**Soal:** Cara Dina memperbaikinya adalah …
+
+Jawaban:
+
+- ✔ meminta maaf dan mengganti tugasnya
+- pura-pura tidak pernah mendapat jadwal *(Itu menambah ketidakjujuran.)*
+- menyalahkan teman yang tetap bekerja *(Mereka justru menanggung bagiannya.)*
+
+Alasan:
+
+- ✔ Ia mengakui kesalahan dan memenuhi tanggung jawab yang ditinggalkan.
+- Piket hanya tugas bagi yang mau saja. *(Jadwal piket adalah kesepakatan bersama.)*
+
+**Petunjuk:** Siapa yang menanggung akibatnya?

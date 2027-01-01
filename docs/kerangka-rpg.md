@@ -37,6 +37,7 @@
 | Menara Logika | Logika deduktif | Rencana |
 | Laboratorium Alam | Konsep IPA: makhluk hidup, zat dan kalor, gaya, cahaya, listrik, bumi | Ada di prototipe |
 | Taman Kata | Verbal dan Bahasa Inggris dasar: sinonim, antonim, analogi, kosakata, kalimat | Ada di prototipe |
+| Kerajaan Nusantara | IPS: peta dan wilayah, sejarah, ekonomi, hidup bermasyarakat | Ada di prototipe |
 
 ## Monster dan kelemahan
 
