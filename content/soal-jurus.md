@@ -506,68 +506,68 @@ Alasan:
 
 # Pasar Angka
 
-Soal `s1`–`s3` membuka segel pasar. Sisanya dipakai sebagai jurus.
+Soal `s1`–`s3` membuka segel pasar. Sisanya dipakai sebagai jurus. Semua soal bertanda **[perlu diperiksa guru]** belum dilihat guru: kunci, pengecoh, umpan balik, dan tingkat bacaannya.
 
 ## Timbang Banding (perbandingan, skala)
 
-### r1
+### r7 [perlu diperiksa guru]
 
-> 3 buku tulis harganya Rp12.000.
+> Toko A menjual 4 pensil seharga Rp10.000. Toko B menjual 6 pensil seharga Rp13.800. Rani akan membeli 12 pensil di toko yang lebih murah.
 
-**Soal:** Berapa harga 5 buku yang sama?
-
-Jawaban:
-
-- ✔ Rp20.000
-- Rp14.000 *(Selisih buku 2, tetapi harganya tidak bertambah Rp2.000. Cari dulu harga satu buku.)*
-- Rp60.000 *(Itu 5 kali harga tiga buku, bukan harga lima buku.)*
-
-Alasan:
-
-- ✔ Satu buku Rp4.000, lalu dikali 5.
-- Buku bertambah 2, jadi harga bertambah 2. *(Yang bertambah adalah jumlah buku. Tiap buku punya harga sendiri.)*
-
-**Petunjuk:** Berapa harga satu buku?
-
-### r2
-
-> 4 tukang mengecat pagar dalam 6 hari. Semua tukang bekerja sama cepat.
-
-**Soal:** Berapa hari jika ada 8 tukang?
+**Soal:** Berapa uang yang dihemat Rani?
 
 Jawaban:
 
-- ✔ 3 hari
-- 12 hari *(Lebih banyak tukang seharusnya membuat pekerjaan lebih cepat.)*
-- 10 hari *(Menambah 4 tukang tidak berarti menambah 4 hari.)*
+- ✔ Rp2.400
+- Rp3.800 *(Itu selisih harga paket, padahal isi kedua paket berbeda.)*
+- Rp200 *(Itu selisih harga satu pensil. Rani membeli 12.)*
 
 Alasan:
 
-- ✔ Tukang dua kali lebih banyak, jadi waktunya setengah.
-- Tukang dua kali lebih banyak, jadi waktunya dua kali. *(Itu untuk perbandingan senilai. Di sini makin banyak tukang, makin singkat.)*
+- ✔ 12 pensil di A Rp30.000, di B Rp27.600.
+- Toko B lebih murah Rp200 karena paketnya lebih besar. *(Besar paket belum membuktikan apa pun. Hitung harga untuk jumlah yang sama.)*
 
-**Petunjuk:** Apakah tambahan tukang membuat pekerjaan lebih cepat atau lebih lama?
+**Petunjuk:** Hitung harga 12 pensil di tiap toko.
 
-### r3
+### r8 [perlu diperiksa guru]
 
-> Skala peta 1 : 200.000. Jarak dua pasar di peta 4 cm.
+> 6 pekerja dapat menata pasar dalam 8 hari. Setelah bekerja 2 hari, datang 3 pekerja tambahan. Semua bekerja sama cepat.
 
-**Soal:** Berapa jarak sebenarnya?
+**Soal:** Berapa hari lagi pekerjaan selesai?
 
 Jawaban:
 
-- ✔ 8 km
-- 800 m *(800.000 cm sama dengan 8.000 m, bukan 800 m.)*
-- 80 km *(Periksa lagi: 1 km sama dengan 100.000 cm.)*
+- ✔ 4 hari
+- 6 hari *(Itu jika tidak ada pekerja tambahan.)*
+- 3 hari *(Tambahan 3 pekerja tidak berarti mengurangi 3 hari.)*
 
 Alasan:
 
-- ✔ 4 × 200.000 = 800.000 cm, yaitu 8 km.
-- 4 × 2 = 8, jadi satuannya pasti km. *(Itu kebetulan. Ubah satuan cm ke km dengan benar.)*
+- ✔ Sisa kerja 6 × 6 = 36, dibagi 9 pekerja.
+- Sisa 6 hari dikurangi 3 pekerja tambahan. *(Pekerja dan hari tidak bisa dikurangkan langsung.)*
 
-**Petunjuk:** Kalikan jarak peta dengan skala, lalu ubah cm ke km.
+**Petunjuk:** Berapa sisa pekerjaan, dalam hari kerja satu orang?
 
-### r4
+### r9 [perlu diperiksa guru]
+
+> Skala peta 1 : 50.000. Di peta, jalan memutar ke pasar 6 cm dan jalan pintas 4 cm.
+
+**Soal:** Berapa jarak yang dihemat jika pergi dan pulang lewat jalan pintas?
+
+Jawaban:
+
+- ✔ 2 km
+- 1 km *(Itu baru untuk sekali jalan.)*
+- 20 km *(Periksa satuannya: 100.000 cm sama dengan 1 km.)*
+
+Alasan:
+
+- ✔ Selisih 2 cm berarti 1 km, dan ditempuh dua kali.
+- Selisih 2 cm di peta sama dengan 2 km. *(Gunakan skalanya: 1 cm mewakili 50.000 cm.)*
+
+**Petunjuk:** Cari selisih di peta dulu, lalu ubah ke jarak sebenarnya.
+
+### r4 [perlu diperiksa guru]
 
 > Uang Ani, Beni, dan Cici berbanding 2 : 3 : 5. Jumlah uang mereka Rp50.000.
 
@@ -586,45 +586,45 @@ Alasan:
 
 **Petunjuk:** Jumlahkan semua bagian dulu.
 
-### r5
+### r10 [perlu diperiksa guru]
 
-> Foto berukuran 3 cm × 4 cm diperbesar sehingga lebarnya menjadi 9 cm. Bentuknya tetap.
+> Spanduk 2 m × 1 m memerlukan 1 kaleng cat. Spanduk baru berukuran 6 m × 3 m dicat sama tebal.
 
-**Soal:** Berapa panjangnya?
-
-Jawaban:
-
-- ✔ 12 cm
-- 10 cm *(Menambah 6 cm ke kedua sisi mengubah bentuk foto.)*
-- 36 cm *(Itu 9 × 4. Cari dulu berapa kali foto diperbesar.)*
-
-Alasan:
-
-- ✔ Lebar menjadi 3 kali, jadi panjang juga 3 kali.
-- Lebar bertambah 6, jadi panjang bertambah 6. *(Pembesaran mengalikan setiap sisi, bukan menambahnya.)*
-
-**Petunjuk:** Berapa kali 3 cm menjadi 9 cm?
-
-### r6
-
-> 2 kg jeruk harganya Rp30.000. Sita punya Rp75.000.
-
-**Soal:** Berapa kg jeruk yang bisa dibeli Sita?
+**Soal:** Berapa kaleng cat yang diperlukan?
 
 Jawaban:
 
-- ✔ 5 kg
-- 4 kg *(4 kg hanya Rp60.000. Uang Sita masih cukup untuk lebih.)*
-- 2,5 kg *(2,5 adalah berapa kali Rp30.000. Tiap kali itu berarti 2 kg.)*
+- ✔ 9 kaleng
+- 3 kaleng *(Panjangnya memang 3 kali, tetapi lebarnya juga 3 kali.)*
+- 6 kaleng *(3 kali dan 3 kali tidak dijumlahkan.)*
 
 Alasan:
 
-- ✔ Satu kg Rp15.000, dan 75.000 : 15.000 = 5.
-- 75 lebih besar dari 30, jadi belinya 5 kg. *(Lebih besar saja belum menentukan jumlahnya.)*
+- ✔ Kedua sisi 3 kali, jadi luasnya 9 kali.
+- Spanduk 3 kali lebih panjang, jadi catnya 3 kali. *(Cat menutupi luas, bukan panjang saja.)*
 
-**Petunjuk:** Cari harga 1 kg.
+**Petunjuk:** Bandingkan luas kedua spanduk.
 
-### s1
+### r11 [perlu diperiksa guru]
+
+> Jeruk Rp30.000 per 2 kg, apel Rp20.000 per kg. Sita punya Rp100.000. Ia membeli 2 kg apel, sisanya untuk jeruk.
+
+**Soal:** Berapa kg jeruk yang bisa ia beli?
+
+Jawaban:
+
+- ✔ 4 kg
+- 6 kg *(Uang untuk apel belum dikurangkan.)*
+- 5 kg *(Apelnya 2 kg, bukan 1 kg.)*
+
+Alasan:
+
+- ✔ Sisa Rp60.000, dan 1 kg jeruk Rp15.000.
+- Rp100.000 dibagi dua sama rata untuk kedua buah. *(Soal tidak meminta dibagi rata. Apelnya sudah ditentukan 2 kg.)*
+
+**Petunjuk:** Berapa uang yang tersisa setelah membeli apel?
+
+### s1 [perlu diperiksa guru]
 
 > Resep jamu untuk 6 gelas memakai 9 sendok gula. Bu Sari ingin membuat 10 gelas, dan di toplesnya ada 12 sendok gula.
 
@@ -645,26 +645,26 @@ Alasan:
 
 ## Ukur Lahan (keliling, luas, volume, sudut)
 
-### u1
+### u7 [perlu diperiksa guru]
 
-> Lapak sayur berbentuk persegi panjang, panjang 8 m dan lebar 5 m.
+> Keliling lapak persegi panjang 26 m. Panjangnya 3 m lebih dari lebarnya.
 
-**Soal:** Berapa keliling lapak itu?
+**Soal:** Berapa luas lapak itu?
 
 Jawaban:
 
-- ✔ 26 m
-- 40 m *(40 adalah luasnya dalam meter persegi, bukan keliling.)*
-- 13 m *(13 baru satu panjang dan satu lebar.)*
+- ✔ 40 m²
+- 26 m² *(26 adalah keliling, bukan luas.)*
+- 130 m² *(Panjang dan lebar belum ditemukan. 13 adalah jumlah keduanya.)*
 
 Alasan:
 
-- ✔ Keliling menjumlahkan keempat sisi.
-- Keliling selalu panjang dikali lebar. *(Panjang × lebar adalah luas.)*
+- ✔ Panjang + lebar 13 m dan selisih 3 m, yaitu 8 m dan 5 m.
+- Luas didapat dari keliling dikali selisih sisi. *(Luas adalah panjang dikali lebar.)*
 
-**Petunjuk:** Bayangkan berjalan mengelilingi lapak.
+**Petunjuk:** Berapa jumlah satu panjang dan satu lebar?
 
-### u2
+### u2 [perlu diperiksa guru]
 
 > Lantai kios berukuran 4 m × 3 m akan dipasang ubin 50 cm × 50 cm.
 
@@ -683,7 +683,7 @@ Alasan:
 
 **Petunjuk:** Berapa ubin yang muat di satu baris?
 
-### u3
+### u3 [perlu diperiksa guru]
 
 > Tenda pedagang berupa persegi 6 m × 6 m, ditambah teras persegi panjang 6 m × 2 m yang menempel di satu sisi.
 
@@ -702,45 +702,45 @@ Alasan:
 
 **Petunjuk:** Hitung tiap bagian sendiri-sendiri.
 
-### u4
+### u8 [perlu diperiksa guru]
 
-> Peti buah berbentuk balok: panjang 5 dm, lebar 4 dm, tinggi 3 dm.
+> Bak balok 5 dm × 4 dm × 3 dm sudah terisi setengah. Pedagang menuang lagi 3 ember, masing-masing 8 liter.
 
-**Soal:** Berapa volume peti itu?
-
-Jawaban:
-
-- ✔ 60 liter
-- 12 liter *(12 adalah jumlah ketiga ukuran. Volume didapat dengan mengalikan.)*
-- 20 liter *(20 baru luas alasnya. Masih ada tinggi.)*
-
-Alasan:
-
-- ✔ 5 × 4 × 3 = 60 dm³, dan 1 dm³ = 1 liter.
-- Volume dihitung dari sisi yang paling besar. *(Ketiga ukuran ikut menentukan isi balok.)*
-
-**Petunjuk:** Alas dulu, lalu kalikan tinggi.
-
-### u5
-
-> Dua sudut sebuah atap segitiga besarnya 50° dan 60°.
-
-**Soal:** Berapa besar sudut ketiga?
+**Soal:** Apa yang terjadi?
 
 Jawaban:
 
-- ✔ 70°
-- 110° *(110° adalah jumlah dua sudut yang sudah diketahui.)*
-- 250° *(Sudut segitiga tidak mungkin sebesar itu.)*
+- ✔ Belum penuh, masih muat 6 liter.
+- Bak meluap 24 liter. *(24 liter adalah air yang dituang, bukan yang tumpah.)*
+- Bak tepat penuh. *(Hitung isi setelah dituang, lalu bandingkan dengan daya tampung.)*
 
 Alasan:
 
-- ✔ Jumlah sudut segitiga 180°, dikurangi 110°.
-- Sudut ketiga selalu 10° lebih besar dari sudut kedua. *(Pola itu tidak berlaku untuk semua segitiga.)*
+- ✔ Daya tampung 60 liter, isinya 30 + 24 = 54 liter.
+- 24 liter kurang dari 60, jadi tidak perlu dihitung lagi. *(Bak itu tidak kosong. Air yang sudah ada ikut dihitung.)*
 
-**Petunjuk:** Berapa jumlah ketiga sudut segitiga?
+**Petunjuk:** Berapa liter muatan bak, dan berapa yang sudah ada?
 
-### u6
+### u9 [perlu diperiksa guru]
+
+> Atap kios berbentuk segitiga sama kaki. Sudut puncaknya 80°.
+
+**Soal:** Berapa besar tiap sudut di kakinya?
+
+Jawaban:
+
+- ✔ 50°
+- 100° *(100° adalah jumlah kedua sudut kaki.)*
+- 80° *(Yang sama besar adalah dua sudut kaki, bukan dengan puncak.)*
+
+Alasan:
+
+- ✔ Sisa 100° dibagi dua sudut yang sama besar.
+- Sudut kaki selalu sama dengan sudut puncak. *(Itu hanya terjadi pada segitiga sama sisi.)*
+
+**Petunjuk:** Berapa sisa sudut selain puncak?
+
+### u6 [perlu diperiksa guru]
 
 > Kebun A berukuran 6 m × 2 m. Kebun B berukuran 4 m × 4 m.
 
@@ -759,7 +759,7 @@ Alasan:
 
 **Petunjuk:** Hitung keliling dan luas masing-masing.
 
-### s2
+### s2 [perlu diperiksa guru]
 
 > Halaman pasar berbentuk persegi panjang 20 m × 15 m. Pagar dipasang di sekelilingnya, kecuali pintu selebar 4 m. Harga pagar Rp10.000 per meter.
 
@@ -780,45 +780,45 @@ Alasan:
 
 ## Langkah Kilat (jarak, waktu, kecepatan)
 
-### k1
+### k7 [perlu diperiksa guru]
 
-> Pak Wira bersepeda 36 km dalam 3 jam dengan kecepatan tetap.
+> Pak Wira berangkat pukul 06.00 ke pasar sejauh 18 km dengan laju 12 km/jam. Di jalan ia berhenti 15 menit.
 
-**Soal:** Berapa kecepatannya?
-
-Jawaban:
-
-- ✔ 12 km/jam
-- 108 km/jam *(Jarak tidak dikalikan waktu untuk mencari kecepatan.)*
-- 33 km/jam *(Kecepatan bukan jarak dikurangi waktu.)*
-
-Alasan:
-
-- ✔ Kecepatan adalah jarak dibagi waktu.
-- Angka yang lebih besar selalu dikurangi yang kecil. *(Perhatikan arti satuan km/jam.)*
-
-**Petunjuk:** km/jam berarti berapa km dalam 1 jam.
-
-### k2
-
-> Gerobak berjalan 4 km/jam selama 1 jam 30 menit.
-
-**Soal:** Berapa jarak yang ditempuh?
+**Soal:** Pukul berapa ia tiba?
 
 Jawaban:
 
-- ✔ 6 km
-- 5,2 km *(1 jam 30 menit sama dengan 1,5 jam, bukan 1,3 jam.)*
-- 4 km *(Itu baru jarak selama 1 jam.)*
+- ✔ 07.45
+- 07.30 *(Waktu berhenti belum dihitung.)*
+- 07.15 *(18 km lebih jauh daripada jarak satu jam.)*
 
 Alasan:
 
-- ✔ 1,5 jam × 4 km/jam = 6 km.
-- 1 jam 30 menit ditulis 1,30 jam. *(Satu jam ada 60 menit, jadi 30 menit adalah setengah jam.)*
+- ✔ Perjalanan 1 jam 30 menit, ditambah berhenti 15 menit.
+- 18 − 12 = 6, jadi perjalanannya 1 jam lebih 6 menit. *(Sisa 6 km perlu setengah jam, bukan 6 menit.)*
 
-**Petunjuk:** 30 menit itu berapa jam?
+**Petunjuk:** Cari lama bersepeda dulu.
 
-### k3
+### k8 [perlu diperiksa guru]
+
+> Gerobak berjalan 4 km/jam. Satu jam kemudian, sepeda menyusul dari tempat yang sama dengan 6 km/jam.
+
+**Soal:** Berapa jam setelah sepeda berangkat, gerobak tersusul?
+
+Jawaban:
+
+- ✔ 2 jam
+- 1 jam *(Setelah 1 jam, sepeda di 6 km sedangkan gerobak di 8 km.)*
+- 4 jam *(4 adalah jarak awal dalam km, bukan waktunya.)*
+
+Alasan:
+
+- ✔ Gerobak unggul 4 km, dan tiap jam jaraknya berkurang 2 km.
+- Sepeda lebih cepat, jadi pasti menyusul dalam 1 jam. *(Lebih cepat belum tentu cukup dalam 1 jam.)*
+
+**Petunjuk:** Saat sepeda berangkat, sejauh apa gerobak sudah berjalan?
+
+### k3 [perlu diperiksa guru]
 
 > Jarak ke pasar 10 km. Tika mengendarai sepeda 20 km/jam dan berangkat pukul 07.00.
 
@@ -837,7 +837,7 @@ Alasan:
 
 **Petunjuk:** Apakah 10 km lebih atau kurang dari jarak satu jam?
 
-### k4
+### k4 [perlu diperiksa guru]
 
 > Ani berjalan 100 meter per menit. Budi berjalan 5 km per jam.
 
@@ -856,7 +856,7 @@ Alasan:
 
 **Petunjuk:** Berapa meter yang ditempuh Ani dalam 60 menit?
 
-### k5
+### k5 [perlu diperiksa guru]
 
 > Dua anak berjarak 12 km. Mereka berangkat bersamaan dan saling mendekat, masing-masing 3 km/jam.
 
@@ -875,26 +875,26 @@ Alasan:
 
 **Petunjuk:** Setelah 1 jam, berapa jarak yang tersisa?
 
-### k6
+### k9 [perlu diperiksa guru]
 
-> Sebuah truk menempuh 30 km dalam 45 menit.
+> Truk menempuh 30 km dalam 45 menit. Pasar berjarak 60 km dan truk punya waktu 1 jam 20 menit.
 
-**Soal:** Dengan kecepatan sama, berapa jarak dalam 1 jam?
+**Soal:** Apakah truk tiba tepat waktu dengan laju yang sama?
 
 Jawaban:
 
-- ✔ 40 km
-- 45 km *(Menambah 15 menit tidak berarti menambah 15 km.)*
-- 22,5 km *(Dalam waktu lebih lama, jaraknya harus lebih jauh.)*
+- ✔ Tidak, truk butuh 1 jam 30 menit.
+- Ya, truk butuh 1 jam 15 menit. *(Tambahan 30 km tidak sama dengan tambahan 30 menit.)*
+- Ya, truk butuh 1 jam. *(30 km ditempuh 45 menit, bukan 30 menit.)*
 
 Alasan:
 
-- ✔ Tiap 15 menit 10 km, dan 1 jam ada empat kali 15 menit.
-- Satu jam lebih lama 15 menit, jadi tambah 15 km. *(Menit dan kilometer tidak bisa ditambahkan begitu saja.)*
+- ✔ Jaraknya dua kali 30 km, jadi waktunya 2 × 45 menit.
+- Angka 60 km sama dengan 60 menit. *(Kilometer dan menit adalah hal yang berbeda.)*
 
-**Petunjuk:** Berapa jarak dalam 15 menit?
+**Petunjuk:** Ada berapa bagian 30 km dalam 60 km?
 
-### s3
+### s3 [perlu diperiksa guru]
 
 > Gerobak beras harus menempuh 15 km. Selama 1 jam pertama lajunya 5 km/jam. Sisanya ditempuh dengan 10 km/jam.
 
@@ -915,83 +915,83 @@ Alasan:
 
 ## Baca Pola (data, pola, peluang)
 
-### v1
+### v7 [perlu diperiksa guru]
 
-> Penjualan apel: Senin 12, Selasa 18, Rabu 15, Kamis 15.
+> Apel terjual 12, 18, dan 15 buah pada tiga hari. Angka hari keempat terhapus. Rata-rata empat hari itu 16.
 
-**Soal:** Berapa rata-rata penjualan per hari?
-
-Jawaban:
-
-- ✔ 15
-- 60 *(60 adalah jumlah empat hari.)*
-- 18 *(18 adalah penjualan tertinggi.)*
-
-Alasan:
-
-- ✔ Jumlah 60 dibagi 4 hari.
-- Rata-rata adalah angka yang muncul paling akhir. *(Rata-rata dihitung dari semua data.)*
-
-**Petunjuk:** Jumlahkan, lalu bagi rata.
-
-### v2
-
-> Deret harga di papan: 3, 6, 12, 24, ...
-
-**Soal:** Angka berikutnya adalah?
+**Soal:** Berapa apel terjual pada hari keempat?
 
 Jawaban:
 
-- ✔ 48
-- 36 *(Selisihnya tidak tetap 12. Lihat perbandingan tiap angka.)*
-- 30 *(Selisihnya tidak tetap 6.)*
+- ✔ 19
+- 15 *(15 adalah rata-rata tiga hari pertama.)*
+- 16 *(Hari keempat tidak harus sama dengan rata-rata.)*
 
 Alasan:
 
-- ✔ Setiap angka dua kali angka sebelumnya.
-- Setiap angka ditambah 3. *(3 ke 6 cocok, tetapi 6 ke 12 tidak.)*
+- ✔ Total harus 64, sedangkan tiga hari baru 45.
+- Angka yang hilang selalu sama dengan rata-rata. *(Itu hanya benar jika rata-rata hari lain juga 16.)*
 
-**Petunjuk:** Bandingkan 6 dengan 3, lalu 12 dengan 6.
+**Petunjuk:** Berapa jumlah empat hari jika rata-ratanya 16?
 
-### v3
+### v8 [perlu diperiksa guru]
 
-> Dalam kantong ada 3 kelereng merah dan 7 kelereng biru. Satu diambil tanpa melihat.
+> Harga satu kue: minggu 1 Rp2.000, minggu 2 Rp2.500, minggu 3 Rp3.000. Kenaikannya tetap.
 
-**Soal:** Berapa peluang terambil merah?
+**Soal:** Dengan Rp20.000, berapa kue bisa dibeli pada minggu ke-5?
 
 Jawaban:
 
-- ✔ 3/10
-- 3/7 *(Bandingkan dengan seluruh kelereng, bukan dengan yang biru.)*
-- 1/2 *(Ada dua warna, tetapi jumlahnya tidak sama.)*
+- ✔ 5 kue
+- 6 kue *(Rp3.000 adalah harga minggu ke-3, belum minggu ke-5.)*
+- 10 kue *(Itu memakai harga minggu pertama.)*
 
 Alasan:
 
-- ✔ 3 dari seluruh 10 kelereng berwarna merah.
-- Hanya ada dua warna, jadi peluangnya sama. *(Warna yang lebih banyak lebih mungkin terambil.)*
+- ✔ Harga minggu ke-5 Rp4.000, dan 20.000 : 4.000 = 5.
+- Uangnya tetap, jadi jumlah kuenya juga tetap. *(Jika harga naik, uang yang sama mendapat lebih sedikit.)*
 
-**Petunjuk:** Berapa jumlah seluruh kelereng?
+**Petunjuk:** Lanjutkan pola harganya sampai minggu ke-5.
 
-### v4
+### v9 [perlu diperiksa guru]
 
-> Tabel pengunjung: kios A 40, kios B 25, kios C 35. Satu kotak gambar mewakili 5 pengunjung.
+> Kantong berisi 3 kelereng merah dan 7 kelereng biru.
 
-**Soal:** Berapa kotak untuk kios C?
+**Soal:** Berapa kelereng merah harus ditambah agar peluang merah dan biru sama?
 
 Jawaban:
 
-- ✔ 7 kotak
-- 35 kotak *(Satu kotak mewakili 5 orang, bukan 1.)*
-- 8 kotak *(8 kotak adalah untuk kios A.)*
+- ✔ 4
+- 3 *(6 merah masih lebih sedikit daripada 7 biru.)*
+- 7 *(Dengan tambah 7, merah menjadi 10.)*
 
 Alasan:
 
-- ✔ 35 dibagi 5 sama dengan 7.
-- 35 dikurangi 5 sama dengan 30. *(Yang ditanya adalah berapa kelompok lima.)*
+- ✔ Peluang sama jika merah juga berjumlah 7.
+- Merah cukup digandakan supaya seimbang. *(Yang penting jumlahnya sama dengan biru.)*
 
-**Petunjuk:** Berapa kelompok lima dalam 35?
+**Petunjuk:** Kapan dua warna punya peluang yang sama?
 
-### v5
+### v10 [perlu diperiksa guru]
+
+> Pada diagram, satu kotak mewakili 5 pembeli. Kios A punya 8 kotak, kios B 5 kotak, dan kios C 7 kotak.
+
+**Soal:** Pernyataan mana yang benar?
+
+Jawaban:
+
+- ✔ A melayani 15 pembeli lebih banyak dari B.
+- A melayani 3 pembeli lebih banyak dari B. *(3 adalah selisih kotak, dan tiap kotak 5 pembeli.)*
+- Gabungan B dan C lebih sedikit daripada A. *(B dan C punya 12 kotak, sedangkan A hanya 8.)*
+
+Alasan:
+
+- ✔ A 40 pembeli dan B 25 pembeli.
+- Selisih kotak sama dengan selisih pembeli. *(Itu hanya jika satu kotak mewakili satu pembeli.)*
+
+**Petunjuk:** Ubah tiap kotak menjadi jumlah pembeli.
+
+### v5 [perlu diperiksa guru]
 
 > Nomor kios berurutan menurut pola: 2, 5, 10, 17, ...
 
@@ -1010,7 +1010,7 @@ Alasan:
 
 **Petunjuk:** Tulis selisih antarangka.
 
-### v6
+### v6 [perlu diperiksa guru]
 
 > Sebuah bilangan dikali 3, lalu ditambah 4, hasilnya 19.
 

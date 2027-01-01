@@ -52,3 +52,11 @@ Kesembilan soal dibaca ulang dan tiap pilihan salah dicoba dibela dari teks. Sem
 ## Soal jurus (`content/soal-jurus.md`)
 
 Soal singkat (termasuk 27 soal Pasar Angka, hitungannya sudah dicek ulang) ditulis Claude dan dibaca ulang oleh penulisnya sendiri. **Belum ada orang kedua yang memeriksa.** `node qa/periksa.mjs` hanya memeriksa struktur dan kecocokan dengan dokumen, bukan kebenaran isinya.
+
+## Yang perlu diperiksa guru di Pasar Angka
+
+Semua soal pasar (bertanda di `content/soal-jurus.md`), terutama:
+
+1. Apakah panjang teks dan jumlah langkahnya sesuai usia 10–12 tahun (r8, k8, u7, v7).
+2. Apakah hari kerja satu orang (r8) dan peluang (v9) sudah dikenal siswa.
+3. Apakah r4, u2, u3, u6, k3, k4, k5, v5, dan v6, yang tidak diganti, sudah cukup menuntut penalaran.
