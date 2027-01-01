@@ -14,9 +14,11 @@ const klik = t => p.locator('button:visible', { hasText: t }).first().click();
 const S = () => p.evaluate(() => JSON.parse(JSON.stringify(window.NN.S)));
 
 await p.goto(url); await p.click('#main');
+await klik('Lanjut'); await klik('Tutup');
 cek(await p.locator('.tokoh button').count() === 4, 'pemain baru memilih satu dari 4 tokoh');
 await klik('Kilat'); cek((await S()).tokoh === 'raka', 'tokoh tersimpan');
-await klik('Lanjut'); await klik('Lanjut'); await klik('Tutup');
+await klik('Lanjut'); await klik('Tutup');
+cek((await p.locator('#tujuan').textContent()) === 'Latihan: kalahkan 1 monster', 'tujuan pertama: latihan');
 
 await p.click('#pesan'); await klik('Ayo semangat!'); await p.waitForTimeout(300);
 await p.screenshot({ path: '/tmp/w/f-balon.png' });
