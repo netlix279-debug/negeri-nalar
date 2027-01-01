@@ -70,8 +70,8 @@ const awal = await ambil(Math.floor(total / 2));
 await p.waitForTimeout(5500); await p.reload(); await p.click('#main'); await p.waitForTimeout(500);
 const sisa = await ambil(total - awal.length);
 cek(new Set([...awal, ...sisa]).size === total, `${total} soal satu materi keluar tanpa berulang, juga setelah ditutup`);
-const ulang = await p.evaluate(() => { const N = window.NN, s = N.soalBerikut('V1'); N.selesaiSoal(s, false); const urut = []; for (let i = 0; i < 6; i++) { const q = N.soalBerikut('V1'); urut.push(q.id === s.id); N.selesaiSoal(q, true); } return urut.indexOf(true); });
-cek(ulang === 4, 'soal yang salah muncul lagi setelah 4 soal lain');
+const ulang = await p.evaluate(() => { const N = window.NN, s = N.soalBerikut('V1'); N.selesaiSoal(s, false); const urut = []; const n = N.SEMUA.filter(x => x.komp === 'V1').length; for (let i = 0; i < n; i++) { const q = N.soalBerikut('V1'); urut.push(q.id === s.id); N.selesaiSoal(q, true); } return urut.indexOf(true); });
+cek(ulang >= 20, 'soal yang salah baru muncul lagi sesudah semua soal lain');
 cek(await p.evaluate(() => { const N = window.NN; N.S.jurusLalu = null; N.S.belajar = { V1: { benar: 5 }, V2: { benar: 5 }, E1: { benar: 5 } }; N.S.bukti = {}; return N.materiBerikut('kata'); }) === 'E2', 'materi yang belum 5/5 didahulukan');
 // Semua pintu gedung terbuka sejak awal.
 cek(await p.evaluate(() => { const N = window.NN; N.masuk('hutan'); N.S.menang = 0;
@@ -84,5 +84,13 @@ const salah = await p.evaluate(() => {
 });
 cek(!salah.length, 'jurus sesuai mata pelajaran wilayah ' + salah.join(' '));
 cek(await p.evaluate(() => window.NN.PETA.hutan.ak.some(a => a.j === 'npc' && a.id === 'tika')), 'Tika ada di hutan');
+// Tombol layar dan tombol tutup di pojok popup.
+await p.evaluate(() => window.NN.masuk('hutan'));
+for (const [id, judul] of [['#bajub', 'Lemari Baju'], ['#bukub', 'Buku Kompetensi']]) {
+  await p.click(id); const ada = await p.locator('#bicaraisi h2', { hasText: judul }).isVisible(); await p.click('#tutupx');
+  cek(ada && await p.locator('#bicara').isHidden(), `${judul} dibuka dari layar dan ditutup dengan ✕`);
+}
+await p.click('#jedab'); await p.click('#jedax'); cek(await p.locator('#jeda').isHidden(), 'layar jeda ditutup dengan ✕');
+cek(/Catatan uji: \d+% main/.test(await p.locator('#catatan').textContent()), 'catatan uji tampil di layar');
 cek(!galat.length, 'tanpa galat skrip ' + galat.join('; '));
 await b.close();
