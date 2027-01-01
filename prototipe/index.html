@@ -1076,7 +1076,7 @@ const BATU=3;
 
 /* ================= Simpanan ================= */
 const KUNCI='negeri-nalar-rpg-v1';
-const baru=()=>({peta:'hutan',x:PETA.hutan.mulai[0],y:PETA.hutan.mulai[1],simpan:null,hp:AWAL.hp,xp:0,lv:1,koin:0,ramuan:1,pedang:0,perisai:0,batu:0,ambil:{},tebas:{},segel:{},halaman:{},jembatan:true,menang:0,menang4:0,menang5:0,survei:{},dibuka:{},tokoh:null,milik:{},pakai:{},laga:null,tunda:null,belajar:{},jurusLalu:null,antre:{},antreBos:{},akhir:{},tampil:{},misiDicoba:{},kenal:{},sesi:1,waktu:Date.now(),bukti:{},lencana:{},dicoba:{},ingatan:[],main:0,soal:0,benar:0,tanya:0,suara:true,aturan:null});
+const baru=()=>({peta:'hutan',x:PETA.hutan.mulai[0],y:PETA.hutan.mulai[1],simpan:null,hp:AWAL.hp,xp:0,lv:1,koin:0,ramuan:1,pedang:0,perisai:0,batu:0,ambil:{},tebas:{},segel:{},halaman:{},jembatan:true,menang:0,menang4:0,menang5:0,survei:{},dibuka:{},tokoh:null,milik:{},pakai:{},laga:null,tunda:null,belajar:{},jurusLalu:null,sudah:{},giliran:{},akhir:{},tampil:{},kenal:{},sesi:1,waktu:Date.now(),bukti:{},lencana:{},dicoba:{},ingatan:[],main:0,soal:0,benar:0,tanya:0,suara:true,aturan:null});
 let S=baru(),bisaSimpan=true,adaSimpanan=false;
 try{const d=JSON.parse(localStorage.getItem(KUNCI));if(d){S={...S,...d};adaSimpanan=true}localStorage.setItem(KUNCI+'-uji','1');localStorage.removeItem(KUNCI+'-uji')}catch{bisaSimpan=false}
 if(adaSimpanan&&Date.now()-S.waktu>JEDA_SESI){S.sesi++;S.dicoba={}}
@@ -1590,7 +1590,7 @@ async function pakai(a){
  if(a.j==='peti'){S.ambil[a.kunci]=1;bunyi.koin();percik(a.x,a.y-.3,'#ffd23f',16);
   if(a.isi==='koin'){const k=8+(Math.random()*5|0);S.koin+=k;kabar(`Peti berisi ${k} koin`)}else{S.ramuan++;S.koin+=3;kabar('Peti berisi 1 ramuan dan 3 koin')}simpan();return perbarui()}
  if(a.j==='batu'){if(a.jaga&&!S.ambil[a.jaga])return kata('Batu Angka',['Batu ini dijaga Raksasa Pecahan.','Kalahkan raksasanya dulu.']);S.ambil[a.kunci]=1;S.batu++;bunyi.naik();percik(a.x,a.y-.3,'#7fe0e6',18);if(S.batu>=BATU){S.koin+=30;kabar('3 Batu Angka lengkap! Hadiah 30 koin',3000)}else kabar(`Batu Angka ${S.batu} dari ${BATU}`);simpan();return perbarui()}
- if(a.j==='halaman'){S.ambil[a.kunci]=1;S.halaman[a.soal]=1;bunyi.naik();percik(a.x,a.y-.3,'#fff',18);kabar(P.nama==='nusa'?'Keping prasasti ditemukan':P.nama==='taman'?'Kartu kata ditemukan':P.nama==='alam'?'Sampel percobaan ditemukan':P.nama==='niaga'?'Anak timbangan ditemukan':`Halaman hilang: ${soalId(a.soal).judul}`,2600);simpan();return perbarui()}
+ if(a.j==='halaman'){S.ambil[a.kunci]=1;S.halaman[a.soal]=1;bunyi.naik();percik(a.x,a.y-.3,'#fff',18);kabar(P.nama==='nusa'?'Keping prasasti ditemukan':P.nama==='taman'?'Kartu kata ditemukan':P.nama==='alam'?'Sampel percobaan ditemukan':P.nama==='niaga'?'Anak timbangan ditemukan':'Halaman hilang ditemukan',2600);simpan();return perbarui()}
  if(a.j==='api'){S.hp=hpMaks();S.simpan={peta:S.peta,x:S.x,y:S.y};isiMusuh();kebal=1;bunyi.naik();percik(a.x,a.y-.4,'#ff9f59',14);kabar('HP pulih dan perjalanan tersimpan');simpan();return perbarui()}
  if(a.j==='papan')return kata('Papan jalan',['Utara: Perpustakaan, Pasar, dan Laboratorium.','Selatan: Kerajaan, Taman Kata, dan Balai Cermin.','Semua gedung boleh kamu masuki. Pilih yang kamu suka!']);
  if(a.j==='segel')return bukaSegel(a);
@@ -1670,23 +1670,19 @@ function tas(){
 
 /* ================= Soal ================= */
 const buktiUntuk=k=>Object.keys(S.bukti).filter(id=>soalId(id)?.komp===k);
-// Antrean soal per materi, ikut tersimpan. Satu soal tidak muncul lagi sebelum semua soal materi itu keluar.
-// Soal yang salah masuk ke akhir antrean, jadi baru keluar lagi sesudah semua soal lain. Soal tetap di depan sampai dijawab, jadi menutup game tidak melewatinya.
-const semuaSoal=k=>SINGKAT.filter(s=>s.komp===k).map(s=>s.id);
-function antreUntuk(k){
- let a=(S.antre[k]||[]).filter(id=>soalId(id));
- if(!a.length){a=acak(semuaSoal(k));if(a.length>1&&a[0]===S.akhir[k])a.push(a.shift())}
- return S.antre[k]=a}
-const soalBerikut=k=>soalId(antreUntuk(k)[0]);
-// Penjaga Perpustakaan lebih dulu memakai soal panjang, masing-masing sekali.
-const panjangUntuk=k=>S.antreBos[k]??=acak(PANJANG.filter(s=>s.komp===k&&s.id[0]==='p').map(s=>s.id));
-function selesaiSoal(s,tuntas){
- const k=s.komp;S.akhir[k]=s.id;S.tampil[k]=(S.tampil[k]||0)+1;
- const b=S.antreBos[k],panjang=b?.indexOf(s.id)??-1;if(panjang>=0)b.splice(panjang,1);
- const a=antreUntuk(k),i=a.indexOf(s.id);if(i>=0)a.splice(i,1);
- if(tuntas)return;
- if(!a.length)a.push(...acak(semuaSoal(k).filter(x=>x!==s.id)));
- a.push(s.id)}
+// Soal diambil acak dari semua soal materi. Yang sudah keluar, benar atau salah, baru masuk undian lagi setelah semua soal materi itu habis.
+// Soal terundi tetap tersimpan sampai dijawab, jadi menutup game tidak melewatinya.
+const semuaSoal=k=>SEMUA.filter(s=>s.komp===k).map(s=>s.id);
+// Simpanan lama belum punya daftar soal yang sudah keluar: isi dari catatan jawaban.
+const sudahUntuk=k=>S.sudah[k]??=semuaSoal(k).filter(id=>S.dicoba[id]||S.bukti[id]||S.ingatan.includes(id));
+function soalBerikut(k){
+ if(soalId(S.giliran[k]))return soalId(S.giliran[k]);
+ const semua=semuaSoal(k);let calon=semua.filter(id=>!sudahUntuk(k).includes(id));
+ if(!calon.length){S.sudah[k]=[];calon=semua.filter(id=>id!==S.akhir[k])}
+ return soalId(S.giliran[k]=acak(calon)[0])}
+function selesaiSoal(s){
+ const k=s.komp;S.akhir[k]=s.id;S.tampil[k]=(S.tampil[k]||0)+1;delete S.giliran[k];
+ if(!sudahUntuk(k).includes(s.id))S.sudah[k].push(s.id)}
 // Materi yang paling perlu dilatih: yang belum 5/5, lalu yang paling jarang muncul. Tidak sama dengan jurus terakhir.
 function materiBerikut(set){
  const semua=KELOMPOK[set],calon=semua.length>1?semua.filter(k=>k!==S.jurusLalu):semua;
@@ -1720,11 +1716,10 @@ async function tanya(s,atasan=[]){
 async function bukaSegel(a){
  const id=P.soalSegel[P.segel.indexOf(a.ty)],niaga=P.nama==='niaga',alam=P.nama==='alam',taman=P.nama==='taman',nusa=P.nama==='nusa';
  if(!S.halaman[id])return kata('Segel kabut',nusa?['Segel ini menunggu keping prasasti.','Cari benda yang bersinar di lorong ini.']:taman?['Segel ini menunggu kartu kata.','Cari benda yang bersinar di lorong ini.']:alam?['Segel ini menunggu sampel percobaan.','Cari benda yang bersinar di lorong ini.']:niaga?['Segel ini menunggu anak timbangan.','Cari benda yang bersinar di lorong ini.']:['Segel ini menunggu sebuah halaman yang hilang.','Cari halaman yang bersinar di ruangan ini.']);
- // Perpustakaan: percobaan pertama memakai soal misi. Selebihnya, dan di wilayah lain, soal diambil dari antrean materi.
- const misinya=P.nama==='pustaka'&&!S.misiDicoba[id],s=misinya?soalId(id):soalBerikut(materiBerikut({pustaka:'dasar',niaga:'pasar',alam:'alam',taman:'kata',nusa:'nusa'}[P.nama]));
+ const s=soalBerikut(materiBerikut({pustaka:'dasar',niaga:'pasar',alam:'alam',taman:'kata',nusa:'nusa'}[P.nama]));
  mode='segel';kendali(false);$('laga').hidden=false;$('musuhbar').hidden=true;L={segel:true,x:a.x,y:a.y};
- const h=await tanya(s,[el('h3','',s.judul||(nusa?'Segel kerajaan':taman?'Segel taman':alam?'Segel laboratorium':'Segel pasar'))]);$('laga').hidden=true;$('musuhbar').hidden=false;L=null;mode='jelajah';kendali(true);
- if(misinya)S.misiDicoba[id]=1;else selesaiSoal(s,h.benar&&h.alasan);
+ const h=await tanya(s,[el('h3','',nusa?'Segel kerajaan':taman?'Segel taman':alam?'Segel laboratorium':niaga?'Segel pasar':'Segel perpustakaan')]);$('laga').hidden=true;$('musuhbar').hidden=false;L=null;mode='jelajah';kendali(true);
+ selesaiSoal(s);
  if(h.benar){S.segel[id]=1;guncang=.4;bunyi.naik();percik(a.x,a.ty+.5,'#c9b8ea',40);const x=h.alasan?12:6;kabar(h.alasan?'Segel terbuka. Alasanmu kuat!':'Segel terbuka');dapat(x,h.alasan?10:4)}
  else{S.hp=Math.max(1,S.hp-4);guncang=.3;bunyi.kena();getar(60);kabar('Segel menolak. HP berkurang 4. Coba soal lain.',2400);geser(S,0,.5)}
  simpan();perbarui()}
@@ -1787,9 +1782,9 @@ async function mulaiLaga(e,sergap,lanjutan){
   else if(p==='ramuan'){S.ramuan--;S.hp=Math.min(hpMaks(),S.hp+PULIH);L.efek.push({s:'+'+PULIH,u:1,w:'#8ff0a8'});bunyi.koin();perbarui();L.pesan='HP pulih.'}
   else if(p==='tangkis'){L.tangkis=L.tangkisAktif=true;L.pesan='Serangan tadi tertahan.'}
   else if(p==='hantam'){L.nalar=0;$('isi').replaceChildren(el('div','soal','Hantaman Kabut!'));await pukul(atk()*KRITIS,'kritis');L.pesan='Pilih langkahmu.'}
-  else{const cocok=p===L.lemah,s=bos&&cocok&&panjangUntuk(p)[0]?soalId(panjangUntuk(p)[0]):soalBerikut(p),atasan=[];
-   if(s.ucap)atasan.push(el('div','ucap',`Penjaga Kutipan: “${s.ucap}”`));
-   S.tunda=s.id;S.jurusLalu=p;simpan();const h=await tanya(s,atasan);S.tunda=null;selesaiSoal(s,h.benar&&h.alasan);
+  else{const cocok=p===L.lemah,s=soalBerikut(p),atasan=[];
+   if(bos&&s.ucap)atasan.push(el('div','ucap',`Penjaga Kutipan: “${s.ucap}”`));
+   S.tunda=s.id;S.jurusLalu=p;simpan();const h=await tanya(s,atasan);S.tunda=null;selesaiSoal(s);
    if(h.benar){L.terjawab=true;const n=Math.max(1,Math.round(atk()*(cocok?KRITIS:BIASA)*(1-POTONG_PETUNJUK*Math.min(3,h.petunjuk))));L.nalar=Math.min(NALAR_MAKS,L.nalar+1);
     $('isi').replaceChildren(el('div','soal',`${JURUS[p].n}!`));await pukul(n,cocok?'kritis':'');
     if(h.alasan){if(L.hp>0)await pukul(Math.round(atk()*KOMBO),'kombo');balas=false;L.pesan='Alasanmu kuat. Musuh goyah dan tidak membalas.'}else L.pesan='Alasan yang tepat membuat musuh goyah.'}

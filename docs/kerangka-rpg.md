@@ -54,7 +54,7 @@
 
 1. Bicara dengan Pak Wira, lalu kumpulkan 3 Batu Angka (satu dijaga Raksasa Pecahan).
 2. Pulihkan jembatan dan masuk Perpustakaan Kota.
-3. Temukan tiga halaman hilang dan buka tiga segel dengan soal misi.
+3. Temukan tiga halaman hilang dan buka tiga segel dengan soal acak.
 4. Kalahkan Penjaga Kutipan.
 
 ## Pasar Angka
@@ -63,7 +63,7 @@ Terbuka lewat gapura di utara Hutan Angka setelah Penjaga Kutipan kalah. Tiga se
 
 ## Kemajuan belajar
 
-- Soal yang sering salah muncul lebih dulu di sesi berikutnya.
+- Soal diambil acak, dan tidak berulang sebelum semua soal satu materi keluar.
 - Lencana diberikan untuk penguasaan suatu kompetensi, bukan karena banyak menang.
 - Tidak ada item berbayar atau kotak acak.
 
