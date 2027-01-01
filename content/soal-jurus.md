@@ -1028,3 +1028,528 @@ Alasan:
 - Bagi 19 dengan 3, lalu tambah 4. *(Urutan membaliknya dari langkah terakhir.)*
 
 **Petunjuk:** Balik langkahnya satu per satu.
+
+# Laboratorium Alam
+
+Soal `t1`–`t3` membuka segel laboratorium. Semua bertanda **[perlu diperiksa guru]**: ditulis Claude dan belum dilihat guru.
+
+## Jaring Kehidupan (makhluk hidup)
+
+### h1 [perlu diperiksa guru]
+
+> Di sebuah sawah, rantai makanannya: padi, tikus, ular, elang. Petani memburu hampir semua ular.
+
+**Soal:** Apa yang paling mungkin terjadi lebih dulu?
+
+Jawaban:
+
+- ✔ Jumlah tikus bertambah dan padi berkurang.
+- Padi bertambah banyak. *(Pemangsa tikus berkurang, jadi tikus lebih banyak memakan padi.)*
+- Tikus ikut berkurang. *(Ular memakan tikus. Tanpa ular, tikus lebih aman.)*
+
+Alasan:
+
+- ✔ Pemangsa tikus berkurang, sehingga tikus leluasa berkembang.
+- Semua hewan akan berkurang jika satu hewan berkurang. *(Pengaruhnya berbeda bagi mangsa dan pemangsa.)*
+
+**Petunjuk:** Siapa yang dimakan ular?
+
+### h2 [perlu diperiksa guru]
+
+> Setelah berlari, Dara bernapas lebih cepat dan jantungnya berdetak lebih kencang.
+
+**Soal:** Mengapa hal itu terjadi?
+
+Jawaban:
+
+- ✔ Otot memerlukan lebih banyak oksigen.
+- Paru-paru mengecil saat berlari. *(Paru-paru tidak mengecil karena berlari.)*
+- Darah berhenti membawa oksigen. *(Jika darah berhenti membawa oksigen, Dara tidak bisa berlari.)*
+
+Alasan:
+
+- ✔ Otot bekerja lebih keras, dan darah mengantarkan oksigen lebih cepat.
+- Jantung berdetak kencang hanya karena Dara merasa senang. *(Rasa senang bisa berpengaruh, tetapi di sini penyebabnya gerak tubuh.)*
+
+**Petunjuk:** Apa yang dibutuhkan otot untuk bekerja?
+
+### h3 [perlu diperiksa guru]
+
+> Kupu-kupu mengisap nektar bunga. Serbuk sari menempel di kakinya lalu terbawa ke bunga lain.
+
+**Soal:** Hubungan kupu-kupu dan bunga ini disebut apa?
+
+Jawaban:
+
+- ✔ Saling menguntungkan
+- Satu untung, satu rugi *(Bunga tidak dirugikan. Ia terbantu dalam penyerbukan.)*
+- Satu untung, satu tidak terpengaruh *(Bunga juga mendapat sesuatu dari kunjungan itu.)*
+
+Alasan:
+
+- ✔ Kupu-kupu mendapat makanan, bunga terbantu menyerbuk.
+- Keduanya hidup di kebun yang sama. *(Tinggal di tempat yang sama belum berarti saling menguntungkan.)*
+
+**Petunjuk:** Apa yang didapat masing-masing?
+
+### h4 [perlu diperiksa guru]
+
+> Kaktus di daerah kering berdaun kecil seperti duri dan berbatang tebal.
+
+**Soal:** Apa guna daun seperti duri itu?
+
+Jawaban:
+
+- ✔ Mengurangi penguapan air
+- Menangkap lebih banyak sinar matahari *(Daun lebar lebih banyak menangkap sinar, bukan duri.)*
+- Menyimpan air paling banyak *(Air disimpan di batang yang tebal.)*
+
+Alasan:
+
+- ✔ Permukaan daun yang kecil membuat air yang menguap sedikit.
+- Semua tumbuhan berduri hidup di air. *(Kaktus justru hidup di tempat kering.)*
+
+**Petunjuk:** Apa yang terjadi pada air di permukaan yang luas?
+
+### h5 [perlu diperiksa guru]
+
+> Nasi yang dikunyah lama di mulut lama-lama terasa manis.
+
+**Soal:** Apa yang terjadi?
+
+Jawaban:
+
+- ✔ Zat dalam air liur mulai mengurai zat tepung.
+- Gula ditambahkan oleh gigi. *(Gigi hanya menghaluskan makanan.)*
+- Nasi sudah dicerna seluruhnya di mulut. *(Pencernaan masih berlanjut di lambung dan usus.)*
+
+Alasan:
+
+- ✔ Zat tepung diurai menjadi gula yang rasanya manis.
+- Makanan selalu manis jika dikunyah. *(Tidak semua makanan mengandung zat tepung.)*
+
+**Petunjuk:** Nasi banyak mengandung apa?
+
+### h6 [perlu diperiksa guru]
+
+> Dua pot tanaman sama jenis dan sama disiram. Pot A di dekat jendela, pot B di dalam lemari tertutup. Seminggu kemudian daun B menguning.
+
+**Soal:** Apa penyebab yang paling mungkin?
+
+Jawaban:
+
+- ✔ Pot B kekurangan cahaya.
+- Pot B kekurangan air. *(Keduanya disiram sama banyak.)*
+- Pot B terlalu banyak cahaya. *(Lemari tertutup membuatnya gelap.)*
+
+Alasan:
+
+- ✔ Yang berbeda hanya cahaya, padahal daun memerlukannya untuk membuat makanan.
+- Tanaman di lemari selalu mati karena sempit. *(Yang diuji di sini bukan luas tempatnya.)*
+
+**Petunjuk:** Apa satu-satunya perbedaan kedua pot?
+
+### t3 [perlu diperiksa guru]
+
+> Biji kacang di kapas basah tumbuh, biji di kapas kering tidak. Keduanya di tempat yang sama.
+
+**Soal:** Kesimpulan mana yang didukung?
+
+Jawaban:
+
+- ✔ Biji kacang memerlukan air untuk berkecambah.
+- Biji kacang tidak memerlukan udara. *(Udara tidak diuji karena keduanya mendapat udara.)*
+- Semua tumbuhan hanya memerlukan air. *(Percobaan hanya menguji kacang dan air saat berkecambah.)*
+
+Alasan:
+
+- ✔ Hanya air yang berbeda, dan hanya yang basah tumbuh.
+- Kapas basah lebih empuk. *(Yang dibandingkan adalah ada atau tidaknya air.)*
+
+**Petunjuk:** Apa satu-satunya perbedaan?
+
+## Nyala Kalor (zat dan kalor)
+
+### z1 [perlu diperiksa guru]
+
+> Ujung sendok logam dicelupkan ke air panas. Tak lama kemudian gagangnya ikut hangat.
+
+**Soal:** Perpindahan kalor apa yang terjadi di sendok?
+
+Jawaban:
+
+- ✔ Konduksi
+- Konveksi *(Konveksi membawa panas lewat aliran zat cair atau gas.)*
+- Radiasi *(Radiasi tidak memerlukan perantara. Di sini panas lewat logam.)*
+
+Alasan:
+
+- ✔ Panas merambat lewat logam tanpa logamnya ikut berpindah.
+- Gagang hangat karena air naik ke atas. *(Air tidak mengalir ke dalam gagang sendok.)*
+
+**Petunjuk:** Apakah bagian logam berpindah tempat?
+
+### z2 [perlu diperiksa guru]
+
+> Air yang dipanaskan di panci bergerak naik turun.
+
+**Soal:** Mengapa air di dasar naik?
+
+Jawaban:
+
+- ✔ Air panas menjadi lebih ringan daripada air sekitarnya.
+- Api mendorong air ke atas. *(Api tidak menyentuh air.)*
+- Air dingin lebih ringan daripada air panas. *(Justru air dingin turun menggantikan air panas.)*
+
+Alasan:
+
+- ✔ Air panas memuai sehingga massa jenisnya berkurang.
+- Semua benda panas selalu bergerak ke atas. *(Benda padat panas tidak naik sendiri.)*
+
+**Petunjuk:** Apa yang terjadi pada air saat memuai?
+
+### z3 [perlu diperiksa guru]
+
+> Lilin menyala: lilin padat meleleh, dan sumbunya terbakar menghasilkan asap.
+
+**Soal:** Mana yang merupakan perubahan kimia?
+
+Jawaban:
+
+- ✔ Terbakarnya sumbu
+- Melelehnya lilin *(Lelehan lilin bisa membeku lagi menjadi lilin.)*
+- Membekunya lelehan lilin *(Membeku hanya mengubah wujud.)*
+
+Alasan:
+
+- ✔ Terbentuk zat baru yang sulit dikembalikan.
+- Ada api, jadi semua yang berubah adalah kimia. *(Lilin yang meleleh dekat api tetap zat yang sama.)*
+
+**Petunjuk:** Perubahan mana yang menghasilkan zat baru?
+
+### z4 [perlu diperiksa guru]
+
+> Sita mendapat campuran pasir, garam, dan air.
+
+**Soal:** Urutan mana yang tepat untuk mendapatkan garamnya kembali?
+
+Jawaban:
+
+- ✔ Saring pasirnya, lalu uapkan airnya.
+- Uapkan airnya, lalu saring garamnya. *(Setelah air habis, pasir dan garam tercampur dan tidak bisa disaring begitu.)*
+- Saring saja, garam akan tertinggal di kertas. *(Garam yang larut ikut lolos bersama air.)*
+
+Alasan:
+
+- ✔ Pasir tidak larut, sedangkan garam larut dalam air.
+- Garam lebih berat daripada pasir. *(Pemisahan ini bergantung pada bisa larut atau tidak.)*
+
+**Petunjuk:** Mana yang larut?
+
+### z5 [perlu diperiksa guru]
+
+> Segelas es teh berembun di bagian luarnya, padahal gelasnya tidak bocor.
+
+**Soal:** Dari mana air di luar gelas?
+
+Jawaban:
+
+- ✔ Uap air di udara yang mengembun
+- Es teh yang merembes lewat kaca *(Kaca tidak ditembus air, dan gelas tidak bocor.)*
+- Es yang menguap lalu keluar *(Uap dari dalam gelas tidak menembus dinding.)*
+
+Alasan:
+
+- ✔ Udara yang menyentuh gelas dingin melepas kalor sehingga uapnya mengembun.
+- Benda dingin mengeluarkan air sendiri. *(Gelas tidak membuat air. Air berasal dari udara.)*
+
+**Petunjuk:** Apa yang ada di udara sekitar gelas?
+
+### z6 [perlu diperiksa guru]
+
+> Di siang hari yang panas, Bima memilih antara baju hitam dan baju putih.
+
+**Soal:** Baju mana yang membuatnya tidak cepat kepanasan?
+
+Jawaban:
+
+- ✔ Putih
+- Hitam *(Warna gelap lebih banyak menyerap panas matahari.)*
+- Sama saja *(Warna memengaruhi banyaknya panas yang diserap.)*
+
+Alasan:
+
+- ✔ Warna terang memantulkan lebih banyak radiasi matahari.
+- Baju putih lebih tipis daripada baju hitam. *(Ketebalan tidak ditentukan warna.)*
+
+**Petunjuk:** Warna apa yang lebih banyak memantulkan cahaya?
+
+### t1 [perlu diperiksa guru]
+
+> Rani ingin tahu apakah gula lebih cepat larut dalam air panas. Ia menyiapkan dua gelas air.
+
+**Soal:** Hal apa saja yang harus dibuat sama?
+
+Jawaban:
+
+- ✔ Banyak air, banyak gula, dan cara mengaduk
+- Suhu air *(Suhu justru yang sedang diuji, jadi dibuat berbeda.)*
+- Tidak perlu ada yang sama *(Tanpa kesamaan, penyebab perbedaannya tidak bisa diketahui.)*
+
+Alasan:
+
+- ✔ Supaya satu-satunya perbedaan adalah suhu.
+- Supaya percobaannya cepat selesai. *(Tujuannya agar perbandingannya adil.)*
+
+**Petunjuk:** Apa yang sedang diuji?
+
+## Hentak Gaya (gaya, pesawat sederhana)
+
+### g1 [perlu diperiksa guru]
+
+> Kotak yang sama ditarik di lantai keramik dan di karpet.
+
+**Soal:** Di mana diperlukan tarikan lebih kuat?
+
+Jawaban:
+
+- ✔ Di karpet
+- Di keramik *(Keramik licin, jadi gesekannya kecil.)*
+- Sama saja *(Permukaan yang berbeda memberi gesekan berbeda.)*
+
+Alasan:
+
+- ✔ Permukaan kasar menimbulkan gaya gesek lebih besar.
+- Karpet membuat kotak menjadi lebih berat. *(Berat kotak tidak berubah.)*
+
+**Petunjuk:** Mana yang lebih kasar?
+
+### g2 [perlu diperiksa guru]
+
+> Dara mengungkit batu dengan kayu panjang. Titik tumpunya bisa digeser.
+
+**Soal:** Agar lebih ringan, ke mana titik tumpu digeser?
+
+Jawaban:
+
+- ✔ Mendekati batu
+- Mendekati tangan Dara *(Lengan kuasa menjadi pendek, sehingga terasa lebih berat.)*
+- Posisinya tidak berpengaruh *(Panjang lengan ungkit sangat berpengaruh.)*
+
+Alasan:
+
+- ✔ Jarak tangan ke tumpuan menjadi lebih panjang.
+- Batu menjadi lebih ringan jika didekati. *(Berat batu tetap. Yang berubah adalah lengan ungkitnya.)*
+
+**Petunjuk:** Bandingkan jarak tangan ke tumpuan.
+
+### g3 [perlu diperiksa guru]
+
+> Sebuah paku, penghapus karet, dan sendok plastik didekatkan ke magnet.
+
+**Soal:** Benda mana yang tertarik?
+
+Jawaban:
+
+- ✔ Paku besi
+- Sendok plastik *(Plastik tidak ditarik magnet.)*
+- Semua benda kecil *(Ukuran tidak menentukan. Bahannya yang menentukan.)*
+
+Alasan:
+
+- ✔ Magnet menarik bahan tertentu seperti besi.
+- Benda yang mengilap pasti tertarik. *(Banyak benda mengilap tidak ditarik magnet.)*
+
+**Petunjuk:** Apa bahan tiap benda?
+
+### g4 [perlu diperiksa guru]
+
+> Untuk menaikkan drum ke bak truk, pekerja memakai papan miring. Ada papan 2 m dan papan 4 m.
+
+**Soal:** Papan mana yang membuat dorongan lebih ringan?
+
+Jawaban:
+
+- ✔ Papan 4 m
+- Papan 2 m *(Papan pendek lebih curam, jadi dorongannya lebih berat.)*
+- Keduanya sama *(Kemiringannya berbeda.)*
+
+Alasan:
+
+- ✔ Papan panjang lebih landai, walau jaraknya lebih jauh.
+- Jarak yang lebih pendek selalu lebih ringan. *(Lebih dekat, tetapi lebih curam.)*
+
+**Petunjuk:** Papan mana yang lebih landai?
+
+### g5 [perlu diperiksa guru]
+
+> Bola dilempar ke atas, melambat, berhenti sesaat, lalu jatuh.
+
+**Soal:** Gaya apa yang terus menariknya ke bawah?
+
+Jawaban:
+
+- ✔ Gravitasi
+- Gaya magnet *(Bola tidak harus terbuat dari besi untuk jatuh.)*
+- Tidak ada gaya saat bola di puncak *(Di puncak pun bumi tetap menarik bola.)*
+
+Alasan:
+
+- ✔ Bumi menarik benda ke arah pusatnya sepanjang waktu.
+- Bola jatuh karena tenaganya habis saja. *(Tanpa tarikan bumi, bola tidak akan berbalik turun.)*
+
+**Petunjuk:** Apa yang menarik benda ke tanah?
+
+### g6 [perlu diperiksa guru]
+
+> Rantai sepeda diberi pelumas.
+
+**Soal:** Apa tujuannya?
+
+Jawaban:
+
+- ✔ Mengurangi gesekan antarbagian
+- Menambah gesekan agar tidak lepas *(Pelumas membuat permukaan licin.)*
+- Membuat sepeda lebih berat *(Itu bukan tujuan pelumasan.)*
+
+Alasan:
+
+- ✔ Pelumas melapisi permukaan sehingga tidak saling menggesek kuat.
+- Pelumas menghilangkan gravitasi. *(Gravitasi tidak bisa dihilangkan dengan minyak.)*
+
+**Petunjuk:** Bagaimana rasanya permukaan berminyak?
+
+### t2 [perlu diperiksa guru]
+
+> Dara menjatuhkan mobil mainan dari bidang miring dengan lantai berbeda: kayu, kain, dan pasir. Ia mengukur jarak luncurnya.
+
+**Soal:** Apa yang sengaja diubah Dara?
+
+Jawaban:
+
+- ✔ Jenis lantai
+- Jarak luncur *(Jarak adalah hasil yang diukur.)*
+- Mobil mainannya *(Mobil harus sama agar adil.)*
+
+Alasan:
+
+- ✔ Lantai diganti-ganti untuk melihat pengaruhnya pada jarak.
+- Yang diukur selalu yang diubah. *(Yang diukur adalah akibat dari perubahan.)*
+
+**Petunjuk:** Bedakan yang diubah dan yang diukur.
+
+## Kilat Cahaya (cahaya, listrik, bumi dan bulan)
+
+### y1 [perlu diperiksa guru]
+
+> Pensil di dalam gelas berisi air tampak patah.
+
+**Soal:** Mengapa tampak demikian?
+
+Jawaban:
+
+- ✔ Cahaya dibiaskan saat berpindah dari air ke udara.
+- Pensilnya menjadi lunak di air. *(Pensil tetap lurus saat diangkat.)*
+- Cahaya dipantulkan seluruhnya oleh gelas. *(Jika dipantulkan seluruhnya, pensil di dalam tidak terlihat.)*
+
+Alasan:
+
+- ✔ Arah rambat cahaya berbelok di batas dua zat.
+- Air memperbesar semua benda sehingga patah. *(Perbesaran saja tidak membuat benda tampak bergeser.)*
+
+**Petunjuk:** Apa yang terjadi pada cahaya di permukaan air?
+
+### y2 [perlu diperiksa guru]
+
+> Dua lampu dirangkai seri dengan satu baterai. Salah satu lampu putus.
+
+**Soal:** Apa yang terjadi pada lampu yang lain?
+
+Jawaban:
+
+- ✔ Ikut padam
+- Tetap menyala *(Pada rangkaian seri hanya ada satu jalan arus.)*
+- Menyala lebih terang *(Arusnya terputus sehingga tidak menyala.)*
+
+Alasan:
+
+- ✔ Jalan arus satu-satunya terputus.
+- Baterainya langsung habis. *(Baterai tidak habis karena satu lampu putus.)*
+
+**Petunjuk:** Ada berapa jalan untuk arus?
+
+### y3 [perlu diperiksa guru]
+
+> Sebuah lampu tidak menyala. Baterainya baru dan lampunya baik, tetapi salah satu kabel diikat dengan tali plastik ke kutub baterai.
+
+**Soal:** Apa penyebabnya?
+
+Jawaban:
+
+- ✔ Plastik tidak menghantarkan listrik.
+- Baterainya terlalu baru. *(Baterai baru justru siap dipakai.)*
+- Kabelnya terlalu pendek. *(Kabel pendek tetap bisa menghantarkan listrik.)*
+
+Alasan:
+
+- ✔ Rangkaian tidak tertutup karena ada bahan isolator.
+- Tali membuat arus berjalan terlalu cepat. *(Isolator menghalangi arus, bukan mempercepatnya.)*
+
+**Petunjuk:** Bahan apa yang memisahkan kabel dan baterai?
+
+### y4 [perlu diperiksa guru]
+
+> Di satu kota matahari baru terbit, sedangkan di kota jauh di sebelah barat masih gelap.
+
+**Soal:** Apa penyebabnya?
+
+Jawaban:
+
+- ✔ Bumi berputar pada porosnya.
+- Bumi mengelilingi matahari sekali sehari. *(Mengelilingi matahari memerlukan sekitar satu tahun.)*
+- Matahari mengelilingi bumi. *(Yang berputar adalah bumi.)*
+
+Alasan:
+
+- ✔ Perputaran bumi membuat tiap tempat bergantian menghadap matahari.
+- Kota di barat lebih dingin. *(Suhu tidak menentukan siang dan malam.)*
+
+**Petunjuk:** Gerak bumi mana yang berlangsung 24 jam?
+
+### y5 [perlu diperiksa guru]
+
+> Malam ini bulan tampak terang.
+
+**Soal:** Dari mana cahaya bulan berasal?
+
+Jawaban:
+
+- ✔ Pantulan cahaya matahari
+- Bulan menghasilkan cahaya sendiri *(Bulan bukan sumber cahaya.)*
+- Pantulan lampu dari bumi *(Lampu bumi terlalu lemah untuk itu.)*
+
+Alasan:
+
+- ✔ Bulan memantulkan sinar matahari yang mengenainya.
+- Semua benda di langit menyala sendiri. *(Planet dan bulan tidak menghasilkan cahaya.)*
+
+**Petunjuk:** Apakah bulan sumber cahaya?
+
+### y6 [perlu diperiksa guru]
+
+> Bayangan tongkat di pagi hari panjang, dan menjelang tengah hari memendek.
+
+**Soal:** Mengapa panjang bayangan berubah?
+
+Jawaban:
+
+- ✔ Arah datang sinar matahari berubah.
+- Tongkatnya menyusut. *(Panjang tongkat tidak berubah.)*
+- Matahari makin jauh di siang hari. *(Perubahan jarak dalam sehari tidak memendekkan bayangan.)*
+
+Alasan:
+
+- ✔ Makin tinggi matahari, makin pendek bayangan.
+- Bayangan memendek karena udara panas. *(Suhu udara tidak menentukan panjang bayangan.)*
+
+**Petunjuk:** Di mana posisi matahari pada tengah hari?

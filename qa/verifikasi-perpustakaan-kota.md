@@ -60,3 +60,7 @@ Semua soal pasar (bertanda di `content/soal-jurus.md`), terutama:
 1. Apakah panjang teks dan jumlah langkahnya sesuai usia 10–12 tahun (r8, k8, u7, v7).
 2. Apakah hari kerja satu orang (r8) dan peluang (v9) sudah dikenal siswa.
 3. Apakah r4, u2, u3, u6, k3, k4, k5, v5, dan v6, yang tidak diganti, sudah cukup menuntut penalaran.
+
+## Yang perlu diperiksa guru di Laboratorium Alam
+
+Semua 27 soal `h`, `z`, `g`, `y`, dan `t` di `content/soal-jurus.md`. Perhatikan istilah yang dipakai di sekolah (h3 tentang simbiosis, z2 tentang massa jenis, y1 tentang pembiasan) dan kesesuaian dengan usia 10–12 tahun.
