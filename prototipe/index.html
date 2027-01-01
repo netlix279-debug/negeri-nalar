@@ -1076,7 +1076,7 @@ const BATU=3;
 
 /* ================= Simpanan ================= */
 const KUNCI='negeri-nalar-rpg-v1';
-const baru=()=>({peta:'hutan',x:PETA.hutan.mulai[0],y:PETA.hutan.mulai[1],simpan:null,hp:AWAL.hp,xp:0,lv:1,koin:0,ramuan:1,pedang:0,perisai:0,batu:0,ambil:{},tebas:{},segel:{},halaman:{},jembatan:true,menang:0,menang4:0,menang5:0,survei:{},dibuka:{},tokoh:null,milik:{},pakai:{},laga:null,tunda:null,belajar:{},jurusLalu:null,sudah:{},giliran:{},akhir:{},tampil:{},kenal:{},sesi:1,waktu:Date.now(),bukti:{},lencana:{},dicoba:{},ingatan:[],main:0,soal:0,benar:0,tanya:0,suara:true,aturan:null});
+const baru=()=>({peta:'hutan',x:PETA.hutan.mulai[0],y:PETA.hutan.mulai[1],simpan:null,hp:AWAL.hp,xp:0,lv:1,koin:0,ramuan:1,pedang:0,perisai:0,batu:0,ambil:{},tebas:{},segel:{},halaman:{},jembatan:true,menang:0,menang4:0,menang5:0,survei:{},dibuka:{},tokoh:null,milik:{},pakai:{},laga:null,tunda:null,belajar:{},jurusLalu:null,izin:{},sudah:{},giliran:{},akhir:{},tampil:{},kenal:{},sesi:1,waktu:Date.now(),bukti:{},lencana:{},dicoba:{},ingatan:[],main:0,soal:0,benar:0,tanya:0,suara:true,aturan:null});
 let S=baru(),bisaSimpan=true,adaSimpanan=false;
 try{const d=JSON.parse(localStorage.getItem(KUNCI));if(d){S={...S,...d};adaSimpanan=true}localStorage.setItem(KUNCI+'-uji','1');localStorage.removeItem(KUNCI+'-uji')}catch{bisaSimpan=false}
 if(adaSimpanan&&Date.now()-S.waktu>JEDA_SESI){S.sesi++;S.dicoba={}}
@@ -1559,14 +1559,14 @@ function langkah(dt){
  else if(jalan){const v=LAJU_JALAN*dt*Math.min(1,m);x/=m;y/=m;geser(S,x*v,y*v);arah=Math.abs(x)>Math.abs(y)?(x<0?2:3):(y<0?1:0);LARI.x=x;LARI.y=y;fase+=dt*13}else fase+=dt*8;
  cam.x+=(S.x-cam.x)*Math.min(1,dt*8);cam.y+=(S.y-cam.y)*Math.min(1,dt*8);
  const c=tile(Math.floor(S.x),Math.floor(S.y));
- if(c==='L'){masuk('pustaka',11,33.6);arah=1;simpan();misi('pustaka');return}
+ if(c==='L'){masukGedung('pustaka');return}
  if(c==='X'){masuk('hutan',15,4.6);arah=0;simpan();kabarHutan();return}
- if(c==='M'){masuk('niaga',11,27.5);arah=1;simpan();misi('niaga');return}
+ if(c==='M'){masukGedung('niaga');return}
  if(c==='N'){masuk('hutan',22,4.4);arah=0;simpan();kabarHutan();return}
- if(c==='Q'){masuk('alam',11,27.5);arah=1;simpan();misi('alam');return}
- if(c==='Z'){masuk('taman',11,27.5);arah=1;simpan();misi('taman');return}
+ if(c==='Q'){masukGedung('alam');return}
+ if(c==='Z'){masukGedung('taman');return}
  if(c==='V'){masuk('hutan',15,40.4);arah=1;simpan();kabarHutan();return}
- if(c==='I'){masuk('nusa',11,27.5);arah=1;simpan();misi('nusa');return}
+ if(c==='I'){masukGedung('nusa');return}
  if(c==='E'){masuk('hutan',8,40.4);arah=1;simpan();kabarHutan();return}
  if(c==='J'){masuk('balai',9.5,8.5);arah=1;simpan();kabar('Balai Cermin');return}
  if(c==='F'){masuk('hutan',22,40.4);arah=1;simpan();kabarHutan();return}
@@ -1593,7 +1593,7 @@ async function pakai(a){
  if(a.j==='batu'){if(a.jaga&&!S.ambil[a.jaga])return kata('Batu Angka',['Batu ini dijaga Raksasa Pecahan.','Kalahkan raksasanya dulu.']);S.ambil[a.kunci]=1;S.batu++;bunyi.naik();percik(a.x,a.y-.3,'#7fe0e6',18);if(S.batu>=BATU){S.koin+=30;kabar('3 Batu Angka lengkap! Hadiah 30 koin',3000)}else kabar(`Batu Angka ${S.batu} dari ${BATU}`);simpan();return perbarui()}
  if(a.j==='halaman'){S.ambil[a.kunci]=1;S.halaman[a.soal]=1;bunyi.naik();percik(a.x,a.y-.3,'#fff',18);kabar(P.nama==='nusa'?'Keping prasasti ditemukan':P.nama==='taman'?'Kartu kata ditemukan':P.nama==='alam'?'Sampel percobaan ditemukan':P.nama==='niaga'?'Anak timbangan ditemukan':'Halaman hilang ditemukan',2600);simpan();return perbarui()}
  if(a.j==='api'){S.hp=hpMaks();S.simpan={peta:S.peta,x:S.x,y:S.y};isiMusuh();kebal=1;bunyi.naik();percik(a.x,a.y-.4,'#ff9f59',14);kabar('HP pulih dan perjalanan tersimpan');simpan();return perbarui()}
- if(a.j==='papan')return kata('Papan jalan',['Utara: Perpustakaan, Pasar, dan Laboratorium.','Selatan: Kerajaan, Taman Kata, dan Balai Cermin.','Semua gedung boleh kamu masuki. Pilih yang kamu suka!']);
+ if(a.j==='papan')return kata('Papan jalan',['Utara: Perpustakaan, Pasar, dan Laboratorium.','Selatan: Kerajaan, Taman Kata, dan Balai Cermin.','Tiap gedung terkunci. Jawab 2 soal untuk membukanya.']);
  if(a.j==='segel')return bukaSegel(a);
  if(a.j==='cermin')return cermin(a.id);
  if(a.id==='ratna')return kata('Bu Ratna, penjaga balai',['Di sini tidak ada monster. Tidak ada jawaban benar atau salah.','Dekati cermin, lalu pilih yang paling mirip denganmu. Boleh juga dilewati.','Ceritamu hanya disimpan di HP ini. Orang yang memakai HP ini bisa membacanya. Bisa dihapus di Tas, Buku Perjalanan.']);
@@ -1602,7 +1602,7 @@ async function pakai(a){
  if(a.id==='ranti')return kata('Bu Ranti',S.menang3?['Kamu sudah mengalahkan Profesor Kabut. Hebat!']:['Misimu: kalahkan Profesor Kabut.',...langkahMisi('alam')]);
  if(a.id==='lurah')return kata('Pak Lurah',S.menang2?['Kamu sudah mengalahkan Saudagar Kabut. Hebat!']:['Misimu: kalahkan Saudagar Kabut.',...langkahMisi('niaga')]);
  if(a.id==='lala')return kata('Bu Lala',S.menang?['Kamu sudah mengalahkan Penjaga Kutipan. Hebat!']:['Misimu: kalahkan Penjaga Kutipan.',...langkahMisi('pustaka')]);
- if(a.id==='wira')return kata('Pak Wira',[`Halo, ${namaku()}! Ikuti panah kuning: Perpustakaan dulu. Gedung lain juga boleh kamu masuki.`,'Tiap gedung punya penjaga. Latih tiap materinya dulu, baru tantang penjaganya.','Di hutan ini juga ada misi: cari 3 Batu Angka. Hadiahnya 30 koin.']);
+ if(a.id==='wira')return kata('Pak Wira',[`Halo, ${namaku()}! Ikuti panah kuning: Perpustakaan dulu. Tiap gedung dibuka dengan 2 soal.`,'Tiap gedung punya penjaga. Latih tiap materinya dulu, baru tantang penjaganya.','Di hutan ini juga ada misi: cari 3 Batu Angka. Hadiahnya 30 koin.']);
  if(a.id==='tika')return kata('Tika',['Coba tebas semak. Kadang ada koin!','Batu biru ada di dekat semak dan di pinggir hutan.','Kalau HP tinggal sedikit, istirahat di api unggun.']);
  if(a.id==='sari')return toko()}
 // Survei karakter: tanpa benar-salah, tanpa hadiah atau hukuman. Jawaban hanya dicatat di HP ini.
@@ -1725,6 +1725,25 @@ async function bukaSegel(a){
  else{S.hp=Math.max(1,S.hp-4);guncang=.3;bunyi.kena();getar(60);kabar('Segel menolak. HP berkurang 4. Coba soal lain.',2400);geser(S,0,.5)}
  simpan();perbarui()}
 
+/* ================= Kunci wilayah: 2 soal sesuai wilayah, sekali saja ================= */
+const KUNCI_SOAL=2,DEPAN={pustaka:[15,4.6],niaga:[22,4.4],alam:[8,4.4],taman:[15,40.4],nusa:[8,40.4]};
+// Wilayah yang sudah pernah dimasuki di simpanan lama tetap terbuka.
+const wilayahBuka=n=>(S.izin[n]||0)>=KUNCI_SOAL||!!S.kenal['misi-'+n]||!!DENAH[n].selesai();
+function kunciWilayah(n){
+ [S.x,S.y]=DEPAN[n];joyLepas();simpan();
+ buka(el('h2','',`${NAMA_WILAYAH[n]} terkunci`),el('p','',`Jawab benar ${KUNCI_SOAL} soal untuk membukanya. Sudah benar: ${S.izin[n]||0}.`),tombol('Jawab soal',()=>soalKunci(n)),tombol('Nanti saja',tutupBicara))}
+async function soalKunci(n){
+ $('bicara').hidden=true;mode='segel';kendali(false);$('laga').hidden=false;$('musuhbar').hidden=true;L={segel:true,x:S.x,y:S.y};
+ while(!wilayahBuka(n)){
+  const k=materiBerikut(DENAH[n].set),s=soalBerikut(k);S.jurusLalu=k;simpan();
+  const h=await tanya(s,[el('h3','',`Kunci ${NAMA_WILAYAH[n]}: soal ${(S.izin[n]||0)+1} dari ${KUNCI_SOAL}`)]);selesaiSoal(s);
+  if(!h.benar){bunyi.kena();break}
+  S.izin[n]=(S.izin[n]||0)+1;simpan()}
+ $('laga').hidden=true;$('musuhbar').hidden=false;L=null;mode='jelajah';kendali(true);perbarui();
+ if(wilayahBuka(n)){bunyi.naik();kabar(`${NAMA_WILAYAH[n]} terbuka!`);masukGedung(n)}else kabar('Masih terkunci. Coba lagi di pintunya.',2600)}
+const PINTU={pustaka:[11,33.6],niaga:[11,27.5],alam:[11,27.5],taman:[11,27.5],nusa:[11,27.5]};
+function masukGedung(n){if(!wilayahBuka(n))return kunciWilayah(n);masuk(n,...PINTU[n]);arah=1;simpan();misi(n)}
+
 /* ================= Pertarungan ================= */
 let L=null;
 const giliranPemain=()=>new Promise(r=>{
@@ -1816,7 +1835,7 @@ async function tamatNusa(){
 async function tamat(){
  S.menang++;simpan();await tunda(900);const tot=S.main+S.soal||1;
  await kata('Penjaga Kutipan',['“Ucapanku terdengar meyakinkan, tetapi kamu meminta bukti.”','Kabut Tebak pergi dari Perpustakaan Kota.']);await akhirCerita();
- const p=el('div','pil');for(const x of ['Cari hal yang dijelaskan oleh kalimat lain.','Tanyakan: bisakah ini dibuktikan?','Coret dulu yang tidak mungkin.'])p.append(tombol(x,()=>{S.aturan=x;simpan();buka(el('h2','',sisaWilayah().length?'Perpustakaan selamat!':'Petualangan selesai'),el('p','',`Aturanmu: ${x}`),el('p','',`Level ${S.lv}, ${S.benar} jurus sempurna dari ${S.tanya} soal. ${Math.round(S.main/tot*100)}% waktumu dipakai bermain di luar soal.`),...(sisaWilayah().length?[el('p','','Kabut masih menutupi wilayah lain. Ikuti panah!')]:[]),...(S.menang2?[]:[tombol('Pergi ke Pasar Angka',()=>{tutupBicara();masuk('niaga',11,27.5);arah=1;simpan()})]),tombol('Lanjut menjelajah',tutupBicara))}));
+ const p=el('div','pil');for(const x of ['Cari hal yang dijelaskan oleh kalimat lain.','Tanyakan: bisakah ini dibuktikan?','Coret dulu yang tidak mungkin.'])p.append(tombol(x,()=>{S.aturan=x;simpan();buka(el('h2','',sisaWilayah().length?'Perpustakaan selamat!':'Petualangan selesai'),el('p','',`Aturanmu: ${x}`),el('p','',`Level ${S.lv}, ${S.benar} jurus sempurna dari ${S.tanya} soal. ${Math.round(S.main/tot*100)}% waktumu dipakai bermain di luar soal.`),...(sisaWilayah().length?[el('p','','Kabut masih menutupi wilayah lain. Ikuti panah!')]:[]),...(S.menang2?[]:[tombol('Pergi ke Pasar Angka',()=>{tutupBicara();masuk('hutan',...DEPAN.niaga);masukGedung('niaga')})]),tombol('Lanjut menjelajah',tutupBicara))}));
  buka(el('h2','','Aturan mana yang paling membantumu?'),p)}
 
 /* ================= Tampilan ================= */
@@ -1825,7 +1844,7 @@ const daftarMateri=ks=>ks.map(k=>`${benarUntuk(k)>=SYARAT?'✔':'•'} ${JURUS[k
 const DENAH={pustaka:{set:'dasar',bos:'Penjaga Kutipan',benda:'halaman',selesai:()=>S.menang},niaga:{set:'pasar',bos:'Saudagar Kabut',benda:'anak timbangan',selesai:()=>S.menang2},alam:{set:'alam',bos:'Profesor Kabut',benda:'sampel',selesai:()=>S.menang3},taman:{set:'kata',bos:'Penyair Kabut',benda:'kartu kata',selesai:()=>S.menang4},nusa:{set:'nusa',bos:'Raja Lupa',benda:'keping prasasti',selesai:()=>S.menang5}};
 const NAMA_WILAYAH={pustaka:'Perpustakaan Kota',niaga:'Pasar Angka',alam:'Laboratorium Alam',taman:'Taman Kata',nusa:'Kerajaan Nusantara'};
 const langkahMisi=n=>{const w=DENAH[n];return [`1. Cari ${w.benda} yang bersinar untuk membuka segel.\n2. Jawab benar tiap materi ${SYARAT} kali, dengan alasannya.\n3. Tantang ${w.bos} di paling atas.`,'Latihanmu sekarang:\n'+daftarMateri(KELOMPOK[w.set])]};
-// Alur: latihan satu monster, Perpustakaan (3 segel lalu penjaga), empat wilayah lain, tamat. Semua gedung tetap boleh dimasuki.
+// Alur: latihan satu monster, Perpustakaan (3 segel lalu penjaga), empat wilayah lain, tamat. Tiap gedung terkunci sampai 2 soalnya dijawab benar.
 const URUTAN=[['pustaka','L'],['niaga','M'],['alam','Q'],['taman','Z'],['nusa','I']];
 const sisaWilayah=()=>URUTAN.filter(([n])=>!DENAH[n].selesai());
 // Satu tujuan saja: teks di layar dan titik yang ditunjuk panah.
