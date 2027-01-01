@@ -772,10 +772,11 @@ const JURUS={
  N2:{n:'Jejak Sejarah',k:'Kerajaan dan kemerdekaan',w:'#8b3a2f'},
  N3:{n:'Roda Niaga',k:'Kegiatan ekonomi',w:'#5f6b1f'},
  N4:{n:'Tali Warga',k:'Hidup bermasyarakat',w:'#5b3f91'}};
-const KELOMPOK={dasar:['M1','L1','L2','L3'],pasar:['P1','P2','P3','P4'],alam:['I1','I2','I3','I4'],kata:['V1','V2','E1','E2'],nusa:['N1','N2','N3','N4']};
+// Satu set jurus per mata pelajaran. dasar = literasi (Perpustakaan Kota), hutan = matematika.
+const KELOMPOK={dasar:['L1','L2','L3'],hutan:['M1'],pasar:['P1','P2','P3','P4'],alam:['I1','I2','I3','I4'],kata:['V1','V2','E1','E2'],nusa:['N1','N2','N3','N4']};
 const MUSUH={
- pecahan:{n:'Bayangan Pecahan',lemah:'M1',hp:18,atk:4,xp:6,koin:4,v:2.1},
- raksasa:{n:'Raksasa Pecahan',lemah:'M1',hp:44,atk:6,xp:14,koin:12,v:0,besar:1.7},
+ pecahan:{n:'Bayangan Pecahan',lemah:'M1',set:'hutan',hp:18,atk:4,xp:6,koin:4,v:2.1},
+ raksasa:{n:'Raksasa Pecahan',lemah:'M1',set:'hutan',hp:44,atk:6,xp:14,koin:12,v:0,besar:1.7},
  opini:{n:'Gumpal Opini',lemah:'L2',hp:28,atk:5,xp:9,koin:6,v:1.7},
  rincian:{n:'Ngengat Rincian',lemah:'L1',hp:26,atk:5,xp:9,koin:6,v:2.6},
  loncat:{n:'Laba-laba Loncat Simpul',lemah:'L3',hp:32,atk:6,xp:11,koin:7,v:2.3},
@@ -807,7 +808,7 @@ const HUTAN=`
 #####AhhhhhYhhhhhhhOhhhhh#####
 #####hhhhhhhhhhhhhhhhhhhh#####
 #####hhQQhhhhhLLhhhhhMMhh#####
-####..c==u=========m===c.#####
+####..c==m=========m===c.#####
 #####.........==....C....#####
 ~~~~~~~~~~~~~~BB~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~BB~~~~~~~~~~~~~~
@@ -1038,14 +1039,14 @@ const BALAI=`
 ##################
 `;
 // J = pintu Balai Cermin (survei karakter), F = jalan pulang. 1-4 = cermin nilai.
-const AKTOR={'1':{j:'cermin',id:'Kejujuran'},'2':{j:'cermin',id:'Tanggung jawab'},'3':{j:'cermin',id:'Kerja sama'},'4':{j:'cermin',id:'Disiplin'},e:{j:'npc',id:'ratna'},w:{j:'npc',id:'wira'},s:{j:'npc',id:'sari'},t:{j:'npc',id:'tika'},a:{j:'npc',id:'lala'},S:{j:'papan'},C:{j:'api'},c:{j:'peti'},g:{j:'batu'},q:{j:'halaman'},p:{j:'musuh',id:'pola'},t:{j:'musuh',id:'timbangan'},i:{j:'musuh',id:'ubin'},k:{j:'musuh',id:'kilat'},
+const AKTOR={'1':{j:'cermin',id:'Kejujuran'},'2':{j:'cermin',id:'Tanggung jawab'},'3':{j:'cermin',id:'Kerja sama'},'4':{j:'cermin',id:'Disiplin'},e:{j:'npc',id:'ratna'},w:{j:'npc',id:'wira'},s:{j:'npc',id:'sari'},a:{j:'npc',id:'lala'},S:{j:'papan'},C:{j:'api'},c:{j:'peti'},g:{j:'batu'},q:{j:'halaman'},p:{j:'musuh',id:'pola'},t:{j:'musuh',id:'timbangan'},i:{j:'musuh',id:'ubin'},k:{j:'musuh',id:'kilat'},
  m:{j:'musuh',id:'pecahan'},G:{j:'musuh',id:'raksasa'},u:{j:'musuh',id:'opini'},n:{j:'musuh',id:'rincian'},l:{j:'musuh',id:'loncat'},K:{j:'musuh',id:'bos'}};
 const PETA={};
 for(const [nama,teks] of [['hutan',HUTAN],['pustaka',PUSTAKA],['niaga',NIAGA],['alam',ALAM],['taman',TAMAN],['nusa',NUSA],['balai',BALAI]]){
  const b=teks.trim().split('\n').map(r=>[...r]),p={nama,b,w:b[0].length,h:b.length,ak:[],segel:[],mulai:null};let n=0;
  b.forEach((r,y)=>r.forEach((c,x)=>{
   if(c==='P'){p.mulai=[x+.5,y+.5];r[x]='.'}
-  else if(AKTOR[c]){const ganti={niaga:{K:'saudagar',l:'lurah'},alam:{K:'profesor',l:'ranti',p:'jamur',t:'golem',i:'siput',k:'kunang'},taman:{K:'penyair',l:'sekar',p:'bunglon',t:'lebah',i:'beo',k:'katak'},nusa:{K:'raja',l:'empu',p:'penyu',t:'arca',i:'tikus',k:'ayam'}}[nama]?.[c];const def=ganti?{j:c==='l'?'npc':'musuh',id:ganti}:AKTOR[c];p.ak.push({...def,kunci:(nama==='nusa'?'k':nama[0])+AKTOR[c].j[0]+(n++),x:x+.5,y:y+.5,rx:x+.5,ry:y+.5});r[x]=nama==='pustaka'&&(r[x-1]==='_'||b[y][x+1]==='_')?'_':'.'}
+  else if(AKTOR[c]){const ganti={hutan:{t:'tika'},niaga:{K:'saudagar',l:'lurah'},alam:{K:'profesor',l:'ranti',p:'jamur',t:'golem',i:'siput',k:'kunang'},taman:{K:'penyair',l:'sekar',p:'bunglon',t:'lebah',i:'beo',k:'katak'},nusa:{K:'raja',l:'empu',p:'penyu',t:'arca',i:'tikus',k:'ayam'}}[nama]?.[c];const def=ganti?{j:c==='l'||ganti==='tika'?'npc':'musuh',id:ganti}:AKTOR[c];p.ak.push({...def,kunci:(nama==='nusa'?'k':nama[0])+AKTOR[c].j[0]+(n++),x:x+.5,y:y+.5,rx:x+.5,ry:y+.5});r[x]=nama==='pustaka'&&(r[x-1]==='_'||b[y][x+1]==='_')?'_':'.'}
   else if(c==='D'&&!p.segel.includes(y))p.segel.push(y)}));
  PETA[nama]=p}
 // Segel dari bawah ke atas memakai tiga misi. Halaman hilang untuk tiap segel ada di ruangan yang sama.
@@ -1746,7 +1747,7 @@ ukur();masuk(S.peta,S.x,S.y);kebal=0;
 let akhir=0,otomatis=true;function bingkai(n){const dt=Math.min(.05,(n-akhir)/1000||0);akhir=n;if(otomatis&&!dijeda)langkah(dt);if(mode==='laga'&&otomatis&&!dijeda)S.main+=dt*($('isi').querySelector('.pil')?0:1);gambar();requestAnimationFrame(bingkai)}requestAnimationFrame(bingkai);
 setInterval(()=>{if(mode==='jelajah')simpan()},5000);
 // Pegangan untuk qa/main-otomatis.mjs.
-window.NN={get S(){return S},get P(){return P},get mode(){return mode},get musuh(){return musuh},PETA,SEMUA,joy,lewat,dekat,aksi,langkah,masuk,perbarui,cepat(){laju=0;otomatis=false},normal(){laju=1;otomatis=true}};
+window.NN={MUSUH,KELOMPOK,get S(){return S},get P(){return P},get mode(){return mode},get musuh(){return musuh},PETA,SEMUA,joy,lewat,dekat,aksi,langkah,masuk,perbarui,cepat(){laju=0;otomatis=false},normal(){laju=1;otomatis=true}};
 }
 </script>
 </body>

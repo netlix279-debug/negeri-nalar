@@ -24,7 +24,8 @@ Setiap petunjuk mengurangi kekuatan jurus 20%, dan jawaban dengan petunjuk tidak
 
 ## Angka
 
-- Level tertinggi 16. Di Pasar Angka dan Laboratorium Alam, empat jurus diganti jurus matematika atau IPA.
+- Level tertinggi 16.
+- Jurus mengikuti wilayah: Hutan Angka matematika (Belah Pecahan), Perpustakaan Kota literasi (tiga jurus), Pasar Angka matematika, Laboratorium Alam IPA, Taman Kata bahasa, Kerajaan Nusantara IPS.
 - HP 30, bertambah 6 per level. Attack 5, bertambah 2 per level.
 - Menyergap (menebas monster di peta) memotong 25% HP musuh.
 - Penjaga Kutipan hanya menerima 25% kerusakan dari Tebas.

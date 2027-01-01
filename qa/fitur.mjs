@@ -50,5 +50,13 @@ await p.reload(); await p.click('#main'); await p.waitForSelector('.jurus');
 cek((await S()).laga?.hp === 1, 'pertarungan dilanjutkan setelah ditutup');
 await p.click('.jurus .lemah'); await p.waitForSelector('#isi .pil');
 cek((await S()).tunda === soal, 'soal yang belum dijawab muncul lagi');
+// Monster di tiap wilayah hanya memakai jurus dari satu mata pelajaran.
+const salah = await p.evaluate(() => {
+  const mapel = { hutan: 'M', pustaka: 'L', niaga: 'P', alam: 'I', taman: 'VE', nusa: 'N', balai: '' };
+  return Object.entries(window.NN.PETA).flatMap(([n, P]) => P.ak.filter(a => a.j === 'musuh').map(a => [n, a.id]))
+    .filter(([n, id]) => { const d = window.NN.MUSUH[id]; return ![d.lemah, ...window.NN.KELOMPOK[d.set || 'dasar']].every(k => mapel[n].includes(k[0])); }).map(x => x.join(':'));
+});
+cek(!salah.length, 'jurus sesuai mata pelajaran wilayah ' + salah.join(' '));
+cek(await p.evaluate(() => window.NN.PETA.hutan.ak.some(a => a.j === 'npc' && a.id === 'tika')), 'Tika ada di hutan');
 cek(!galat.length, 'tanpa galat skrip ' + galat.join('; '));
 await b.close();
