@@ -58,9 +58,9 @@ for (const s of singkat) {
   for (const t of [s.teks, s.soal, s.petunjuk, ...[...s.jawaban, ...s.alasan].flatMap(x => [x.t, x.n])].filter(Boolean))
     cek(mdJurus.includes(t), `${s.id}: tidak sama dengan content/soal-jurus.md: ${t}`);
 }
-// Lima wilayah masing-masing 100 soal, campuran MOTS dan HOTS, teks tidak kembar.
+// Enam wilayah masing-masing 100 soal, campuran MOTS dan HOTS, teks tidak kembar.
 const semuaSoal = [...soal, ...singkat];
-for (const [huruf, nama] of [['L', 'Perpustakaan'], ['P', 'Pasar'], ['I', 'Alam'], ['VE', 'Taman'], ['N', 'Nusantara']]) {
+for (const [huruf, nama] of [['L', 'Perpustakaan'], ['P', 'Pasar'], ['I', 'Alam'], ['VE', 'Taman'], ['N', 'Nusantara'], ['M', 'Hutan']]) {
   const w = semuaSoal.filter(s => huruf.includes(s.komp[0]));
   cek(w.length === 100, `${nama}: ${w.length} soal, seharusnya 100`);
   for (const lv of ['MOTS', 'HOTS']) cek(w.filter(s => s.lv === lv).length >= 40, `${nama}: soal ${lv} minimal 40`);
