@@ -1,4 +1,6 @@
 import * as X from './model.js';
+import {NAMA,buatMonster} from './monster.js';
+import * as B from './benda.js';
 const {T,M,F,m,bola,sil,kps,batang,bonyok,U,pilih}=X;
 const R=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.setClearColor(0,0);
 const daftar=[];
@@ -49,7 +51,13 @@ for(const arah of [0,1,3])for(const fr of [0,1,2]){const k=`.${arah}.${fr}`,dasa
 }
 const WARGA={wira:{kulit:0xb57a50,rambut:0xeeeaf6,baju:0x2f7a48,bawah:0x9a6a34,jubah:true,kumis:0xeeeaf6,topi:0x9a6a34},
  tika:{kulit:0xc78a5c,rambut:0x251a30,baju:0x23aab4,bawah:0x2c4a8c,ekor:true},
- sari:{kulit:0xe0a274,rambut:0x5a3f96,baju:0xffd23f,bawah:0x23a6b4,jubah:true}};
+ sari:{kulit:0xe0a274,rambut:0x5a3f96,baju:0xffd23f,bawah:0x23a6b4,jubah:true},
+ ranti:{kulit:0xd8996a,rambut:0x3a2230,baju:0xfffaf0,bawah:0x23a6b4,jubah:true,kacamata:true},
+ sekar:{kulit:0xd8996a,rambut:0x4a2a1c,baju:0xc0529a,bawah:0x5a3f96,jubah:true},
+ empu:{kulit:0xb57a50,rambut:0xeeeade,baju:0x8f5a2c,bawah:0x4a3864,jubah:true,kumis:0xeeeade},
+ ratna:{kulit:0xd8996a,rambut:0x3a2230,baju:0x5a9ee0,bawah:0x3a6aa0,jubah:true,kacamata:true},
+ lurah:{kulit:0xc48a5e,rambut:0x251c34,baju:0xc4622e,bawah:0x4a3864,jubah:true,kumis:0x251c34,topi:0x2d2350},
+ lala:{kulit:0xd8996a,rambut:0x6b3318,baju:0x8a4fc0,bawah:0x5a3f96,jubah:true,kacamata:true}};
 for(const [n,o] of Object.entries(WARGA))for(const arah of [0,3])foto(`n.${n}.${arah}`,pose(o,arah),KOTAK,{f:3.4,bayang:false});
 
 /* ---------- monster ---------- */
@@ -59,6 +67,12 @@ for(const raja of [false,true]){const n=raja?'raksasa':'pecahan';
   const kepala=g.children.find(q=>q.isGroup);g.children.slice().forEach(q=>{if(q.isSprite)g.remove(q)});kepala.children.slice().forEach(q=>{if(q.isSprite)kepala.remove(q)});
   if(bagian==='atas')g.children.slice().forEach(q=>{if(q!==kepala)g.remove(q)});else g.remove(kepala);
   const h=grup(g);h.rotation.x=-.16;h.scale.setScalar(.66);foto(`m.${n}.${bagian}`,h,[-40,-76,80,90],{f:raja?5.5:3.6,bayang:false})}}
+
+for(const id of NAMA)for(const f of [0,1]){const h=grup(buatMonster(id,f));h.rotation.x=-.16;h.scale.setScalar(.9);foto(`m.${id}.${f}`,h,[-50,-84,100,98],{f:3,bayang:false})}
+for(let v=0;v<3;v++)foto('rak'+v,B.rak(v*2),[-28,-90,56,94],{f:2.4,bayang:false});
+foto('dinding',B.dinding(),[-26,-78,52,80],{f:2.4,bayang:false});
+for(const [n,k] of [['kios',[-34,-76,70,92]],['lab',[-34,-62,70,76]],['papankata',[-34,-66,70,82]],['candi',[-34,-70,70,86]],['cermin',[-26,-66,52,78]],['meja',[-30,-40,60,56]],['halaman',[-18,-44,36,46]]])foto(n,B[n](),k,{bayang:n!=='halaman'});
+foto('kabut',B.kabut(),[-36,-52,72,64],{bayang:false});
 
 /* ---------- lingkungan ---------- */
 for(let i=0;i<3;i++){const g=dalam(g=>X.pohon(g,0,0));g.children[0].scale.setScalar(1.08+i*.06);foto('pohon'+i,g,[-66,-124,150,150])}

@@ -73,7 +73,7 @@ export function pecahan(raja){const g=new T.Group(),w=raja?0x8c3325:0xf0722c,w2=
  m(atas,new T.TorusGeometry(.1,.022,8,20,2.6),F(0x3a0d10),0,-.14,.4,{r:[0,0,3.41],tanpaBayang:1});
  const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.font='900 104px Baloo, sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=16;x.strokeStyle='#4a1408';x.strokeText(raja?'8':'4',64,70);x.fillStyle='#fff0c4';x.fillText(raja?'8':'4',64,70);
  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;m(g,new T.PlaneGeometry(.38,.38),new T.MeshBasicMaterial({map:t,transparent:true}),0,.3,.4,{tanpaBayang:1});
- for(let i=0;i<7;i++)kilau(g,raja?0xb25cff:0xff8a3d,U(.12,.26),U(-.7,.7),U(.2,1.7),U(-.2,.4),.75);
+ for(let i=0;i<0;i++)kilau(g,raja?0xb25cff:0xff8a3d,U(.12,.26),U(-.7,.7),U(.2,1.7),U(-.2,.4),.75);
  return g}
 
 export function api(s,x,z){const g=new T.Group();g.position.set(x,0,z);for(let i=0;i<7;i++){const a=i*.9;batu(g,Math.cos(a)*.36,Math.sin(a)*.3,.1)}for(const k of [-1,1])m(g,kps(.07,.46),M(0x7a4524),0,.1,0,{r:[0,k*.7,Math.PI/2],o:.014});
