@@ -166,7 +166,7 @@ Penjaga mengucapkan klaim yang terdengar meyakinkan tetapi tidak didukung bukti.
 
 **Soal:** Apa gagasan utama teks itu sebenarnya?
 
-- A. Kelelawar tidak buta karena matanya bisa melihat. *(benar)*
+- A. Kelelawar sebenarnya tidak buta dan bisa melihat. *(benar)*
 - B. Banyak kelelawar memakai pantulan suara saat terbang malam. *(Ini yang diinginkan Penjaga. Pantulan suara hanya muncul di satu kalimat, dan kalimat itu kembali membahas hal lain.)*
 - C. Beberapa kelelawar mencari buah dengan penglihatannya. *(Ini contoh. Tanyakan: contoh ini dipakai untuk mendukung pernyataan apa?)*
 - D. Kelelawar memiliki penglihatan paling tajam di antara semua hewan. *(Teks tidak membandingkan kelelawar dengan hewan lain.)*

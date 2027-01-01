@@ -37,6 +37,10 @@ Huruf di atas mengikuti `content/`. Di dalam permainan urutan pilihan diacak.
 
 Repo belum punya soal untuk Penjaga, jadi enam soal baru ditulis, dua per kompetensi. Menurut pemeriksaan ini tiap soal punya satu jawaban dan satu alasan benar, tetapi **belum ada orang kedua yang memeriksanya**.
 
+### Pembacaan kedua (1 Januari 2027, oleh Claude)
+
+Kesembilan soal dibaca ulang dan tiap pilihan salah dicoba dibela dari teks. Semua kunci tetap. Satu perbaikan: jawaban benar soal Penjaga 2 semula berbunyi "tidak buta karena matanya bisa melihat", yang hanya berputar pada hal yang sama. Kata "karena" dihapus.
+
 ## Yang masih perlu diperiksa guru
 
 1. **Misi 1:** apakah guru setuju bahwa inti teks adalah usulan jam buka, bukan pojok baca? Ini soal yang paling bergantung pada penilaian.
