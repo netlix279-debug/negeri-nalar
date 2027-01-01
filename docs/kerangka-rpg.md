@@ -18,8 +18,8 @@
 
 ## Konsep
 
-- **Premis:** Kabut Tebak menyelimuti Kota Cerdas Ceria. Pemain berperan sebagai Dara, siswi magang yang menjernihkannya.
-- **Prinsip inti:** penalaran adalah kekuatan terbesar Dara. Tebasan biasa cukup untuk monster kecil, tetapi jurus yang dijawab tepat jauh lebih kuat.
+- **Premis:** Kabut Tebak menyelimuti Kota Cerdas Ceria. Pemain berperan sebagai pahlawan muda yang menjernihkannya.
+- **Prinsip inti:** penalaran adalah kekuatan terbesar sang pahlawan. Tebasan biasa cukup untuk monster kecil, tetapi jurus yang dijawab tepat jauh lebih kuat.
 
 ## Satu siklus permainan
 
