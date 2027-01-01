@@ -63,4 +63,4 @@ Semua soal pasar (bertanda di `content/soal-jurus.md`), terutama:
 
 ## Yang perlu diperiksa guru di Laboratorium Alam
 
-Semua 27 soal `h`, `z`, `g`, `y`, dan `t` di `content/soal-jurus.md`. Perhatikan istilah yang dipakai di sekolah (h3 tentang simbiosis, z2 tentang massa jenis, y1 tentang pembiasan) dan kesesuaian dengan usia 10–12 tahun.
+Semua 100 soal IPA (`h`, `z`, `g`, `y`, `t`, dan `ip`) di `content/soal-jurus.md`. Perhatikan istilah yang dipakai di sekolah (h3 tentang simbiosis, z2 tentang massa jenis, y1 tentang pembiasan) dan kesesuaian dengan usia 10–12 tahun.
