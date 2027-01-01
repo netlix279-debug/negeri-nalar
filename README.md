@@ -1,0 +1,58 @@
+# Negeri Nalar
+
+Game RPG edukasi untuk persiapan masuk SMP/MTs. Pemain membangun kemampuan berpikir (penalaran, literasi, logika, pemahaman konsep), bukan sekadar menghafal rumus atau definisi.
+
+## Tujuan
+
+- Melatih pemahaman konsep, penalaran (HOTS), literasi, dan logika melalui permainan.
+- Menjaga rasa seru tanpa membuat belajar menjadi sekadar tebak-tebakan.
+- Memberi umpan balik yang menjelaskan alur berpikir, bukan hanya benar atau salah.
+
+**Sasaran pengguna:** anak usia sekitar 10–12 tahun (kelas 5–6 SD), dengan sesi 10–15 menit.
+
+## Cakupan Prototipe
+
+Prototipe pertama hanya mencakup:
+
+- **Satu wilayah:** Perpustakaan Kota (literasi)
+- **Tiga misi** dengan stimulus teks
+- **Satu penjaga wilayah** (boss)
+- **Sistem jawaban dua langkah** (jawaban dan alasan)
+- **Tiga tingkat petunjuk**
+- **Buku Kompetensi** untuk tiga keterampilan: menemukan gagasan utama, membedakan fakta dan opini, dan menarik kesimpulan
+
+Wilayah lain (Pasar Angka, Menara Logika, Laboratorium Alam) masuk tahap berikutnya setelah prototipe diuji.
+
+## Struktur Folder
+
+```
+negeri-nalar/
+├── README.md           # Dokumen ini
+├── docs/
+│   ├── kerangka-rpg.md       # Konsep, dunia, dan struktur permainan
+│   ├── kompetensi.md         # Daftar kompetensi dan indikatornya
+│   └── aturan-pertarungan.md # Aturan giliran, sumber daya, dan petunjuk
+└── content/
+    └── perpustakaan-kota.md  # Misi untuk wilayah Perpustakaan Kota
+```
+
+## Cara Menjalankan
+
+Saat ini repositori berisi dokumen desain dan konten misi, belum ada build game.
+
+Rencana untuk prototipe naratif:
+
+1. Susun misi dan pilihan cerita di **Twine** (alat pembuat cerita interaktif berbasis web).
+2. Publikasikan hasilnya sebagai berkas HTML dan buka di peramban.
+3. Uji ke 5–10 anak dari sasaran pengguna, lalu catat di mana mereka bingung atau bosan.
+
+Jika prototipe berkembang menjadi game penuh, pilihan mesin (misalnya Godot atau HTML5) akan dicatat di `docs/`.
+
+## Status
+
+- [x] Kerangka RPG
+- [x] Daftar kompetensi dan aturan pertarungan
+- [x] Misi Perpustakaan Kota (draf)
+- [ ] Verifikasi kunci jawaban oleh guru atau ahli materi
+- [ ] Prototipe naratif
+- [ ] Uji coba dengan anak
