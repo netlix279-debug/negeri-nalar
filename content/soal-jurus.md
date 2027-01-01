@@ -8,7 +8,7 @@ Tanda ✔ adalah kunci. Teks dalam kurung adalah umpan balik yang dilihat pemain
 
 ## Hutan Angka: Belah Pecahan
 
-### a1 [perlu diperiksa guru]
+### a1 · MOTS [perlu diperiksa guru]
 
 > Pizza A dibagi 4 potong sama besar. Pizza B dibagi 8 potong sama besar. Ukuran kedua pizza sama.
 
@@ -27,7 +27,7 @@ Alasan:
 
 **Petunjuk:** Bayangkan satu kue dibagi untuk 2 orang, lalu untuk 10 orang.
 
-### a2 [perlu diperiksa guru]
+### a2 · MOTS [perlu diperiksa guru]
 
 > Botol Rani terisi 1/2. Botol Yoga terisi 2/4. Botol mereka sama besar.
 
@@ -46,7 +46,7 @@ Alasan:
 
 **Petunjuk:** Gambar botol dengan 4 garis bagian. Isi 2 bagian. Setinggi apa airnya?
 
-### a3 [perlu diperiksa guru]
+### a3 · MOTS [perlu diperiksa guru]
 
 > Dara mengisi lentera 1/2 penuh, lalu menambah 1/4 lagi.
 
@@ -65,7 +65,7 @@ Alasan:
 
 **Petunjuk:** Ubah 1/2 menjadi perempatan dulu.
 
-### a4 [perlu diperiksa guru]
+### a4 · HOTS [perlu diperiksa guru]
 
 > Kamu punya 12 koin dan memakai 1/3 bagiannya untuk membeli ramuan.
 
@@ -84,7 +84,7 @@ Alasan:
 
 **Petunjuk:** Bagi 12 koin menjadi 3 tumpukan yang sama. Satu tumpukan dipakai.
 
-### a5 [perlu diperiksa guru]
+### a5 · MOTS [perlu diperiksa guru]
 
 > Tiga peti terisi koin: peti A 2/3 penuh, peti B 2/5 penuh, peti C 2/9 penuh. Ukuran peti sama.
 
@@ -103,7 +103,7 @@ Alasan:
 
 **Petunjuk:** Jumlah bagiannya sama, yaitu 2. Bandingkan besar tiap bagian.
 
-### a6 [perlu diperiksa guru]
+### a6 · MOTS [perlu diperiksa guru]
 
 > Panjang jembatan 10 meter. Baru 3/5 bagiannya yang selesai.
 
@@ -122,7 +122,7 @@ Alasan:
 
 **Petunjuk:** Bagi 10 meter menjadi 5 bagian yang sama. Berapa meter satu bagian?
 
-### a7 [perlu diperiksa guru]
+### a7 · MOTS [perlu diperiksa guru]
 
 > Bima makan 1/4 kue kecil. Sita makan 1/4 kue yang jauh lebih besar.
 
@@ -141,7 +141,7 @@ Alasan:
 
 **Petunjuk:** Bayangkan seperempat kue mangkuk dan seperempat kue pengantin.
 
-### a8 [perlu diperiksa guru]
+### a8 · MOTS [perlu diperiksa guru]
 
 > Kamu sudah menjelajahi 0,5 bagian dari peta.
 
@@ -257,7 +257,7 @@ Alasan:
 
 **Petunjuk:** Apa yang diberikan tidur pada tiap kalimat?
 
-### b6 · HOTS [perlu diperiksa guru]
+### b6 · MOTS [perlu diperiksa guru]
 
 > Paus adalah mamalia. Paus bernapas dengan paru-paru. Paus menyusui anaknya. Laut itu luas.
 
@@ -405,7 +405,7 @@ Jawaban:
 Alasan:
 
 - ✔ Kalimat kedua dan ketiga adalah manfaatnya.
-- Air disebut dua kali. *(Jumlah sebutan saja belum cukup.)*
+- Kata "air" disebut berkali-kali. *(Jumlah sebutan saja belum cukup.)*
 
 **Petunjuk:** Untuk apa air ditampung?
 
@@ -417,8 +417,8 @@ Alasan:
 
 Jawaban:
 
-- ✔ Batik sebagai warisan yang hidup
-- Aturan seragam sekolah *(Seragam hanya contoh.)*
+- ✔ Batik adalah warisan yang masih dipakai sampai kini
+- Aturan seragam sekolah *(Teks hanya menyebut batik dipakai di sekolah, bukan aturannya.)*
 - Daerah penghasil kain sutra *(Sutra tidak disebut.)*
 
 Alasan:
@@ -464,7 +464,7 @@ Alasan:
 - ✔ Dua sisi yang disebut digabung menjadi satu pesan.
 - Yang negatif selalu inti. *(Pertentangan harus dilihat seluruhnya.)*
 
-**Petunjuk:** Perhatikan kata namun.
+**Petunjuk:** Perhatikan kata "namun".
 
 ### lt11 · HOTS [perlu diperiksa guru]
 
@@ -481,9 +481,9 @@ Jawaban:
 Alasan:
 
 - ✔ Teks membantah anggapan pada kalimat pertama.
-- Kalimat pertama berisi inti karena awal. *(Kalimat pertama justru dibantah.)*
+- Kalimat pertama pasti inti karena letaknya di awal. *(Kalimat pertama justru dibantah.)*
 
-**Petunjuk:** Perhatikan kata padahal.
+**Petunjuk:** Perhatikan kata "padahal".
 
 ### lt12 · HOTS [perlu diperiksa guru]
 
@@ -499,7 +499,7 @@ Jawaban:
 
 Alasan:
 
-- ✔ Kata karena itu menandai kesimpulan dari dua alasan.
+- ✔ Kata "karena itu" menandai kesimpulan dari dua alasan.
 - Kalimat terpanjang adalah inti. *(Panjang tidak menentukan.)*
 
 **Petunjuk:** Apa yang didukung alasan?
@@ -556,10 +556,10 @@ Jawaban:
 
 Alasan:
 
-- ✔ Kata bukan hanya mengarahkan ke fungsi yang lebih luas.
+- ✔ Kata "bukan hanya" mengarahkan ke fungsi yang lebih luas.
 - Benda lama disebut pertama. *(Yang pertama disebut justru diperluas.)*
 
-**Petunjuk:** Perhatikan kata bukan hanya.
+**Petunjuk:** Perhatikan kata "bukan hanya".
 
 ### lt16 · HOTS [perlu diperiksa guru]
 
@@ -652,7 +652,7 @@ Jawaban:
 Alasan:
 
 - ✔ Semua kegiatan adalah perawatan kebersihan.
-- Kegiatan terakhir disebut menjadi inti. *(Satu kegiatan hanya contoh.)*
+- Kegiatan yang disebut terakhir menjadi inti. *(Satu kegiatan hanya contoh.)*
 
 **Petunjuk:** Apa kesamaan kegiatannya?
 
@@ -708,14 +708,14 @@ Jawaban:
 
 Alasan:
 
-- ✔ Kata namun membawa pandangan penulis dengan dua manfaat.
+- ✔ Kata "namun" membawa pandangan penulis dengan dua manfaat.
 - Anggapan di awal pasti pendapat penulis. *(Penulis membantahnya.)*
 
-**Petunjuk:** Apa yang datang setelah namun?
+**Petunjuk:** Apa yang datang setelah kata "namun"?
 
 ### lt64 · HOTS [perlu diperiksa guru]
 
-> Pak RT mengajak warga menanam sayur di pot. Dalam dua bulan, sebagian dapur warga tidak perlu membeli cabai.
+> Pak RT mengajak warga menanam sayur di pot. Dalam dua bulan, sebagian warga tidak perlu membeli cabai.
 
 **Soal:** Gagasan utama?
 
@@ -896,7 +896,7 @@ Jawaban:
 
 Alasan:
 
-- ✔ Kata menurut saya menunjukkan penilaian pribadi.
+- ✔ Kata "menurut saya" menunjukkan penilaian pribadi.
 - Warna bisa dilihat, jadi fakta. *(Yang dinilai adalah rasanya.)*
 
 **Petunjuk:** Apakah semua orang sama?
@@ -916,7 +916,7 @@ Jawaban:
 Alasan:
 
 - ✔ Dapat diukur dengan termometer.
-- Diucapkan dengan angka pasti fakta selalu. *(Angka perlu diukur juga.)*
+- Kalimat yang memuat angka selalu fakta. *(Angka juga harus bisa diperiksa kebenarannya.)*
 
 **Petunjuk:** Alat apa yang membuktikan?
 
@@ -934,7 +934,7 @@ Jawaban:
 
 Alasan:
 
-- ✔ Kata terbaik sebagai penilaian.
+- ✔ Kata "terbaik" menunjukkan penilaian.
 - Banyak yang menonton berarti fakta. *(Jumlah penonton tidak mengukur mutu.)*
 
 **Petunjuk:** Kata apa yang menilai?
@@ -972,7 +972,7 @@ Jawaban:
 
 Alasan:
 
-- ✔ Kata seharusnya menandai saran.
+- ✔ Kata "seharusnya" menandai saran.
 - Upacara itu ada, jadi semua fakta. *(Yang dinilai anjurannya.)*
 
 **Petunjuk:** Cari kata anjuran.
@@ -992,7 +992,7 @@ Jawaban:
 Alasan:
 
 - ✔ Ukuran bisa dibandingkan dengan data.
-- Kata terbesar selalu opini. *(Terbesar bisa diukur.)*
+- Kata "terbesar" selalu opini. *(Terbesar bisa diukur.)*
 
 **Petunjuk:** Bisakah ditimbang?
 
@@ -1032,7 +1032,7 @@ Alasan:
 - ✔ Terbaik adalah penilaian yang tidak dibuktikan angka pemakaian.
 - Semua kalimat berangka adalah opini. *(Angka bisa dicek.)*
 
-**Petunjuk:** Apakah angka membuktikan terbaik?
+**Petunjuk:** Bagian mana yang tidak bisa dicek dengan menghitung?
 
 ### lt29 · HOTS [perlu diperiksa guru]
 
@@ -1043,7 +1043,7 @@ Alasan:
 Jawaban:
 
 - ✔ Klaim yang belum didukung bukti
-- Fakta karena ada kata pasti *(Kata pasti hanya keyakinan.)*
+- Fakta karena ada kata "pasti" *(Kata "pasti" hanya keyakinan.)*
 - Data hasil hitung *(Tidak ada hitungan tentang senang.)*
 
 Alasan:
@@ -1062,7 +1062,7 @@ Alasan:
 Jawaban:
 
 - ✔ A, karena kandungan bisa diuji
-- B, karena memakai kata dunia *(Kata dunia tidak membuktikan.)*
+- B, karena memakai kata "dunia" *(Kata "dunia" tidak membuktikan.)*
 - Keduanya sama-sama fakta *(Enak bergantung selera.)*
 
 Alasan:
@@ -1091,16 +1091,16 @@ Alasan:
 
 **Petunjuk:** Apa jangkauan klaimnya?
 
-### lt32 · HOTS [perlu diperiksa guru]
+### lt32 · MOTS [perlu diperiksa guru]
 
-> "Harga cabai naik dua kali lipat minggu ini. Pemerintah tidak peduli pada rakyat."
+> "Harga cabai naik dua kali lipat minggu ini. Para penjual tidak peduli pada pembeli."
 
 **Soal:** Mana bagian fakta?
 
 Jawaban:
 
 - ✔ Harga cabai naik dua kali lipat
-- Pemerintah tidak peduli *(Itu penilaian.)*
+- Para penjual tidak peduli *(Itu penilaian.)*
 - Keduanya fakta *(Yang kedua belum dibuktikan.)*
 
 Alasan:
@@ -1110,7 +1110,7 @@ Alasan:
 
 **Petunjuk:** Bagaimana mengeceknya?
 
-### lt33 · HOTS [perlu diperiksa guru]
+### lt33 · MOTS [perlu diperiksa guru]
 
 > Surat pembaca: "Jalan depan sekolah punya 12 lubang. Sungguh memalukan. Perbaikan harus dilakukan minggu ini."
 
@@ -1125,7 +1125,7 @@ Jawaban:
 Alasan:
 
 - ✔ Lubang dapat dihitung.
-- Kalimat dengan kata harus adalah fakta. *(Harus menandai anjuran.)*
+- Kalimat dengan kata "harus" adalah fakta. *(Kata "harus" menandai anjuran.)*
 
 **Petunjuk:** Mana yang bisa dihitung?
 
@@ -1157,17 +1157,17 @@ Alasan:
 Jawaban:
 
 - ✔ Penjualan tidak membuktikan semua orang suka
-- Karena kalimat itu tidak menyebut angka penjualan roti lagi *(Tidak adanya angka bukan satu-satunya masalah.)*
-- Karena roti bisa dihitung *(Itu tentang kalimat pertama.)*
+- Kalimat itu tidak mengulang angka penjualan roti *(Walaupun angkanya diulang, rasa suka semua orang tetap belum terbukti.)*
+- Roti tidak bisa dihitung *(Roti bisa dihitung. Yang belum terbukti adalah rasa suka semua orang.)*
 
 Alasan:
 
-- ✔ 300 pembeli tidak mewakili seluruh kota.
-- Kata semua selalu benar. *(Kata semua perlu bukti kuat.)*
+- ✔ Penjualan 300 roti tidak menunjukkan pendapat seluruh warga kota.
+- Kata "semua" selalu benar. *(Kata "semua" perlu bukti kuat.)*
 
 **Petunjuk:** Siapa yang dihitung?
 
-### lt36 · HOTS [perlu diperiksa guru]
+### lt36 · MOTS [perlu diperiksa guru]
 
 > Andi: "Saya lebih tinggi 3 cm daripada Budi." Budi: "Tapi saya lebih keren."
 
@@ -1257,7 +1257,7 @@ Jawaban:
 
 Alasan:
 
-- ✔ Kata seharusnya menunjukkan anjuran.
+- ✔ Kata "seharusnya" menunjukkan anjuran.
 - Pantai adalah benda nyata. *(Keberadaan pantai tidak membuktikan anjuran.)*
 
 **Petunjuk:** Apa kata anjurannya?
@@ -1300,9 +1300,9 @@ Alasan:
 
 **Petunjuk:** Berapa orang yang diuji?
 
-### lt70 · HOTS [perlu diperiksa guru]
+### lt70 · MOTS [perlu diperiksa guru]
 
-> "Di kantin, 45 porsi nasi habis sebelum pukul 10. Menurut Bu Ida, nasi itu paling enak di kota."
+> "Di kantin, 45 porsi nasi habis sebelum pukul 10. Menurut Bu Ida, penjualnya, nasi itu paling enak di kota."
 
 **Soal:** Pisahkan: mana yang fakta?
 
@@ -1551,20 +1551,20 @@ Alasan:
 
 ### lt45 · MOTS [perlu diperiksa guru]
 
-> Lampu kelas mati di seluruh sekolah.
+> Lampu di semua kelas tiba-tiba mati bersamaan.
 
 **Soal:** Kesimpulan yang paling mungkin?
 
 Jawaban:
 
 - ✔ Listrik sedang padam
-- Satu lampu rusak *(Seluruh sekolah mati.)*
+- Satu lampu rusak *(Lampu di semua kelas mati, bukan hanya satu.)*
 - Semua siswa mematikan lampu *(Tidak ada bukti.)*
 
 Alasan:
 
 - ✔ Banyak lampu mati serentak menunjukkan sumber listrik.
-- Satu lampu rusak memadamkan semua. *(Lampu rusak tidak memengaruhi semua.)*
+- Satu lampu rusak memadamkan semua. *(Lampu di semua kelas mati, bukan hanya satu.)*
 
 **Petunjuk:** Berapa yang mati?
 
@@ -1610,7 +1610,7 @@ Alasan:
 
 > Semua anggota klub memakai pita. Beberapa anak berpita bukan anggota klub. Eko berpita.
 
-**Soal:** Apa yang pasti?
+**Soal:** Pernyataan mana yang tepat?
 
 Jawaban:
 
@@ -1663,7 +1663,7 @@ Alasan:
 
 **Petunjuk:** Siapa yang lewat pagi?
 
-### lt51 · HOTS [perlu diperiksa guru]
+### lt51 · MOTS [perlu diperiksa guru]
 
 > Tiga kotak: merah, biru, hijau. Hadiah tidak di merah. Catatan di biru menyebut kotak ini kosong, dan catatan itu benar.
 
@@ -1715,14 +1715,14 @@ Jawaban:
 
 Alasan:
 
-- ✔ Jika ikut, ia pasti punya kartu.
+- ✔ Jika ikut lomba, ia pasti membawa kartu.
 - Tanpa kartu berarti kartunya hilang. *(Tidak ada keterangan hilang.)*
 
 **Petunjuk:** Bandingkan dengan aturan.
 
 ### lt54 · HOTS [perlu diperiksa guru]
 
-> Rumah Pak Sam selalu gelap pukul 22.00. Malam ini pukul 23.00 lampunya menyala.
+> Setiap malam, lampu rumah Pak Sam selalu padam mulai pukul 22.00 sampai pagi. Malam ini pukul 23.00 lampunya menyala.
 
 **Soal:** Kesimpulan paling tepat?
 
@@ -1739,7 +1739,7 @@ Alasan:
 
 **Petunjuk:** Apa yang bisa dipastikan?
 
-### lt55 · HOTS [perlu diperiksa guru]
+### lt55 · MOTS [perlu diperiksa guru]
 
 > Lima buku dikembalikan ke rak. Rak sejarah bertambah 2, rak sains bertambah 1, sisanya cerita.
 
@@ -1762,7 +1762,7 @@ Alasan:
 
 > Semua burung di kebun itu berbulu. Beberapa burung berwarna biru. Ada hewan biru di kebun.
 
-**Soal:** Apa yang bisa disimpulkan pasti?
+**Soal:** Pernyataan mana yang tepat?
 
 Jawaban:
 
@@ -1798,9 +1798,9 @@ Alasan:
 
 ### lt58 · HOTS [perlu diperiksa guru]
 
-> Di dapur: kompor menyala, panci berisi air mendidih, jendela beruap.
+> Di dapur: kompor menyala, panci berisi air mendidih, jendela berembun.
 
-**Soal:** Mengapa jendela beruap?
+**Soal:** Mengapa jendela berembun?
 
 Jawaban:
 
@@ -2112,7 +2112,7 @@ Jawaban:
 
 - ✔ 15 km
 - 9,5 km *(Skala dikalikan, bukan ditambahkan.)*
-- 3,75 km *(Ini jarak sebenarnya dibagi, terbalik.)*
+- 3,75 km *(3,75 adalah 7,5 dibagi 2. Tiap cm mewakili 2 km, jadi harus dikalikan.)*
 
 Alasan:
 
@@ -2168,7 +2168,7 @@ Alasan:
 Jawaban:
 
 - ✔ 12 menit
-- 10 menit *(4 tambah 6 bukan waktu pertemuan kelipatan.)*
+- 10 menit *(10 bukan kelipatan 4 dan bukan kelipatan 6.)*
 - 24 menit *(24 kelipatan bersama, tetapi bukan yang pertama.)*
 
 Alasan:
@@ -2180,7 +2180,7 @@ Alasan:
 
 ### mt09 · MOTS [perlu diperiksa guru]
 
-> Sita punya 24 permen cokelat dan 36 permen susu. Ia ingin membungkusnya sama rata tanpa sisa.
+> Sita punya 24 permen cokelat dan 36 permen susu. Ia ingin membuat bungkusan yang isinya sama, masing-masing berisi kedua jenis permen, tanpa sisa.
 
 **Soal:** Berapa bungkus terbanyak?
 
@@ -2235,7 +2235,7 @@ Alasan:
 
 **Petunjuk:** Hitung bertahap.
 
-### mt12 · HOTS [perlu diperiksa guru]
+### mt12 · MOTS [perlu diperiksa guru]
 
 > Resep kue untuk 8 orang memakai 2 kg tepung. Tersedia 5 kg tepung.
 
@@ -2345,7 +2345,7 @@ Jawaban:
 Alasan:
 
 - ✔ Kantong 24, dan 72 : 24 = 3.
-- Tiap kantong berisi 72 dibagi 48. *(Yang dibagi adalah jumlah kantong terbanyak.)*
+- Tiap kantong berisi 72 dibagi 48. *(Pembaginya adalah jumlah kantong terbanyak, bukan jumlah apel.)*
 
 **Petunjuk:** Cari jumlah kantong dulu.
 
@@ -2465,7 +2465,7 @@ Alasan:
 
 **Petunjuk:** Berapa sisa sudut selain puncak?
 
-### u6 · MOTS [perlu diperiksa guru]
+### u6 · HOTS [perlu diperiksa guru]
 
 > Kebun A berukuran 6 m × 2 m. Kebun B berukuran 4 m × 4 m.
 
@@ -2499,7 +2499,7 @@ Jawaban:
 Alasan:
 
 - ✔ Keliling 70 m dikurangi pintu 4 m.
-- Luas 300 m dikali harga. *(Pagar berada di tepi, bukan menutupi seluruh halaman.)*
+- Luas 300 m² dikali harga. *(Pagar berada di tepi, bukan menutupi seluruh halaman.)*
 
 **Petunjuk:** Pagar mengikuti tepi. Lalu apa yang tidak dipagari?
 
@@ -2574,8 +2574,8 @@ Jawaban:
 
 Alasan:
 
-- ✔ Rusuk dikali tiga kali.
-- Volume adalah rusuk dikali tiga. *(Itu bukan perkalian berulang.)*
+- ✔ Rusuk × rusuk × rusuk, yaitu 4 × 4 × 4.
+- Rusuk × 3, yaitu 4 × 3. *(Itu menjumlahkan tiga rusuk, hasilnya 12. Volume memakai perkalian panjang, lebar, dan tinggi.)*
 
 **Petunjuk:** Alas lalu tinggi.
 
@@ -2645,7 +2645,7 @@ Alasan:
 Jawaban:
 
 - ✔ 40 m²
-- 26 m *(26 bukan luas.)*
+- 26 m *(26 adalah 2 × (8 + 5). Itu bukan luas.)*
 - 20 m² *(Tidak perlu dibagi dua.)*
 
 Alasan:
@@ -2676,7 +2676,7 @@ Alasan:
 
 ### mt28 · HOTS [perlu diperiksa guru]
 
-> Halaman persegi 12 m sisinya. Di tengah ada kolam persegi 4 m.
+> Halaman berbentuk persegi dengan sisi 12 m. Di tengahnya ada kolam persegi dengan sisi 4 m. Bagian lainnya ditanami rumput.
 
 **Soal:** Berapa luas yang ditanami rumput?
 
@@ -2731,7 +2731,7 @@ Alasan:
 
 **Petunjuk:** Ubah ke liter.
 
-### mt31 · MOTS [perlu diperiksa guru]
+### mt31 · HOTS [perlu diperiksa guru]
 
 > Persegi panjang panjangnya diperbesar dua kali, lebarnya tetap.
 
@@ -2771,19 +2771,19 @@ Alasan:
 
 ### mt33 · HOTS [perlu diperiksa guru]
 
-> Tiga sudut di satu garis lurus: 40°, x, dan 2x.
+> Tiga sudut di satu garis lurus: 30°, x, dan 2x.
 
 **Soal:** Berapa nilai x?
 
 Jawaban:
 
-- ✔ 46,7°
-- 70° *(70° adalah 140 dibagi 2, bukan 3.)*
-- 40° *(Coba jumlahkan: 40+40+80 bukan 180.)*
+- ✔ 50°
+- 75° *(75° adalah 150 dibagi 2, bukan 3.)*
+- 30° *(Coba jumlahkan: 30 + 30 + 60 bukan 180.)*
 
 Alasan:
 
-- ✔ 3x = 140°, jadi x = 140/3.
+- ✔ 3x = 150°, jadi x = 150 : 3.
 - Sudut garis lurus 360°. *(Garis lurus 180°.)*
 
 **Petunjuk:** Berapa jumlah sudut garis lurus?
@@ -2864,7 +2864,7 @@ Alasan:
 - ✔ Perjalanan 1 jam 30 menit, ditambah berhenti 15 menit.
 - 18 − 12 = 6, jadi perjalanannya 1 jam lebih 6 menit. *(Sisa 6 km perlu setengah jam, bukan 6 menit.)*
 
-**Petunjuk:** Cari lama bersepeda dulu.
+**Petunjuk:** Cari lama perjalanannya dulu, tanpa waktu berhenti.
 
 ### k8 · HOTS [perlu diperiksa guru]
 
@@ -2976,7 +2976,7 @@ Jawaban:
 Alasan:
 
 - ✔ 1 jam untuk 5 km, lalu 10 km selama 1 jam.
-- Rata-rata 5 dan 10 adalah 7,5, jadi 15 : 7,5. *(Kedua laju ditempuh dengan jarak berbeda, jadi tidak boleh dirata-rata begitu.)*
+- Seluruh 15 km dibagi laju tercepat, 10 km/jam. *(Itu menghasilkan 1,5 jam. Pada jam pertama lajunya hanya 5 km/jam.)*
 
 **Petunjuk:** Hitung tiap bagian perjalanan sendiri.
 
@@ -2995,7 +2995,7 @@ Jawaban:
 Alasan:
 
 - ✔ Jarak = kecepatan × waktu.
-- Jarak = kecepatan : waktu. *(Itu rumus waktu kalau dibalik.)*
+- Jarak = kecepatan : waktu. *(Dalam 2 jam jaraknya harus lebih jauh daripada 1 jam, jadi bukan dibagi.)*
 
 **Petunjuk:** Tiap jam 60 km.
 
@@ -3103,7 +3103,7 @@ Alasan:
 Jawaban:
 
 - ✔ 5 m/detik
-- 8 m/detik *(200 : 40 = 5.)*
+- 8 m/detik *(Periksa: 8 × 40 = 320, bukan 200.)*
 - 240 m/detik *(Tidak dijumlahkan.)*
 
 Alasan:
@@ -3210,7 +3210,7 @@ Alasan:
 
 ### mt48 · HOTS [perlu diperiksa guru]
 
-> Dua kota berjarak 240 km. Bus A 50 km/jam dan bus B 70 km/jam berangkat saling mendekat.
+> Dua kota berjarak 240 km. Bus A 50 km/jam dan bus B 70 km/jam berangkat bersamaan dan saling mendekat.
 
 **Soal:** Setelah berapa jam bertemu?
 
@@ -3256,7 +3256,7 @@ Jawaban:
 
 - ✔ 18 km/jam
 - 8 km/jam *(Waktu lebih singkat, jadi harus lebih cepat.)*
-- 22 km/jam *(Selisih menit tidak ditambahkan ke km/jam.)*
+- 17 km/jam *(Selisih 5 menit tidak ditambahkan ke km/jam.)*
 
 Alasan:
 
@@ -3269,7 +3269,7 @@ Alasan:
 
 > Seekor siput naik 3 m di siang hari dan turun 1 m di malam hari pada tiang 7 m.
 
-**Soal:** Pada hari ke berapa ia mencapai puncak?
+**Soal:** Pada hari keberapa ia mencapai puncak?
 
 Jawaban:
 
@@ -3294,7 +3294,7 @@ Jawaban:
 
 - ✔ 08.40
 - 08.35 *(08.35 itu waktu benar.)*
-- 08.30 *(Selisih 5 menit dihitung sekali.)*
+- 08.30 *(Arloji cepat menunjukkan waktu lebih besar, jadi 5 menit ditambahkan, bukan dikurangkan.)*
 
 Alasan:
 
@@ -3535,7 +3535,7 @@ Alasan:
 
 ### mt59 · MOTS [perlu diperiksa guru]
 
-> Deret 5, 10, 15, 20, ...
+> Barisan bilangan 5, 10, 15, 20, ...
 
 **Soal:** Suku ke-10 adalah?
 
@@ -3649,7 +3649,7 @@ Alasan:
 
 ### mt65 · HOTS [perlu diperiksa guru]
 
-> Deret: 2, 6, 12, 20, ...
+> Barisan bilangan: 2, 6, 12, 20, ...
 
 **Soal:** Suku ke-6 adalah?
 
@@ -3752,7 +3752,7 @@ Jawaban:
 
 - ✔ 10 tahun
 - 12 tahun *(Hitung: 5r + 12 = 62.)*
-- 8 tahun *(Jumlah tambahan 12, bukan 6.)*
+- 8 tahun *(Periksa: 8 + 32 = 40, lalu ditambah 12 menjadi 52, bukan 62.)*
 
 Alasan:
 
@@ -3949,7 +3949,7 @@ Jawaban:
 Alasan:
 
 - ✔ Insang mengambil oksigen yang terlarut di air.
-- Ikan tidak memerlukan oksigen. *(Semua hewan hidup memerlukan oksigen.)*
+- Ikan tidak memerlukan oksigen. *(Ikan juga memerlukan oksigen untuk menghasilkan tenaga.)*
 
 **Petunjuk:** Dari mana ikan mendapat oksigen?
 
@@ -3993,22 +3993,22 @@ Alasan:
 
 ### ip04 · MOTS [perlu diperiksa guru]
 
-> Seekor bunglon mengubah warna kulitnya mengikuti lingkungan.
+> Belalang daun memiliki tubuh yang bentuk dan warnanya mirip daun tempat ia hinggap.
 
 **Soal:** Apa gunanya?
 
 Jawaban:
 
 - ✔ Menyamarkan diri
-- Bernapas lebih cepat *(Warna kulit tidak membantu bernapas.)*
+- Bernapas lebih cepat *(Bentuk dan warna tubuh tidak membantu bernapas.)*
 - Mencerna makanan *(Pencernaan terjadi di dalam tubuh.)*
 
 Alasan:
 
-- ✔ Pemangsa dan mangsa sulit melihatnya.
-- Bunglon ingin terlihat jelas. *(Justru warna yang mirip membuatnya sulit terlihat.)*
+- ✔ Pemangsa sulit membedakannya dari daun.
+- Belalang itu ingin terlihat jelas. *(Justru tubuh yang mirip daun membuatnya sulit terlihat.)*
 
-**Petunjuk:** Apa yang terjadi jika warnanya sama dengan daun?
+**Petunjuk:** Apa yang terjadi jika tubuhnya tampak sama dengan daun?
 
 ### ip05 · MOTS [perlu diperiksa guru]
 
@@ -4038,7 +4038,7 @@ Alasan:
 Jawaban:
 
 - ✔ Oksigen dan zat makanan
-- Hanya udara kotor *(Udara kotor dibawa dari otot ke paru-paru.)*
+- Hanya karbon dioksida *(Karbon dioksida justru dibawa darah dari otot ke paru-paru.)*
 - Tulang *(Tulang tidak mengalir dalam darah.)*
 
 Alasan:
@@ -4259,7 +4259,7 @@ Alasan:
 
 ### ip18 · HOTS [perlu diperiksa guru]
 
-> Dua daun dari satu tanaman ditutup: daun A dibungkus kertas hitam, daun B dibiarkan. Setelah diuji, hanya daun B yang mengandung tepung.
+> Dua daun dari satu tanaman dibandingkan. Daun A dibungkus kertas hitam, daun B dibiarkan terbuka. Setelah beberapa hari, hanya daun B yang mengandung tepung.
 
 **Soal:** Apa yang dibuktikan?
 
@@ -4639,7 +4639,7 @@ Alasan:
 
 **Petunjuk:** Sifat apa yang hanya dimiliki besi?
 
-### ip31 · HOTS [perlu diperiksa guru]
+### ip31 · MOTS [perlu diperiksa guru]
 
 > Satu sendok logam dan satu sendok kayu diletakkan di sup panas selama lima menit.
 
@@ -4686,7 +4686,7 @@ Alasan:
 Jawaban:
 
 - ✔ Udara mendingin, uap air melepas kalor, lalu mengembun di rumput.
-- Rumput mengeluarkan air hujan hari sebelumnya yang disimpan di dalam daunnya. *(Tidak ada hujan semalam.)*
+- Rumput mengeluarkan air hujan hari sebelumnya yang disimpan di dalam daunnya. *(Daun tidak menyimpan air hujan lalu mengeluarkannya sebagai embun. Cari sumber air di udara.)*
 - Es mencair dari dalam tanah. *(Tidak ada es yang disebutkan.)*
 
 Alasan:
@@ -4793,7 +4793,7 @@ Alasan:
 
 **Petunjuk:** Apa bahan tiap benda?
 
-### g4 · HOTS [perlu diperiksa guru]
+### g4 · MOTS [perlu diperiksa guru]
 
 > Untuk menaikkan drum ke bak truk, pekerja memakai papan miring. Ada papan 2 m dan papan 4 m.
 
@@ -4850,9 +4850,9 @@ Alasan:
 
 **Petunjuk:** Bagaimana rasanya permukaan berminyak?
 
-### t2 · HOTS [perlu diperiksa guru]
+### t2 · MOTS [perlu diperiksa guru]
 
-> Dara menjatuhkan mobil mainan dari bidang miring dengan lantai berbeda: kayu, kain, dan pasir. Ia mengukur jarak luncurnya.
+> Dara meluncurkan mobil mainan dari bidang miring ke lantai yang berbeda: kayu, kain, dan pasir. Ia mengukur jarak luncurnya di lantai.
 
 **Soal:** Apa yang sengaja diubah Dara?
 
@@ -4947,19 +4947,19 @@ Alasan:
 
 ### ip40 · MOTS [perlu diperiksa guru]
 
-> Ban sepeda diberi alur.
+> Ban sepeda diberi alur agar aman di jalan basah.
 
-**Soal:** Mengapa?
+**Soal:** Bagaimana alur membuat ban lebih aman?
 
 Jawaban:
 
-- ✔ Memperbesar gesekan agar tidak selip
+- ✔ Memperbesar gesekan sehingga ban tidak mudah selip
 - Memperkecil gesekan *(Gesekan kecil membuat mudah tergelincir.)*
-- Agar sepeda lebih ringan *(Alur tidak bertujuan mengurangi berat.)*
+- Membuat sepeda lebih ringan *(Alur tidak bertujuan mengurangi berat.)*
 
 Alasan:
 
-- ✔ Alur membantu ban mencengkeram jalan.
+- ✔ Alur mengalirkan air keluar sehingga ban tetap mencengkeram jalan.
 - Alur membuat ban bisa terbang. *(Sepeda tetap menempel di jalan.)*
 
 **Petunjuk:** Apa yang terjadi di jalan basah jika ban licin?
@@ -5112,13 +5112,13 @@ Jawaban:
 Alasan:
 
 - ✔ Hanya satu hal yang diubah agar akibatnya jelas.
-- Jumlah klip harus selalu sama dari awal sampai akhir. *(Jumlah klip tertarik adalah yang diukur.)*
+- Jumlah klip yang tertarik harus sama pada setiap jarak. *(Jumlah klip yang tertarik justru hasil yang diukur, jadi boleh berbeda.)*
 
 **Petunjuk:** Apa yang diubah dan diukur?
 
 ### ip49 · HOTS [perlu diperiksa guru]
 
-> Seorang tukang memindahkan batu besar memakai linggis dengan batu kecil sebagai tumpuan. Linggisnya terlalu berat digunakan.
+> Seorang tukang memindahkan batu besar memakai linggis dengan batu kecil sebagai tumpuan. Batu itu masih terasa terlalu berat untuk diungkit.
 
 **Soal:** Dua perubahan mana yang membantu?
 
@@ -5133,7 +5133,7 @@ Alasan:
 - ✔ Lengan kuasa yang panjang membuat gaya yang diperlukan lebih kecil.
 - Linggis panjang membuat batu lebih ringan. *(Berat batu tetap.)*
 
-**Petunjuk:** Panjangkan lengan di sisi tangan.
+**Petunjuk:** Bagaimana cara membuat jarak tangan ke tumpuan lebih jauh daripada jarak batu ke tumpuan?
 
 ### ip50 · HOTS [perlu diperiksa guru]
 
@@ -5173,7 +5173,7 @@ Alasan:
 
 **Petunjuk:** Apa bedanya A dan B?
 
-### ip52 · HOTS [perlu diperiksa guru]
+### ip52 · MOTS [perlu diperiksa guru]
 
 > Lantai kamar mandi basah membuat orang mudah terpeleset.
 
@@ -5251,9 +5251,9 @@ Alasan:
 
 **Petunjuk:** Ada berapa jalan untuk arus?
 
-### y3 · HOTS [perlu diperiksa guru]
+### y3 · MOTS [perlu diperiksa guru]
 
-> Sebuah lampu tidak menyala. Baterainya baru dan lampunya baik, tetapi salah satu kabel diikat dengan tali plastik ke kutub baterai.
+> Sebuah lampu tidak menyala. Baterainya baru dan lampunya baik, tetapi ada potongan plastik yang terselip di antara ujung kabel dan kutub baterai.
 
 **Soal:** Apa penyebabnya?
 
@@ -5266,7 +5266,7 @@ Jawaban:
 Alasan:
 
 - ✔ Rangkaian tidak tertutup karena ada bahan isolator.
-- Tali membuat arus berjalan terlalu cepat. *(Isolator menghalangi arus, bukan mempercepatnya.)*
+- Plastik membuat arus berjalan terlalu cepat. *(Isolator menghalangi arus, bukan mempercepatnya.)*
 
 **Petunjuk:** Bahan apa yang memisahkan kabel dan baterai?
 
@@ -5386,7 +5386,7 @@ Alasan:
 
 ### ip57 · MOTS [perlu diperiksa guru]
 
-> Saklar lampu dimatikan.
+> Sakelar lampu dimatikan.
 
 **Soal:** Apa yang terjadi pada rangkaian?
 
@@ -5394,14 +5394,14 @@ Jawaban:
 
 - ✔ Terbuka sehingga arus berhenti
 - Tertutup sehingga arus mengalir *(Lampu akan menyala jika tertutup.)*
-- Baterai hilang *(Saklar tidak menghilangkan sumber.)*
+- Baterai hilang *(Sakelar tidak menghilangkan sumber.)*
 
 Alasan:
 
 - ✔ Jalan arus diputus.
-- Saklar menyimpan arus. *(Saklar hanya menyambung atau memutus.)*
+- Sakelar menyimpan arus. *(Sakelar hanya menyambung atau memutus.)*
 
-**Petunjuk:** Apa fungsi saklar?
+**Petunjuk:** Apa fungsi sakelar?
 
 ### ip58 · MOTS [perlu diperiksa guru]
 
@@ -5508,7 +5508,7 @@ Jawaban:
 
 - ✔ Matahari, bulan, bumi segaris; bulan menghalangi cahaya ke bumi.
 - Matahari, bumi, bulan segaris; bumi menghalangi cahaya matahari ke bulan. *(Susunan itu menghasilkan gerhana bulan.)*
-- Bulan, matahari, bumi; matahari menghalangi bulan. *(Bulan tidak pernah berada di seberang matahari dari bumi dalam susunan itu.)*
+- Bulan, matahari, bumi; matahari menghalangi bulan. *(Bulan mengelilingi bumi, jadi bulan tidak pernah berada di balik matahari.)*
 
 Alasan:
 
@@ -5519,7 +5519,7 @@ Alasan:
 
 ### ip64 · HOTS [perlu diperiksa guru]
 
-> Tiga lampu identik: rangkaian A seri, rangkaian B paralel, baterai sama.
+> Rangkaian A berisi tiga lampu yang disusun seri. Rangkaian B berisi tiga lampu yang disusun paralel. Semua lampu dan baterainya sama.
 
 **Soal:** Rangkaian mana yang lampunya lebih terang?
 
@@ -5564,7 +5564,7 @@ Alasan:
 Jawaban:
 
 - ✔ Energi yang sama tersebar di area lebih luas saat sinar miring.
-- B jauh lebih dekat ke es sehingga sinar matahari tidak bisa memanaskannya. *(Selisih jarak itu sangat kecil.)*
+- B jauh lebih dekat ke es sehingga sinar matahari tidak bisa memanaskannya. *(Es bukan penghalang sinar. Perhatikan arah datang sinarnya: tegak atau miring?)*
 - Matahari hanya menyinari A. *(B tetap mendapat sinar, walau miring.)*
 
 Alasan:
@@ -5595,15 +5595,15 @@ Alasan:
 
 ### ip68 · HOTS [perlu diperiksa guru]
 
-> Lampu di kamar tetap mati. Senter dari baterai yang sama menyala saat baterainya dipindah. Lampu kamar baru.
+> Lampu baterai di kamar Rudi tidak menyala. Baterainya dipindahkan ke senter, dan senter itu menyala. Lampunya dipasang di rangkaian lain, dan lampu itu juga menyala.
 
 **Soal:** Langkah pemeriksaan mana yang paling masuk akal berikutnya?
 
 Jawaban:
 
-- ✔ Periksa kabel dan saklar, karena sumber baterai dan lampu sudah dicek.
-- Ganti baterai senter dan baterai cadangan sekali lagi sampai lampu menyala. *(Baterai terbukti berfungsi.)*
-- Ganti lampu berkali-kali. *(Lampu baru sudah dipasang.)*
+- ✔ Periksa kabel dan sakelar, karena baterai dan lampunya terbukti baik.
+- Ganti baterainya berulang kali sampai lampu menyala. *(Baterai terbukti berfungsi di senter.)*
+- Ganti lampunya berkali-kali. *(Lampu terbukti menyala di rangkaian lain.)*
 
 Alasan:
 
@@ -5648,9 +5648,9 @@ Alasan:
 - ✔ Selatan menerima sinar lebih miring saat utara condong.
 - Jarak bumi ke matahari satu-satunya penyebab musim. *(Kemiringan poros adalah penyebab utamanya.)*
 
-**Petunjuk:** Jika utara mendekat, selatan bagaimana?
+**Petunjuk:** Jika belahan utara condong ke matahari, ke mana arah condong belahan selatan?
 
-### ip71 · HOTS [perlu diperiksa guru]
+### ip71 · MOTS [perlu diperiksa guru]
 
 > Alat A menghasilkan cahaya dan panas, alat B mengubah listrik menjadi gerak.
 
