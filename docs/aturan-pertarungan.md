@@ -61,8 +61,8 @@ Setiap petunjuk mengurangi kekuatan jurus 20%, dan jawaban dengan petunjuk tidak
 
 ## Pengulangan dan lencana
 
-- Tiap materi punya antrean soal yang ikut tersimpan. Satu soal tidak muncul lagi sebelum semua soal materi itu keluar.
-- Soal yang salah masuk ke akhir antrean, jadi baru muncul lagi sesudah semua soal lain.
+- Soal diambil acak dari semua soal materi, termasuk soal panjang Perpustakaan. Segel dan Penjaga tidak lagi punya soal tetap.
+- Soal yang sudah keluar, benar atau salah, baru masuk undian lagi setelah semua soal materi itu habis.
 - Kelemahan monster biasa dan soal gerbang mengikuti materi yang belum 5/5 dan paling jarang muncul.
 - Lencana: tiga soal berbeda dari satu kompetensi dijawab benar beserta alasannya, tanpa petunjuk, dalam dua sesi berbeda. Hanya percobaan pertama tiap sesi yang dihitung.
 - Sesi baru dimulai jika permainan dibuka lagi setelah berhenti 30 menit.

@@ -63,15 +63,16 @@ await keBos(); await p.waitForSelector('.jurus', { timeout: 15000 });
 cek(await p.locator('.jurus button', { hasText: 'Pisah Fakta' }).isDisabled() && await p.locator('.jurus button:not(:disabled)').count() === 2, 'jurus yang baru dipakai terkunci');
 
 // Soal tidak berulang sampai satu materi habis, juga setelah game ditutup.
-const ambil = n => p.evaluate(n => Array.from({ length: n }, () => { const s = window.NN.soalBerikut('V2'); window.NN.selesaiSoal(s, true); return s.id; }), n);
+const ambil = n => p.evaluate(n => Array.from({ length: n }, () => { const s = window.NN.soalBerikut('V2'); window.NN.selesaiSoal(s); return s.id; }), n);
 const total = await p.evaluate(() => window.NN.SEMUA.filter(s => s.komp === 'V2').length);
-await p.evaluate(() => { window.NN.S.antre = {}; window.NN.S.laga = null; });
+await p.evaluate(() => { window.NN.S.sudah = {}; window.NN.S.giliran = {}; window.NN.S.laga = null; });
 const awal = await ambil(Math.floor(total / 2));
 await p.waitForTimeout(5500); await p.reload(); await p.click('#main'); await p.waitForTimeout(500);
 const sisa = await ambil(total - awal.length);
 cek(new Set([...awal, ...sisa]).size === total, `${total} soal satu materi keluar tanpa berulang, juga setelah ditutup`);
-const ulang = await p.evaluate(() => { const N = window.NN, s = N.soalBerikut('V1'); N.selesaiSoal(s, false); const urut = []; const n = N.SEMUA.filter(x => x.komp === 'V1').length; for (let i = 0; i < n; i++) { const q = N.soalBerikut('V1'); urut.push(q.id === s.id); N.selesaiSoal(q, true); } return urut.indexOf(true); });
-cek(ulang >= 20, 'soal yang salah baru muncul lagi sesudah semua soal lain');
+// Semua dijawab salah pun tidak boleh berputar di soal yang itu-itu saja.
+const putaranSalah = await p.evaluate(() => { const N = window.NN, n = N.SEMUA.filter(x => x.komp === 'V1').length, urut = []; for (let i = 0; i < n * 2; i++) { const q = N.soalBerikut('V1'); urut.push(q.id); N.selesaiSoal(q); } return { n, a: new Set(urut.slice(0, n)).size, b: new Set(urut.slice(n)).size, sambung: urut[n - 1] !== urut[n] }; });
+cek(putaranSalah.a === putaranSalah.n && putaranSalah.b === putaranSalah.n && putaranSalah.sambung, 'soal salah tidak berulang sebelum semua soal materi keluar');
 cek(await p.evaluate(() => { const N = window.NN; N.S.jurusLalu = null; N.S.belajar = { V1: { benar: 5 }, V2: { benar: 5 }, E1: { benar: 5 } }; N.S.bukti = {}; return N.materiBerikut('kata'); }) === 'E2', 'materi yang belum 5/5 didahulukan');
 // Semua pintu gedung terbuka sejak awal.
 cek(await p.evaluate(() => { const N = window.NN; N.masuk('hutan'); N.S.menang = 0;
