@@ -1,63 +1,48 @@
 # Aturan Pertarungan: Negeri Nalar
 
-## Alur Giliran
+## Yang berubah dari aturan awal
 
-Setiap giliran, pemain memilih dua hal:
+- Pemain tidak lagi wajib menjawab soal tiap giliran. **Tebas** adalah serangan tanpa soal.
+- Alasan ditanyakan hanya setelah jawaban benar, dengan dua pilihan.
+- **Fokus** diganti HP, dan **Nalar** menjadi pengisi jurus Hantaman.
+- "Sorot bukti" dihapus. Petunjuk tinggal satu tingkat pada soal jurus (soal misi dan Penjaga tetap tiga).
 
-1. **Jawaban**
-2. **Alasan** yang mendukung jawaban tersebut
+## Giliran
 
-## Hasil Setiap Giliran
+Pilih satu: **Tebas**, **jurus**, **Tangkis** (level 2), **Hantaman** (level 3), **Ramuan**, atau **Kabur**.
 
-| Jawaban | Alasan | Hasil |
-|---|---|---|
-| Benar | Benar | **Serangan kuat.** Catat kompetensi sebagai dikuasai. |
-| Benar | Salah | **Serangan lemah.** Tampilkan umpan balik tentang alasan yang tepat. |
-| Salah | (apa pun) | **Penjaga menyerang.** Tampilkan umpan balik tentang langkah yang keliru. |
+| Pilihan | Hasil |
+|---|---|
+| Tebas | Ketuk saat penanda di zona: sempurna 1,9× Attack, kena 1,2×, meleset 0,7× |
+| Jurus, jawaban salah | Tidak ada serangan. Umpan balik muncul, musuh membalas |
+| Jurus, jawaban benar, alasan belum | Serangan 3× Attack jika cocok dengan kelemahan (1,5× jika tidak), musuh membalas |
+| Jurus, jawaban dan alasan benar | Serangan yang sama ditambah kombo 1× Attack, dan musuh tidak membalas |
 
-Pemain yang menebak jawaban benar dengan alasan salah tidak dianggap menguasai kompetensi tersebut.
+Saat musuh menyerang, pemain mengetuk **Tahan**: sempurna menggagalkan serangan, kena mengurangi separuhnya.
 
-## Sumber Daya
+Setiap petunjuk mengurangi kekuatan jurus 20%, dan jawaban dengan petunjuk tidak dihitung sebagai bukti penguasaan.
 
-- **Fokus:** nyawa pemain. Jika habis, tidak ada *game over*. Pemain kembali ke titik simpan dengan satu petunjuk tambahan.
-- **Nalar:** energi untuk kemampuan khusus. Bertambah dari jawaban benar yang beruntun, dan berkurang ketika digunakan.
-- **Petunjuk:** tiga tingkat, diberikan sesuai permintaan pemain.
-  1. Arah umum (apa yang perlu diperhatikan)
-  2. Langkah pertama
-  3. Contoh serupa yang sudah diselesaikan
+## Angka
 
-Setiap petunjuk mengurangi bonus pada giliran tersebut, tetapi tidak menghentikan progres.
+- HP 30, bertambah 6 per level. Attack 5, bertambah 2 per level.
+- Menyergap (menebas monster di peta) memotong 25% HP musuh.
+- Penjaga Kutipan hanya menerima 25% kerusakan dari Tebas.
+- Segel: salah menjawab mengurangi 4 HP (tidak sampai 0) dan segel tetap tertutup.
+- Ramuan memulihkan 20 HP, harga 8 koin. Pedang 30 koin (+3 Attack). Perisai 25 koin (serangan musuh −2).
+- HP habis: Dara kembali ke api unggun dengan HP penuh. Level dan barang tetap.
 
-## Umpan Balik
+## Umpan balik
 
-- Setelah jawaban salah, tampilkan langkah penalaran yang seharusnya dipakai, dan tunjukkan di titik mana jalan pemain berbeda.
-- Setelah jawaban benar dengan alasan lemah, jelaskan mengapa alasan tersebut kurang tepat.
-- Jangan hanya menampilkan "jawaban benar" tanpa penjelasan.
+- Jawaban salah selalu disertai penjelasan langkah yang keliru.
+- Alasan yang lemah dijelaskan, lalu ditunjukkan alasan yang lebih kuat.
 
-## Pengulangan
+## Pengulangan dan lencana
 
-- Soal yang sering salah masuk ke "Ingatan Kabut", yaitu pertanyaan singkat di awal sesi berikutnya.
-- Soal yang sama tidak boleh muncul dua kali berturut-turut di pertarungan yang sama.
+- Soal yang salah tidak muncul dua kali berturut-turut, dan didahulukan di sesi berikutnya.
+- Lencana: tiga soal berbeda dari satu kompetensi dijawab benar beserta alasannya, tanpa petunjuk, dalam dua sesi berbeda. Hanya percobaan pertama tiap sesi yang dihitung.
+- Sesi baru dimulai jika permainan dibuka lagi setelah berhenti 30 menit.
 
-## Kemajuan Kompetensi
+## Catatan desain
 
-- Satu kompetensi dianggap dikuasai jika pemain menjawab benar dengan alasan benar pada tiga soal berbeda dari kompetensi tersebut, dalam dua sesi yang berbeda.
-- Lencana diberikan setelah kompetensi dikuasai. Lencana tidak bisa dibeli.
-
-## Catatan Desain
-
-- Semua kunci jawaban dan alasan harus diverifikasi sebelum digunakan (lihat `qa/` jika sudah dibuat).
-- Pilihan alasan yang salah harus berasal dari kesalahan umum, bukan dibuat asal, agar pemain belajar mengenali pola keliru.
-
-## Penerapan di Prototipe
-
-Dokumen ini belum menetapkan angka dan beberapa batasan. Prototipe memakai pilihan berikut, yang bisa diubah setelah uji coba:
-
-- Fokus pemain 3. Kabut Penjaga 12. Serangan kuat bernilai 5, dikurangi 1 per petunjuk. Serangan lemah bernilai 1.
-- Nalar bertambah 1 mulai jawaban benar kedua yang beruntun, paling banyak 5. Kemampuan "Sorot bukti" memakai 2 Nalar untuk menandai bagian penting teks.
-- Jika Fokus habis, Fokus pulih dan pemain mendapat satu petunjuk gratis. Dalam pertarungan, kabut Penjaga juga pulih.
-- Serangan kuat dicatat sebagai satu **bukti**, bukan langsung "dikuasai". Lencana mengikuti syarat di "Kemajuan Kompetensi".
-- Hanya percobaan pertama suatu soal di tiap sesi yang dihitung sebagai bukti, supaya mengulang setelah membaca umpan balik tidak dianggap menguasai.
-- Sesi baru dimulai setelah pemain memilih "Selesai untuk hari ini" atau berhenti selama 30 menit.
-- Satu kali salah atau beralasan lemah sudah memasukkan soal ke Ingatan Kabut. Paling banyak dua soal muncul di awal sesi, tanpa mengurangi Fokus.
-- Misi yang salah boleh langsung dicoba lagi dari peta. Larangan soal berulang berlaku dalam pertarungan Penjaga.
+- Semua kunci jawaban dan alasan harus diverifikasi sebelum digunakan (lihat `qa/`).
+- Pilihan yang salah harus berasal dari kesalahan umum.

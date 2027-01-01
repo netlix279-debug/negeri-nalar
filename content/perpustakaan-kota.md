@@ -4,6 +4,8 @@
 **Penjaga wilayah:** Penjaga Kutipan
 **Status:** Draf. Kunci sudah diperiksa ulang oleh Claude (lihat `qa/verifikasi-perpustakaan-kota.md`), tetapi belum diperiksa guru.
 
+Di dalam permainan, tiga misi menjadi soal pembuka segel dan soal Penjaga menjadi jurus melawan Penjaga Kutipan. Alasan hanya ditanyakan setelah jawaban benar (dua pilihan: kunci dan satu pengecoh).
+
 Teks dalam kurung di belakang pilihan yang salah adalah umpan balik yang dilihat pemain. Urutan pilihan diacak di dalam permainan. Isi dokumen ini sama dengan data soal di `prototipe/index.html`. Jika salah satu diubah, ubah juga yang lain, lalu jalankan `node qa/periksa.mjs`.
 
 ---

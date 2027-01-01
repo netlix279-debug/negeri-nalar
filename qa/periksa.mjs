@@ -45,10 +45,25 @@ const [lalu, ini] = soal.find(s => s.id === 'p6').teks.split('Minggu ini').map(t
 cek(Object.keys(lalu).filter(k => ini[k] > lalu[k]).join() === 'sains' && ini.cerita === lalu.cerita && ini.sejarah === lalu.sejarah, 'p6: hanya sains yang boleh naik');
 cek(ini.cerita > ini.sains, 'p6: sains tidak boleh terbanyak');
 
+// Soal jurus: struktur dan kecocokan dengan content/soal-jurus.md.
+const singkat = JSON.parse(html.match(/id="soal-singkat">([\s\S]*?)<\/script>/)[1]);
+const mdJurus = readFileSync(new URL('../content/soal-jurus.md', import.meta.url), 'utf8');
+for (const s of singkat) {
+  for (const [jenis, n] of [['jawaban', 3], ['alasan', 2]]) {
+    const p = s[jenis];
+    cek(p.length === n && p.filter(x => x.k).length === 1, `${s.id}: ${jenis} harus ${n} pilihan dengan 1 kunci`);
+    cek(new Set(p.map(x => x.t)).size === n, `${s.id}: ada ${jenis} kembar`);
+    cek(p.every(x => x.k || x.n), `${s.id}: ${jenis} salah tanpa umpan balik`);
+  }
+  for (const t of [s.teks, s.soal, s.petunjuk, ...[...s.jawaban, ...s.alasan].flatMap(x => [x.t, x.n])].filter(Boolean))
+    cek(mdJurus.includes(t), `${s.id}: tidak sama dengan content/soal-jurus.md: ${t}`);
+}
+cek(new Set([...soal, ...singkat].map(s => s.id)).size === soal.length + singkat.length, 'ada id soal kembar');
+
 // Isyarat panjang: kunci yang selalu paling panjang mudah ditebak tanpa berpikir.
 for (const jenis of ['jawaban', 'alasan']) {
   const n = soal.filter(s => s[jenis].every(x => x.k || x.t.length < s[jenis].find(y => y.k).t.length)).map(s => s.id);
   console.log(`Kunci ${jenis} paling panjang pada ${n.length} dari ${soal.length} soal: ${n.join(', ')}`);
 }
-console.log(gagal ? `${gagal} pemeriksaan gagal.` : `Semua pemeriksaan lolos untuk ${soal.length} soal.`);
+console.log(gagal ? `${gagal} pemeriksaan gagal.` : `Semua pemeriksaan lolos untuk ${soal.length + singkat.length} soal.`);
 process.exit(gagal ? 1 : 0);

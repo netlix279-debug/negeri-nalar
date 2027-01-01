@@ -16,13 +16,18 @@ Setiap kompetensi dilacak secara terpisah di Buku Kompetensi. Indikator di bawah
 - Menyimpulkan informasi yang tidak dinyatakan secara langsung, berdasarkan bukti dalam teks.
 - Memilih kesimpulan yang didukung bukti, dan menolak yang berlebihan.
 
+## Pecahan (Hutan Angka)
+
+### M1. Memahami pecahan
+- Membandingkan dan menjumlahkan pecahan sederhana, serta menghitung bagian dari suatu jumlah.
+
 ## Penalaran Matematika (Pasar Angka, tahap berikutnya)
 
-### M1. Mengenali pola
+### M2. Mengenali pola
 - Menemukan aturan dari deret atau data.
 - Menguji aturan pada contoh baru.
 
-### M2. Menjelaskan alasan
+### M3. Menjelaskan alasan
 - Menyatakan mengapa suatu aturan berlaku, bukan hanya hasil akhirnya.
 
 ## Logika (Menara Logika, tahap berikutnya)
@@ -39,4 +44,4 @@ Setiap kompetensi dilacak secara terpisah di Buku Kompetensi. Indikator di bawah
 
 ## Catatan untuk Prototipe
 
-Untuk tahap awal, cukup lacak **L1, L2, dan L3**. Kompetensi lain ditambahkan setelah wilayahnya dibuat.
+Untuk tahap awal, lacak **L1, L2, L3, dan M1**. Kompetensi lain ditambahkan setelah wilayahnya dibuat.

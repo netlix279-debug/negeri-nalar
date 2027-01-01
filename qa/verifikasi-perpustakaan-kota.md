@@ -48,3 +48,7 @@ Kesembilan soal dibaca ulang dan tiap pilihan salah dicoba dibela dari teks. Sem
 3. **Enam soal Penjaga:** kunci, alasan, dan pengecohnya, terutama p5 (Lantai yang Basah), yang memakai "paling didukung", bukan "pasti benar".
 4. **Tingkat bacaan** semua teks untuk usia 10–12 tahun.
 5. **Umpan balik** tiap pilihan salah: apakah cocok dengan kekeliruan yang benar-benar dibuat siswa?
+
+## Soal jurus (`content/soal-jurus.md`)
+
+26 soal singkat ditulis Claude dan dibaca ulang oleh penulisnya sendiri. **Belum ada orang kedua yang memeriksa.** `node qa/periksa.mjs` hanya memeriksa struktur dan kecocokan dengan dokumen, bukan kebenaran isinya.
