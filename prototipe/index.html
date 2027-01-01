@@ -80,6 +80,8 @@ button.sepi{background:#e8def5}
 .tokoh{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .tokoh button{display:flex;flex-direction:column;align-items:center;padding:6px 2px;background:#efe6fb}
 .tokoh canvas{width:56px;height:72px}
+.kotak input,.kotak select{font:700 18px Nunito,system-ui,sans-serif;color:var(--tinta);background:#fff;border:2px solid var(--garis);border-radius:12px;padding:10px 12px;min-height:46px;-webkit-user-select:text;user-select:text}
+.baris select{flex:1 1 90px}
 #judul{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:24px 20px calc(34px + var(--bawah));gap:12px;background:linear-gradient(#1d143600 30%,#1d1436e6 66%)}
 #judul h1{font-size:clamp(44px,13vw,76px);line-height:.95;text-shadow:0 4px 0 #1d1436}
 #judul p{max-width:34ch}
@@ -1059,12 +1061,126 @@ const BATU=3;
 
 /* ================= Simpanan ================= */
 const KUNCI='negeri-nalar-rpg-v1';
-const baru=()=>({peta:'hutan',x:PETA.hutan.mulai[0],y:PETA.hutan.mulai[1],simpan:null,hp:AWAL.hp,xp:0,lv:1,koin:0,ramuan:1,pedang:0,perisai:0,batu:0,ambil:{},tebas:{},segel:{},halaman:{},jembatan:false,menang:0,menang4:0,menang5:0,survei:{},dibuka:{},tokoh:null,milik:{},pakai:{},laga:null,tunda:null,kenal:{},sesi:1,waktu:Date.now(),bukti:{},lencana:{},dicoba:{},ingatan:[],main:0,soal:0,benar:0,tanya:0,suara:true,aturan:null});
+const baru=()=>({peta:'hutan',x:PETA.hutan.mulai[0],y:PETA.hutan.mulai[1],simpan:null,hp:AWAL.hp,xp:0,lv:1,koin:0,ramuan:1,pedang:0,perisai:0,batu:0,ambil:{},tebas:{},segel:{},halaman:{},jembatan:false,menang:0,menang4:0,menang5:0,survei:{},dibuka:{},tokoh:null,milik:{},pakai:{},laga:null,tunda:null,belajar:{},kenal:{},sesi:1,waktu:Date.now(),bukti:{},lencana:{},dicoba:{},ingatan:[],main:0,soal:0,benar:0,tanya:0,suara:true,aturan:null});
 let S=baru(),bisaSimpan=true,adaSimpanan=false;
 try{const d=JSON.parse(localStorage.getItem(KUNCI));if(d){S={...S,...d};adaSimpanan=true}localStorage.setItem(KUNCI+'-uji','1');localStorage.removeItem(KUNCI+'-uji')}catch{bisaSimpan=false}
 if(adaSimpanan&&Date.now()-S.waktu>JEDA_SESI){S.sesi++;S.dicoba={}}
-const simpan=()=>{S.waktu=Date.now();try{localStorage.setItem(KUNCI,JSON.stringify(S))}catch{bisaSimpan=false}};
+const simpan=()=>{S.waktu=Date.now();kotor=true;try{localStorage.setItem(kunciSimpan(),JSON.stringify(S))}catch{bisaSimpan=false}};
 const hpMaks=()=>AWAL.hp+NAIK.hp*(S.lv-1), atk=()=>AWAL.atk+NAIK.atk*(S.lv-1)+(S.pedang?3:0);
+
+/* ================= Akun nama samaran dan main bareng (aktif hanya jika SERVER diisi) ================= */
+// Isi dari Firebase Console, lihat docs/server.md. apiKey Firebase memang boleh terbaca publik; pengamannya ada di server/database.rules.json.
+const SERVER=window.KCC_SERVER||{apiKey:'AIzaSyC8VoixYDyxSc21sd9K36szFePXh2TLwNc',db:'https://negeri-nalar-default-rtdb.asia-southeast1.firebasedatabase.app'};
+const ADA_SERVER=!!(SERVER.apiKey&&SERVER.db);
+const HEWAN=['Kancil','Elang','Penyu','Paus','Komodo','Merak','Rusa','Kuda','Koala','Panda','Bebek','Kelinci','Tupai','Gajah','Bangau','Jalak','Belibis','Kijang','Landak','Lebah'];
+const SIFAT=['Ceria','Cerdas','Berani','Rajin','Santai','Lincah','Ramah','Tekun','Hebat','Riang','Jujur','Sigap','Gesit','Bijak','Setia','Tangguh','Sabar','Teliti','Kreatif','Hangat'];
+const SESI_KUNCI=KUNCI+'-akun';
+let akun=null,kotor=false,ruang=null,belumTarik=null; // belumTarik: server belum sempat dibaca, jadi belum boleh ditimpa
+try{if(ADA_SERVER)akun=JSON.parse(localStorage.getItem(SESI_KUNCI))}catch{}
+const urlAuth=a=>`${SERVER.auth||'https://identitytoolkit.googleapis.com/v1'}/accounts:${a}?key=${SERVER.apiKey}`;
+async function kirim(url,badan,metode='POST'){
+ const r=await fetch(url,{method:metode,headers:{'content-type':'application/json'},body:badan===undefined?undefined:JSON.stringify(badan),signal:AbortSignal.timeout(8000)});
+ const j=await r.json().catch(()=>null);if(!r.ok)throw new Error(j?.error?.message||j?.error||r.status);return j}
+const surelDari=n=>n.replace(/ /g,'').toLowerCase()+'@kcc.invalid'; // alamat buatan, bukan surel sungguhan
+async function tokenku(){
+ if(akun.token&&Date.now()<akun.habis)return akun.token;
+ const r=await kirim(`${SERVER.token||'https://securetoken.googleapis.com/v1/token'}?key=${SERVER.apiKey}`,{grant_type:'refresh_token',refresh_token:akun.segar});
+ akun.token=r.id_token;akun.segar=r.refresh_token;akun.habis=Date.now()+(r.expires_in-120)*1000;simpanSesi();return akun.token}
+const simpanSesi=()=>{try{localStorage.setItem(SESI_KUNCI,JSON.stringify(akun))}catch{}};
+const urlDb=async jalur=>`${SERVER.db}/${jalur}.json?auth=${await tokenku()}${SERVER.ns?'&ns='+SERVER.ns:''}`;
+const kunciSimpan=()=>akun?KUNCI+'-'+akun.uid:KUNCI;
+// Jawaban survei tidak pernah dikirim ke server.
+const untukServer=()=>{const {survei,dibuka,...sisa}=S;return {nama:akun.nama,simpanan:JSON.stringify(sisa),belajar:S.belajar,waktu:{'.sv':'timestamp'}}};
+let sedangKirim=false;
+async function sinkron(){
+ if(!akun||!kotor||sedangKirim)return;sedangKirim=true;kotor=false;
+ try{
+  if(belumTarik!=null){const j=(await kirim(await urlDb('pemain/'+akun.uid),undefined,'GET'))?.simpanan,J=j&&JSON.parse(j);
+   // Kemajuan dari HP lain lebih jauh: pakai itu, jangan ditimpa.
+   if(J&&J.waktu>belumTarik&&J.xp>S.xp){S={...baru(),...J,survei:S.survei,dibuka:S.dibuka};masuk(S.peta,S.x,S.y)}belumTarik=null}
+  await kirim(await urlDb('pemain/'+akun.uid),untukServer(),'PUT')}catch{kotor=true}
+ sedangKirim=false}
+function muatSimpanan(d){const s=d&&JSON.parse(d);S={...baru(),...(s||{})};return !!s}
+async function masukAkun(nama,pin,buatBaru,bawa){
+ const r=await kirim(urlAuth(buatBaru?'signUp':'signInWithPassword'),{email:surelDari(nama),password:pin,returnSecureToken:true});
+ akun={nama,uid:r.localId,token:r.idToken,segar:r.refreshToken,habis:Date.now()+(r.expiresIn-120)*1000};simpanSesi();
+ if(buatBaru){if(!bawa)S=baru();kotor=true;adaSimpanan=bawa;await sinkron();simpan()}else await muatAkun();}
+// Ambil kemajuan yang paling baru antara HP ini dan server.
+async function muatAkun(){
+ let lokal=null,jauh=null;try{lokal=localStorage.getItem(kunciSimpan())}catch{}
+ let gagal=null;try{jauh=(await kirim(await urlDb('pemain/'+akun.uid),undefined,'GET'))?.simpanan}catch(e){gagal=e}
+ const L=lokal&&JSON.parse(lokal),J=jauh&&JSON.parse(jauh);
+ if(gagal&&!L)throw gagal;
+ belumTarik=gagal?L.waktu||0:null;
+ const pakai=J&&(!L||J.waktu>L.waktu)?{...J,survei:L?.survei||{},dibuka:L?.dibuka||{}}:L;
+ adaSimpanan=muatSimpanan(pakai&&JSON.stringify(pakai));simpan()}
+function keluarAkun(){sinkron();tinggalkanRuang();try{localStorage.removeItem(SESI_KUNCI)}catch{}akun=null;location.reload()}
+async function hapusAkun(){
+ try{await tinggalkanRuang();await kirim(await urlDb('pemain/'+akun.uid),undefined,'DELETE');await kirim(urlAuth('delete'),{idToken:await tokenku()})}
+ catch{return kabar('Belum bisa menghapus. Periksa internet.')}
+ try{localStorage.removeItem(kunciSimpan());localStorage.removeItem(SESI_KUNCI)}catch{}akun=null;location.reload()}
+
+const pesanGalat=e=>/EMAIL_EXISTS/.test(e.message)?'Nama itu sudah dipakai. Pilih nama lain.':/INVALID|EMAIL_NOT_FOUND/.test(e.message)?'Nama atau PIN belum cocok.':/TOO_MANY/.test(e.message)?'Terlalu banyak percobaan. Tunggu sebentar.':'Tidak bisa terhubung. Periksa internet.';
+const acakNama=()=>`${HEWAN[Math.random()*HEWAN.length|0]} ${SIFAT[Math.random()*SIFAT.length|0]} ${10+(Math.random()*90|0)}`;
+const inputPin=label=>{const i=el('input');i.type='password';i.inputMode='numeric';i.maxLength=6;i.autocomplete='off';i.placeholder=label;i.setAttribute('aria-label',label);return i};
+function layarAkun(lanjut){
+ buka(el('h2','','Akunmu'),el('p','','Akun memakai nama samaran dan PIN 6 angka. Tidak perlu nama asli, email, atau nomor HP.'),
+  tombol('Buat akun baru',()=>layarBuat(lanjut,acakNama())),tombol('Sudah punya akun',()=>layarMasuk(lanjut),'sepi'),tombol('Main tanpa akun',lanjut,'sepi'))}
+function layarBuat(lanjut,nama){
+ const p1=inputPin('PIN 6 angka'),p2=inputPin('Ulangi PIN'),ket=el('p','','');
+ let bawa=false;const ada=adaSimpanan?tombol('Bawa kemajuan di HP ini: tidak',()=>{bawa=!bawa;ada.textContent='Bawa kemajuan di HP ini: '+(bawa?'ya':'tidak')},'sepi'):'';
+ const b=tombol('Buat akun',async()=>{
+  if(!/^\d{6}$/.test(p1.value))return ket.textContent='PIN harus 6 angka.';if(p1.value!==p2.value)return ket.textContent='Kedua PIN belum sama.';
+  b.disabled=true;ket.textContent='Sebentar…';try{await masukAkun(nama,p1.value,true,bawa);lanjut()}catch(e){ket.textContent=pesanGalat(e);b.disabled=false}});
+ buka(el('h3','','Nama samaranmu'),el('h2','',nama),tombol('Acak nama lain',()=>layarBuat(lanjut,acakNama()),'sepi'),el('p','','Catat nama dan PIN ini. Kalau lupa, akun tidak bisa dibuka lagi.'),p1,p2,ada,ket,b,tombol('Kembali',()=>layarAkun(lanjut),'sepi'))}
+function layarMasuk(lanjut){
+ const pilihan=(arr,label)=>{const s=el('select');s.setAttribute('aria-label',label);for(const x of arr)s.append(el('option','',x));return s};
+ const h=pilihan(HEWAN,'Hewan'),f=pilihan(SIFAT,'Sifat'),n=pilihan(Array.from({length:90},(_,i)=>i+10),'Angka'),pin=inputPin('PIN 6 angka'),ket=el('p','',''),baris=el('div','baris');baris.append(h,f,n);
+ const b=tombol('Masuk',async()=>{b.disabled=true;ket.textContent='Sebentar…';try{await masukAkun(`${h.value} ${f.value} ${n.value}`,pin.value,false);lanjut()}catch(e){ket.textContent=pesanGalat(e);b.disabled=false}});
+ buka(el('h3','','Masuk'),el('p','','Pilih nama samaranmu.'),baris,pin,ket,b,tombol('Kembali',()=>layarAkun(lanjut),'sepi'))}
+function layarKelola(){
+ buka(el('h2','',akun.nama),el('p','','Kemajuan dan catatan belajarmu disimpan di server memakai nama samaran ini. Jawaban Balai Cermin tetap di HP saja.'),
+  tombol('Keluar dari akun',keluarAkun),tombol('Hapus akun',()=>buka(el('h3','','Hapus akun ini?'),el('p','','Kemajuan di server ikut terhapus dan tidak bisa dikembalikan.'),tombol('Batal',layarKelola),tombol('Ya, hapus',hapusAkun,'sepi')),'sepi'),tombol('Tutup',tutupBicara,'sepi'))}
+
+/* ---------- Main bareng: pemain satu ruang saling terlihat dan bisa mengirim pesan siap pilih. ---------- */
+const kodeAcak=()=>Array.from({length:5},()=>'BCDFGHJKLMNPQRSTVWXZ'[Math.random()*20|0]).join('');
+function masukRuang(kode){
+ tinggalkanRuang();ruang={kode,teman:{},selisih:0,terakhir:'',kapan:0,aliran:null,putus:false};siarkan(true).then(()=>dengarkan(ruang))}
+async function dengarkan(r){
+ if(ruang!==r)return;
+ try{
+  const es=new EventSource(await urlDb('ruang/'+r.kode));if(ruang!==r)return es.close();r.aliran=es;
+  const terapkan=ubah=>ev=>{const d=JSON.parse(ev.data);if(!d)return;const jalur=d.path.split('/').filter(Boolean);r.putus=false;
+   if(!jalur.length){if(!ubah)r.teman={};Object.assign(r.teman,d.data||{})}
+   else{const [uid,medan]=jalur;if(medan)(r.teman[uid]??={})[medan]=d.data;else if(d.data===null)delete r.teman[uid];else r.teman[uid]=ubah?{...r.teman[uid],...d.data}:d.data}};
+  es.addEventListener('put',terapkan(false));es.addEventListener('patch',terapkan(true));
+  const ulang=()=>{es.close();r.putus=true;setTimeout(()=>dengarkan(r),3000)};es.onerror=ulang;es.addEventListener('auth_revoked',()=>{akun.token=null;ulang()});es.addEventListener('cancel',ulang);
+ }catch{r.putus=true;setTimeout(()=>dengarkan(r),3000)}}
+const TOKOH_KUNCI=()=>TOKOH[S.tokoh]?S.tokoh:'dara';
+async function siarkan(paksa){
+ const r=ruang;if(!r||!akun||r.sibuk)return;
+ const data={n:akun.nama,t:TOKOH_KUNCI(),k:Object.values(S.pakai).join(','),m:S.peta,x:Math.round(S.x*10)/10,y:Math.round(S.y*10)/10,a:arah,p:balon?PESAN.indexOf(balon.s):-1};
+ const tanda=JSON.stringify(data),usia=Date.now()-r.kapan;if(!paksa&&tanda===r.terakhir&&usia<5000)return;
+ r.sibuk=true;
+ try{const j=await kirim(await urlDb(`ruang/${r.kode}/${akun.uid}`),{...data,w:{'.sv':'timestamp'}},'PUT');r.terakhir=tanda;r.kapan=Date.now();r.selisih=j.w-Date.now()}catch{r.putus=true}
+ r.sibuk=false}
+async function tinggalkanRuang(){
+ const r=ruang;if(!r)return;ruang=null;r.aliran?.close();
+ try{await kirim(await urlDb(`ruang/${r.kode}/${akun.uid}`),undefined,'DELETE')}catch{}}
+const temanAktif=()=>ruang?Object.entries(ruang.teman).filter(([uid,o])=>uid!==akun.uid&&o?.n&&Date.now()+ruang.selisih-o.w<15000):[];
+const posTeman={};
+function gambarTeman(daftar){
+ for(const [uid,o] of temanAktif()){if(o.m!==S.peta)continue;
+  let p=posTeman[uid];if(!p||p.m!==o.m)p=posTeman[uid]={m:o.m,x:o.x,y:o.y,f:0};
+  const dx=o.x-p.x,dy=o.y-p.y,jalan=Math.hypot(dx,dy)>.06;p.x+=dx*.12;p.y+=dy*.12;p.f+=jalan?.22:.05;
+  const rupa=Object.assign({},TOKOH[o.t]||TOKOH.dara,...String(o.k||'').split(',').map(id=>KOSTUM.find(k=>k.id===id)?.o));
+  daftar.push([p.y,()=>{cx.save();cx.translate(p.x*U,p.y*U+10);orang(cx,rupa,o.a|0,p.f,jalan);cx.restore();teksKanvas(o.n,p.x*U,p.y*U+30,13,'#bff3f6');if(PESAN[o.p])balonDi(p.x*U,p.y*U-56,PESAN[o.p])}])}}
+function layarBareng(){
+ if(ruang){const t=temanAktif();return buka(el('h2','','Ruang '+ruang.kode),el('p','',ruang.putus?'Sambungan terputus, mencoba lagi…':'Bagikan kode ini ke temanmu.'),el('p','',t.length?'Di ruang ini: '+t.map(([,o])=>o.n).join(', '):'Belum ada teman di ruang ini.'),tombol('Perbarui daftar',layarBareng,'sepi'),tombol('Keluar dari ruang',()=>{tinggalkanRuang();layarBareng()},'sepi'),tombol('Tutup',tutupBicara))}
+ const i=el('input');i.maxLength=5;i.placeholder='Kode ruang';i.setAttribute('aria-label','Kode ruang');i.autocapitalize='characters';const ket=el('p','','');
+ buka(el('h2','','Main bareng'),el('p','','Teman satu ruang terlihat di peta dan bisa saling kirim pesan siap pilih. Bagikan kode hanya ke teman yang kamu kenal.'),
+  tombol('Buat ruang baru',()=>{masukRuang(kodeAcak());layarBareng()}),i,ket,tombol('Gabung',()=>{const k=i.value.trim().toUpperCase();if(!/^[BCDFGHJKLMNPQRSTVWXZ]{5}$/.test(k))return ket.textContent='Kode ruang terdiri dari 5 huruf.';masukRuang(k);layarBareng()},'sepi'),tombol('Tutup',tutupBicara,'sepi'))}
+if(ADA_SERVER){setInterval(siarkan,700);setInterval(sinkron,15000)}
 
 /* ================= Suara ================= */
 let ac;const nada=(f,d=.1,t='square',v=.05,g=0)=>{if(!S.suara||!ac)return;try{const o=ac.createOscillator(),a=ac.createGain(),n=ac.currentTime+g;o.type=t;o.frequency.setValueAtTime(f,n);a.gain.setValueAtTime(v,n);a.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(a).connect(ac.destination);o.start(n);o.stop(n+d)}catch{}};
@@ -1372,7 +1488,8 @@ function lemari(){
 const PESAN=['Halo!','Ayo semangat!','Aku pasti bisa.','Hmm, aku pikir dulu.','Seru sekali!','Terima kasih!','Istirahat dulu, ah.','Yuk, jelajahi!'];
 let balon=null;const ucap=(s,u=3)=>{balon={s,u}};
 function pilihPesan(){if(mode!=='jelajah')return;const d=el('div','dua');for(const s of PESAN)d.append(tombol(s,()=>{tutupBicara();ucap(s)},'sepi'));buka(el('h3','','Pesan di balon'),d,tombol('Batal',tutupBicara))}
-function gambarBalon(x,y){if(!balon||mode!=='jelajah')return;cx.font='700 15px "Baloo 2",sans-serif';const w=cx.measureText(balon.s).width+22;kotak(cx,x-w/2,y-30,w,28,12,'#fffaf0');poli(cx,[[x-6,y-3],[x+6,y-3],[x,y+7]],'#fffaf0');cx.fillStyle='#23183d';cx.textAlign='center';cx.fillText(balon.s,x,y-11)}
+function gambarBalon(x,y){if(balon&&mode==='jelajah')balonDi(x,y,balon.s)}
+function balonDi(x,y,s){cx.font='700 15px "Baloo 2",sans-serif';const w=cx.measureText(s).width+22;kotak(cx,x-w/2,y-30,w,28,12,'#fffaf0');poli(cx,[[x-6,y-3],[x+6,y-3],[x,y+7]],'#fffaf0');cx.fillStyle='#23183d';cx.textAlign='center';cx.fillText(s,x,y-11)}
 let dijeda=false,lamaJeda=0,mulaiJeda=0;
 function jedakan(){
  if(dijeda||mode==='judul')return;dijeda=true;mulaiJeda=performance.now();joyLepas();for(const k in kibar)delete kibar[k];simpan();
@@ -1387,7 +1504,7 @@ function tas(){
  const tot=S.main+S.soal||1;d.append(el('div','',`Catatan uji: ${Math.round(S.main/tot*100)}% waktu bermain, ${Math.round(S.soal/tot*100)}% waktu soal. Total ${Math.max(1,Math.round(tot/60))} menit.`));
  const b=el('div','baris');const r=tombol(`Minum ramuan (${S.ramuan})`,()=>{S.ramuan--;S.hp=Math.min(hpMaks(),S.hp+PULIH);bunyi.koin();simpan();tutupBicara();tas()});r.disabled=!S.ramuan||S.hp>=hpMaks();
  b.append(r,tombol(S.suara?'Matikan suara':'Nyalakan suara',()=>{S.suara=!S.suara;simpan();tutupBicara();tas()},'sepi'),tombol('Ulang dari awal',()=>buka(el('h3','','Ulang dari awal?'),el('p','','Level, barang, dan catatan jurus di HP ini akan hilang.'),tombol('Batal',()=>{tutupBicara();tas()}),tombol('Ya, ulangi',()=>{const s=S.suara;S=baru();S.suara=s;masuk('hutan');simpan();pilihTokoh()},'sepi')),'sepi'));
- buka(el('h2','',`Tas ${namaku()}`),d,b,tombol('Lemari Baju',lemari,'sepi'),tombol('Buku Perjalanan',bukuPerjalanan,'sepi'),tombol('Tutup',tutupBicara))}
+ buka(el('h2','',`Tas ${namaku()}`),d,b,tombol('Lemari Baju',lemari,'sepi'),tombol('Buku Perjalanan',bukuPerjalanan,'sepi'),...(akun?[tombol('Main bareng',layarBareng,'sepi'),tombol(`Akun: ${akun.nama}`,layarKelola,'sepi')]:[]),tombol('Tutup',tutupBicara))}
 
 /* ================= Soal ================= */
 const buktiUntuk=k=>Object.keys(S.bukti).filter(id=>soalId(id)?.komp===k);
@@ -1416,6 +1533,7 @@ async function tanya(s,atasan=[]){
   if(!a.k)await lanjut(el('h3','','Jawabanmu tepat, alasannya belum'),el('div','umpan',a.n),el('p','',`Alasan yang lebih kuat: ${kunci.t}`));
   h={benar:true,alasan:!!a.k}}
  const pertama=!S.dicoba[s.id];S.dicoba[s.id]=1;h.petunjuk=pakaiPetunjuk;
+ const cb=S.belajar[s.komp]??={benar:0,salah:0,petunjuk:0};cb[h.benar&&h.alasan?'benar':'salah']++;cb.petunjuk+=pakaiPetunjuk;
  if(h.benar&&h.alasan){S.benar++;S.ingatan=S.ingatan.filter(x=>x!==s.id);if(pertama&&!pakaiPetunjuk){(S.bukti[s.id]??=[]).includes(S.sesi)||S.bukti[s.id].push(S.sesi);const b=buktiUntuk(s.komp);if(!S.lencana[s.komp]&&b.length>=3&&new Set(b.flatMap(i=>S.bukti[i])).size>=2){S.lencana[s.komp]=S.sesi;kabar(`Lencana ${JURUS[s.komp].n} diraih`,2600)}}}
  else if(!S.ingatan.includes(s.id))S.ingatan.push(s.id);
  S.soal+=(performance.now()-mulai-(lamaJeda-jedaAwal))/1000;return h}
@@ -1566,6 +1684,7 @@ function gambar(){
  for(const e of musuh)daftar.push([e.y,()=>{const s=e.d.besar||1;cx.save();cx.translate(e.x*U,e.y*U+12);if(e.g>0)cx.globalAlpha=.5;cx.scale(s,s);monster(cx,e.id,t+(e.a.x%3));cx.restore()}]);
  daftar.push([S.y,()=>{cx.save();cx.translate(S.x*U,S.y*U+10);if(kebal>0&&Math.sin(t*22)>0.2)cx.globalAlpha=.55;orang(cx,pemain(),arah,fase,jalan||lariT>0);cx.restore();
   if(tebasT>0){const a=[Math.PI/2,-Math.PI/2,Math.PI,0][arah],p=1-tebasT/.28;cx.save();cx.translate(S.x*U,S.y*U-8);cx.rotate(a-1.1+p*2.2);cx.strokeStyle='#ffffffd0';cx.lineWidth=9*(1-p)+2;cx.beginPath();cx.arc(0,0,40,-1,.15);cx.stroke();kotak(cx,14,-3,34,6,3,S.pedang?'#7fe0e6':'#f4f1fa');kotak(cx,10,-7,5,14,2,'#9a6a35');cx.restore()}}]);
+ gambarTeman(daftar);
  daftar.sort((a,b)=>a[0]-b[0]).forEach(d=>d[1]());
  gambarBalon(S.x*U,S.y*U-56);
  for(const p of partikel)bulat(cx,p.x*U,p.y*U,5*p.u+1,p.w);
@@ -1598,20 +1717,29 @@ function gerak(e){if(e.pointerId!==jid)return;let x=(e.clientX-jx)/46,y=(e.clien
 stik.addEventListener('pointermove',gerak);for(const n of ['pointerup','pointercancel','lostpointercapture'])stik.addEventListener(n,e=>{if(e.pointerId===jid)joyLepas()});
 $('pesan').onclick=pilihPesan;$('jedab').onclick=jedakan;
 $('aksi').addEventListener('pointerdown',e=>{e.preventDefault();aksi()});$('lari').addEventListener('pointerdown',e=>{e.preventDefault();lari()});$('tas').onclick=tas;
-addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='p')return dijeda?teruskan():jedakan();if(dijeda)return;kibar[e.key.length===1?e.key.toLowerCase():e.key]=true;if(mode!=='jelajah'||e.repeat)return;if(e.key===' '||e.key==='Enter'){e.preventDefault();aksi()}if(e.key==='Shift')lari();if(e.key==='i')tas()});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;if(e.key==='Escape'||e.key==='p')return dijeda?teruskan():jedakan();if(dijeda)return;kibar[e.key.length===1?e.key.toLowerCase():e.key]=true;if(mode!=='jelajah'||e.repeat)return;if(e.key===' '||e.key==='Enter'){e.preventDefault();aksi()}if(e.key==='Shift')lari();if(e.key==='i')tas()});
 addEventListener('keyup',e=>{delete kibar[e.key.length===1?e.key.toLowerCase():e.key]});
 addEventListener('blur',()=>{for(const k in kibar)delete kibar[k];joyLepas()});
 addEventListener('contextmenu',e=>e.preventDefault());
-document.addEventListener('visibilitychange',()=>{if(document.hidden)jedakan()});
-$('main').onclick=()=>{try{ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}$('judul').hidden=true;$('hud').hidden=false;mode='jelajah';kendali(true);perbarui();
- if(!adaSimpanan)pilihTokoh(()=>{tutupBicara();kata(namaku(),['Kabut itu datang semalam. Aku harus bicara dengan Pak Wira, di sebelah kiri jalan.','Geser jempol kiri untuk berjalan. Tombol kanan untuk menebas, membuka peti, dan berbicara.'])});
- else lanjutkanLaga();simpan()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){jedakan();sinkron()}});
+function mulaiMain(){
+ tutupBicara();masuk(S.peta,S.x,S.y);
+ if(!S.tokoh&&!adaSimpanan)pilihTokoh(()=>{tutupBicara();kata(namaku(),['Kabut itu datang semalam. Aku harus bicara dengan Pak Wira, di sebelah kiri jalan.','Geser jempol kiri untuk berjalan. Tombol kanan untuk menebas, membuka peti, dan berbicara.'])});
+ else lanjutkanLaga();simpan()}
+let sudahMulai=false;
+$('main').onclick=async()=>{
+ if(sudahMulai)return;sudahMulai=true;
+ try{ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
+ if(akun)try{await muatAkun()}catch(e){sudahMulai=false;$('ketjudul').textContent=pesanGalat(e)+' Ketuk lagi untuk mencoba.';return}
+ $('judul').hidden=true;$('hud').hidden=false;mode='jelajah';kendali(true);perbarui();
+ if(ADA_SERVER&&!akun)layarAkun(mulaiMain);else mulaiMain()};
 // Pertarungan dan soal yang belum dijawab tidak hilang saat permainan ditutup.
 function lanjutkanLaga(){
  const s=S.tunda&&soalId(S.tunda);if(s){const a=s.petunjuk instanceof Array?antreBos[s.komp]:antre[s.komp];if(a?.includes(s.id)){a.splice(a.indexOf(s.id),1);a.unshift(s.id)}}
  if(!S.laga)return;const e=musuh.find(m=>m.a.kunci===S.laga.k);if(e)mulaiLaga(e,false,S.laga);else S.laga=null}
-if(adaSimpanan)$('main').textContent='Lanjutkan petualangan';
-$('ketjudul').textContent=bisaSimpan?'Kemajuan disimpan di HP ini saja.':'Peramban ini tidak menyimpan kemajuan.';
+if(adaSimpanan||akun)$('main').textContent='Lanjutkan petualangan';
+if(ADA_SERVER)$('ketjudul').dataset.server='1';
+$('ketjudul').textContent=akun?`Masuk sebagai ${akun.nama}.`:ADA_SERVER?'Buat akun nama samaran atau main tanpa akun.':bisaSimpan?'Kemajuan disimpan di HP ini saja.':'Peramban ini tidak menyimpan kemajuan.';
 
 /* ================= Jalan ================= */
 ukur();masuk(S.peta,S.x,S.y);kebal=0;

@@ -8,6 +8,8 @@ const p = await (await b.newContext({ viewport: { width: 390, height: 780 }, has
 const galat = [];
 p.on('pageerror', e => galat.push(e.message));
 await p.route(/fonts\.g/, r => r.abort());
+// Uji ini berjalan tanpa server.
+await p.addInitScript(() => window.KCC_SERVER = { apiKey: '', db: '' });
 await p.goto(new URL('../prototipe/index.html', import.meta.url).href);
 await p.click('#main');
 
