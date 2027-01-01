@@ -1,0 +1,52 @@
+// Memeriksa jeda, lanjut setelah ditutup, inti kabut, waktu baca, kostum, dan balon pesan.
+// Jalankan dari folder utama repo: node qa/fitur.mjs
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const b = await chromium.launch();
+const p = await (await b.newContext({ viewport: { width: 390, height: 780 }, hasTouch: true, isMobile: true })).newPage();
+const galat = []; p.on('pageerror', e => galat.push(e.message));
+await p.route(/fonts\.g/, r => r.abort());
+const url = new URL('../prototipe/index.html', import.meta.url).href;
+const cek = (ok, nama) => { console.log((ok ? 'OK     ' : 'GAGAL  ') + nama); if (!ok) process.exitCode = 1; };
+const klik = t => p.locator('button:visible', { hasText: t }).first().click();
+const S = () => p.evaluate(() => JSON.parse(JSON.stringify(window.NN.S)));
+
+await p.goto(url); await p.click('#main');
+cek(await p.locator('.tokoh button').count() === 4, 'pemain baru memilih satu dari 4 tokoh');
+await klik('Raka'); cek((await S()).tokoh === 'raka', 'tokoh tersimpan');
+await klik('Lanjut'); await klik('Tutup');
+
+await p.click('#pesan'); await klik('Ayo semangat!'); await p.waitForTimeout(300);
+await p.screenshot({ path: '/tmp/w/f-balon.png' });
+await p.click('#jedab'); const t0 = (await S()).main; await p.waitForTimeout(800);
+cek((await S()).main === t0 && await p.isVisible('#jeda'), 'jeda menghentikan permainan');
+await p.screenshot({ path: '/tmp/w/f-jeda.png' }); await klik('Lanjutkan');
+
+await p.evaluate(() => { const N = window.NN; N.S.koin = 60; N.perbarui(); });
+await p.click('#tas'); await klik('Lemari Baju'); await klik('Kaos biru'); await klik('Topi petani');
+cek((await S()).koin === 15 && (await S()).pakai.baju === 'biru', 'kostum dibeli dengan koin');
+cek(await p.locator('button:visible', { hasText: 'Mahkota emas' }).isDisabled(), 'kostum lencana terkunci');
+await p.screenshot({ path: '/tmp/w/f-lemari.png' }); await klik('Tutup');
+
+// Tebas saja tidak bisa mengalahkan monster.
+await p.evaluate(() => { const N = window.NN, e = N.musuh.find(m => m.id === 'pecahan'); N.masuk('hutan', e.x - .5, e.y); });
+await p.waitForSelector('.jurus', { timeout: 15000 });
+for (let i = 0; i < 6; i++) {
+  await p.waitForSelector('.jurus'); await klik('Tebas');
+  await p.waitForSelector('button.besar'); await p.locator('button.besar').dispatchEvent('pointerdown');
+  await p.waitForSelector('button.besar:has-text("Tahan")'); await p.locator('button.besar').dispatchEvent('pointerdown');
+  await p.evaluate(() => { window.NN.S.hp = 30; });
+}
+await p.waitForSelector('.jurus');
+cek((await S()).laga?.hp === 1, 'musuh bertahan di 1 HP tanpa jurus');
+
+await p.click('.jurus .lemah'); await p.waitForSelector('#isi .pil');
+cek(await p.locator('#isi .pil button').first().isDisabled(), 'pilihan menunggu waktu baca');
+const soal = (await S()).tunda;
+await p.screenshot({ path: '/tmp/w/f-soal.png' });
+await p.reload(); await p.click('#main'); await p.waitForSelector('.jurus');
+cek((await S()).laga?.hp === 1, 'pertarungan dilanjutkan setelah ditutup');
+await p.click('.jurus .lemah'); await p.waitForSelector('#isi .pil');
+cek((await S()).tunda === soal, 'soal yang belum dijawab muncul lagi');
+cek(!galat.length, 'tanpa galat skrip ' + galat.join('; '));
+await b.close();
