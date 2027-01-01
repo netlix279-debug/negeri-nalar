@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Negeri Nalar: Perpustakaan Kota</title>
+<meta name="claude:search" content="Prototipe game RPG edukasi berbahasa Indonesia untuk anak 10–12 tahun. Pemain membaca teks pendek, memilih jawaban beserta alasannya, menyelesaikan tiga misi, lalu menghadapi Penjaga Kutipan di perpustakaan berkabut. Kuis literasi, petualangan, gagasan utama, fakta dan opini, kesimpulan.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700&display=swap">
+<style>
+:root{--dinding:#0e5560;--gelap:#082f38;--kertas:#fff;--tinta:#10282e;--kuning:#ffd23f;--kabut:#c9b8ea;--ungu:#4b2f7f;--bata:#c8412b;--lembut:#e5f3f3;--garis:#a9c9cc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--dinding);color:#fff;font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.hud b{font-family:"Baloo 2",Nunito,system-ui,sans-serif}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 8px}
+h2{font-size:clamp(25px,3.4vw,34px);line-height:1.1;margin:0 0 10px}
+h3{font-size:20px;line-height:1.2;margin:0 0 6px}
+h1:focus,h2:focus{outline:0}
+p{margin:0 0 12px;max-width:68ch}
+#adegan{background:var(--gelap);line-height:0}
+#adegan svg{width:100%;height:clamp(170px,30vh,300px);display:block}
+#adegan.besar svg{height:clamp(240px,50vh,480px)}
+@media(max-width:700px){#adegan svg{height:190px}#adegan.besar svg{height:240px}}
+.isi{max-width:1160px;margin:auto;padding:22px max(16px,3vw) 56px}
+.hud{background:var(--gelap)}
+.hud>div{max-width:1160px;margin:auto;padding:8px max(16px,3vw);display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-size:15px}
+.hud b{font-size:16px;margin-right:6px}
+.pip{display:inline-block;width:15px;height:15px;border-radius:50%;border:2px solid var(--kuning);margin-right:3px;vertical-align:-2px}
+.pip.y{background:var(--kuning)}.pip.n{border-color:#7fe0e6;border-radius:3px}.pip.n.y{background:#7fe0e6}
+.bar{display:inline-block;width:130px;height:14px;border-radius:7px;background:#ffffff2e;overflow:hidden;vertical-align:-2px}
+.bar i{display:block;height:100%;background:var(--kabut)}
+.hud button{margin-left:auto}
+.kartu{background:var(--kertas);color:var(--tinta);border-radius:16px;padding:clamp(16px,2.4vw,26px)}
+.dua{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.dua{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}.lekat{position:sticky;top:14px}}
+.teks{font-size:18px;line-height:1.65}
+mark{background:var(--kuning);color:inherit;padding:1px 2px;border-radius:3px}
+.ucap{background:var(--ungu);color:#fff;border-radius:14px;padding:12px 16px;margin-bottom:14px}
+.ucap b{color:var(--kuning)}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font:700 20px/1.25 "Baloo 2",Nunito,sans-serif;padding:0;margin-bottom:10px}
+.pil{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--garis);border-radius:12px;padding:10px 14px;margin-bottom:8px;cursor:pointer;min-height:48px}
+.pil:hover{border-color:var(--dinding)}
+.pil:has(:checked){background:var(--lembut);border-color:var(--dinding)}
+.pil:has(:focus-visible){outline:3px solid var(--bata);outline-offset:2px}
+.pil input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--dinding)}
+button{font-weight:700;font-size:18px;line-height:1.2;min-height:46px;padding:9px 20px;border-radius:12px;border:0;background:var(--kuning);color:var(--tinta);cursor:pointer}
+button:hover{filter:brightness(1.07)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--bata);outline-offset:2px}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.dua-an{background:transparent;color:inherit;border:2px solid currentColor}
+button.kecil{font-size:16px;padding:6px 14px;min-height:44px}
+.baris{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bantu{background:var(--lembut);border-radius:12px;padding:12px 16px;margin:14px 0 0}
+.bantu ol{margin:0 0 10px;padding-left:22px}.bantu li{margin-bottom:6px}
+.ket{font-size:15px;margin:8px 0 0}
+.misi{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin:16px 0}
+.misi .kartu{display:flex;flex-direction:column;align-items:flex-start}
+.misi .kartu p{flex:1}.misi .bos{background:var(--ungu);color:#fff}
+.hasil{max-width:780px}
+.hasil section{border-top:2px solid var(--lembut);padding-top:12px;margin-top:12px}
+.hasil blockquote{margin:0 0 6px;font-weight:700}
+.efek{display:inline-block;background:var(--lembut);border-radius:10px;padding:6px 12px;font-weight:700}
+.efek.sakit{background:#fbe1dc;color:#7d1f10}
+textarea{width:100%;min-height:92px;font:17px/1.5 Nunito,system-ui,sans-serif;padding:12px;border-radius:12px;border:2px solid var(--garis);margin-bottom:12px;color:var(--tinta);background:#fff}
+.komp{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;border-top:2px solid var(--lembut);padding:12px 0}
+.komp .pip{border-color:var(--dinding)}.komp .pip.y{background:var(--dinding)}
+.kaki{margin-top:22px;font-size:15px}
+@keyframes guncang{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+@keyframes apung{50%{transform:translateY(-7px)}}
+.guncang{animation:guncang .18s 3}.apung{animation:apung 4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="adegan" aria-hidden="true"></div>
+<div id="hud" class="hud" hidden></div>
+<main class="isi" id="isi"><noscript>Permainan ini memerlukan JavaScript.</noscript></main>
+
+<!-- Data soal. k = kunci, n = catatan umpan balik. Salinan terbacanya ada di content/perpustakaan-kota.md;
+     jalankan `node qa/periksa.mjs` setelah mengubah salah satunya. -->
+<script type="application/json" id="soal">
+[
+{"id":"m1","komp":"L1","judul":"Papan Pengumuman yang Hilang",
+ "intro":"Papan pengumuman hilang ditelan kabut. Hanya isi beritanya yang tersisa. Temukan inti berita itu.",
+ "teks":"Perpustakaan Kota kini buka setiap hari Senin sampai Sabtu. Sejak bulan lalu, jumlah pengunjung anak-anak meningkat karena ada pojok baca dengan buku bergambar. Beberapa orang tua berharap jam buka diperpanjang hingga malam, agar anak-anak bisa membaca sepulang sekolah. Pengelola sedang mempertimbangkan usulan ini, tetapi masih menunggu hasil survei.",
+ "bukti":"Pengelola sedang mempertimbangkan usulan ini",
+ "soal":"Apa gagasan utama teks ini?",
+ "jawaban":[
+  {"t":"Perpustakaan buka setiap hari Senin sampai Sabtu.","n":"Ini keterangan pembuka. Coba tanyakan: apakah kalimat-kalimat berikutnya menjelaskan hari buka?"},
+  {"t":"Pojok baca buku bergambar menarik pengunjung anak-anak.","n":"Ini penyebab pengunjung bertambah. Itu satu rincian, belum mencakup hal yang dibahas di sisa teks."},
+  {"t":"Pengelola mempertimbangkan usulan perpanjangan jam buka.","k":true},
+  {"t":"Beberapa orang tua tidak setuju dengan jam buka perpustakaan saat ini.","n":"Teks hanya menyebut harapan beberapa orang tua. Berharap ada tambahan tidak sama dengan tidak setuju."}],
+ "alasan":[
+  {"t":"Karena jam buka disebut di kalimat pertama, dan kalimat pertama selalu berisi gagasan utama.","n":"Gagasan utama tidak selalu ada di kalimat pertama. Letaknya harus diperiksa dari isi, bukan dari urutan."},
+  {"t":"Karena pojok baca adalah bagian yang paling menarik bagi anak-anak.","n":"Bagian yang paling menarik belum tentu menjadi inti. Cari hal yang dijelaskan oleh kalimat-kalimat lain."},
+  {"t":"Karena kalimat-kalimat lain menjadi latar belakang atau penyebab munculnya usulan itu.","k":true},
+  {"t":"Karena orang tua yang berharap jam buka ditambah pasti tidak menyukai jam buka sekarang.","n":"Kata \"pasti\" di sini melompat terlalu jauh. Teks tidak menyebut perasaan orang tua tentang jam buka sekarang."}],
+ "umpan":"Gagasan utama adalah hal yang dijelaskan oleh kalimat-kalimat lain. Rincian memberi latar, penyebab, atau contoh. Periksa tiap kalimat: apakah ia menjelaskan sesuatu, atau ia yang dijelaskan?",
+ "petunjuk":["Jika teks ini dijadikan satu kalimat, apa yang paling penting?","Mulailah dengan memberi tanda pada tiap kalimat: mana yang hanya keterangan atau penyebab, dan mana yang dijelaskan oleh kalimat lain?","Contoh: \"Banyak siswa membawa bekal tanpa sayur. Kantin sekolah kini menambah menu sayur. Sup dan tumis tersedia setiap hari.\" Kalimat pertama adalah penyebab dan kalimat ketiga adalah rincian. Jadi gagasan utamanya: kantin menambah menu sayur."]},
+{"id":"m2","komp":"L2","judul":"Kabar Dari Dua Sumber",
+ "intro":"Kabut mencampur catatan dengan pendapat. Pisahkan keduanya.",
+ "teks":"Menurut catatan perpustakaan, 240 anak mengikuti kegiatan membaca bersama pada bulan lalu. Kegiatan ini sebaiknya diadakan setiap minggu, karena hanya kegiatan seperti inilah yang benar-benar membuat anak mau membaca.",
+ "bukti":"Menurut catatan perpustakaan",
+ "soal":"Kalimat mana yang merupakan fakta?",
+ "jawaban":[
+  {"t":"\"Kegiatan ini sebaiknya diadakan setiap minggu.\"","n":"Kata \"sebaiknya\" menunjukkan saran. Orang lain boleh punya saran yang berbeda."},
+  {"t":"\"Hanya kegiatan seperti inilah yang benar-benar membuat anak mau membaca.\"","n":"Kalimat ini terdengar yakin, tetapi teks tidak memberi bukti bahwa tidak ada kegiatan lain yang berhasil."},
+  {"t":"\"240 anak mengikuti kegiatan membaca bersama pada bulan lalu.\"","k":true},
+  {"t":"Tidak ada yang merupakan fakta.","n":"Baca lagi dari awal. Ada kalimat yang menyebut dari mana keterangannya berasal."}],
+ "alasan":[
+  {"t":"Karena angka dan catatan bisa diperiksa kebenarannya.","k":true},
+  {"t":"Karena kalimat itu terdengar yakin.","n":"Pendapat pun bisa diucapkan dengan yakin. Nada yakin tidak membuat sesuatu menjadi fakta."},
+  {"t":"Karena kalimat itu menggunakan kata \"sebaiknya\".","n":"Kata \"sebaiknya\" justru menandai saran, bukan fakta."},
+  {"t":"Karena teks tidak memberi sumber yang jelas untuk keterangan itu.","n":"Teks menyebut catatan perpustakaan. Itu sumber yang bisa diperiksa."}],
+ "umpan":"Fakta bisa diperiksa dengan data atau bukti. Opini menunjukkan sikap atau penilaian. Kata seperti \"sebaiknya\" atau \"paling\" bisa menjadi tanda opini, tetapi tetap periksa isinya: bisakah dibuktikan?",
+ "petunjuk":["Bisakah kalimat ini dibuktikan benar atau salah dengan data?","Ambil kalimat satu per satu. Untuk tiap kalimat, tanyakan: catatan atau alat apa yang bisa kupakai untuk memeriksanya?","Contoh: \"Kolam renang sekolah panjangnya 25 meter\" adalah fakta, karena bisa diukur. \"Kolam renang sekolah adalah yang terbaik di kota\" adalah opini, karena \"terbaik\" bergantung pada penilaian orang."]},
+{"id":"m3","komp":"L3","judul":"Siapa yang Datang Paling Awal?",
+ "intro":"Daftar hadir klub membaca tertutup kabut. Susun lagi dari keterangan yang tersisa.",
+ "teks":"Sebuah klub membaca memiliki empat anggota: Rani, Bima, Sita, dan Yoga. Setiap anggota membawa satu buku yang berbeda. Rani tidak membawa buku sejarah. Buku petualangan dibawa oleh anggota yang datang paling awal. Sita datang lebih awal dari Bima, tetapi tidak yang paling awal. Rani datang lebih lambat daripada Yoga. Bima membawa buku puisi.",
+ "bukti":"Sita datang lebih awal dari Bima, tetapi tidak yang paling awal. Rani datang lebih lambat daripada Yoga.",
+ "soal":"Kesimpulan apa yang paling didukung oleh teks?",
+ "jawaban":[
+  {"t":"Yoga datang paling awal dan membawa buku petualangan.","k":true},
+  {"t":"Sita datang paling awal dan membawa buku petualangan.","n":"Teks menyebut Sita tidak datang paling awal. Kesimpulan ini bertentangan dengan keterangan itu."},
+  {"t":"Rani datang paling awal dan membawa buku sejarah.","n":"Ada dua keterangan yang bertentangan: satu tentang waktu datang Rani, satu tentang bukunya."},
+  {"t":"Bima datang paling awal dan membawa buku puisi.","n":"Bukunya benar, tetapi periksa waktunya: ada yang datang lebih awal dari Bima."}],
+ "alasan":[
+  {"t":"Karena Sita bukan yang paling awal, Bima datang setelah Sita, dan Rani datang setelah Yoga.","k":true},
+  {"t":"Karena Sita datang lebih awal dari Bima, jadi Sita pasti yang paling awal.","n":"Lebih awal dari satu orang belum berarti paling awal dari semua orang."},
+  {"t":"Karena Rani tidak membawa buku sejarah, jadi Rani pasti datang paling awal.","n":"Keterangan tentang buku sejarah tidak memberi tahu siapa yang datang lebih dulu."},
+  {"t":"Karena Bima membawa buku puisi, jadi Bima datang paling awal.","n":"Yang terhubung dengan waktu datang adalah buku petualangan, bukan buku puisi."}],
+ "umpan":"Susun urutan datang terlebih dahulu dengan mencoret nama yang tidak mungkin paling awal. Setelah itu, hubungkan nama yang tersisa dengan bukunya.",
+ "petunjuk":["Perhatikan keterangan tentang waktu datang. Siapa saja yang tidak mungkin paling awal?","Tulis empat nama, lalu coret Sita, karena teks menyebut ia tidak datang paling awal. Lanjutkan dengan keterangan berikutnya.","Contoh: Ada Ani, Budi, dan Cici dalam lomba lari. Budi kalah dari Ani. Cici bukan juara satu. Coret Budi, coret Cici. Yang tersisa hanya Ani, jadi Ani juara satu."]},
+
+{"id":"p1","komp":"L1","judul":"Taman Baca Melati",
+ "teks":"Taman baca di Jalan Melati dulu sepi. Pengelola lalu menata ulang ruangannya. Rak dibuat lebih rendah, buku disusun menurut tema, dan lampu diganti dengan yang lebih terang. Setiap sore, seorang relawan membacakan cerita. Berkat perubahan itu, taman baca kini ramai dikunjungi anak-anak.",
+ "bukti":"Berkat perubahan itu, taman baca kini ramai dikunjungi anak-anak.",
+ "ucap":"Teks ini intinya tentang lampu! Bukankah lampu terang membuat orang mudah membaca?",
+ "soal":"Gagasan utama mana yang lebih tepat daripada ucapan Penjaga?",
+ "jawaban":[
+  {"t":"Rak buku di taman baca dibuat lebih rendah daripada sebelumnya.","n":"Ini sama seperti ucapan Penjaga tentang lampu: hanya satu dari beberapa perubahan."},
+  {"t":"Berbagai perubahan membuat taman baca menjadi ramai.","k":true},
+  {"t":"Seorang relawan membacakan cerita setiap sore.","n":"Ini satu kegiatan saja. Teks juga membahas hal lain yang ikut berubah."},
+  {"t":"Semua taman baca harus ditata ulang agar ramai.","n":"Teks hanya bercerita tentang satu taman baca. Kata \"semua\" dan \"harus\" terlalu jauh."}],
+ "alasan":[
+  {"t":"Karena rak rendah memudahkan anak-anak mengambil buku.","n":"Ini mungkin benar, tetapi menjelaskan manfaat rak, bukan inti seluruh teks."},
+  {"t":"Karena pernyataan itu mencakup rincian perubahan dan hasilnya.","k":true},
+  {"t":"Karena kegiatan yang disebut waktunya pasti paling penting.","n":"Keterangan waktu adalah rincian. Adanya waktu tidak membuat suatu kalimat menjadi inti."},
+  {"t":"Karena nasihat untuk banyak tempat lebih penting daripada cerita satu tempat.","n":"Gagasan utama harus berasal dari isi teks. Teks ini tidak memberi nasihat untuk tempat lain."}],
+ "umpan":"Gagasan utama harus bisa memayungi rincian. Coba letakkan tiap rincian (rak, buku, lampu, cerita) di bawah satu pernyataan. Pernyataan mana yang muat untuk semuanya?",
+ "petunjuk":["Lampu, rak, dan cerita sore adalah bagian dari sesuatu yang lebih besar. Apa itu?","Bandingkan keadaan taman baca di kalimat pertama dengan keadaannya di kalimat terakhir.","Contoh: \"Kebun sekolah dulu gersang. Siswa menanam bunga, membuat pagar, dan menyiram tiap pagi. Kini kebun itu rindang.\" Bunga dan pagar adalah rincian. Gagasan utamanya: perawatan siswa membuat kebun menjadi rindang."]},
+{"id":"p2","komp":"L1","judul":"Mata Kelelawar",
+ "teks":"Anggapan bahwa kelelawar itu buta ternyata keliru. Kelelawar memiliki mata yang berfungsi. Beberapa jenis pemakan buah bahkan mengandalkan penglihatan untuk mencari makan. Banyak jenis lain memakai pantulan suara saat terbang malam, tetapi mereka tetap bisa melihat.",
+ "bukti":"Anggapan bahwa kelelawar itu buta ternyata keliru.",
+ "ucap":"Gagasan utama selalu ada di kalimat terakhir! Jadi intinya adalah pantulan suara.",
+ "soal":"Apa gagasan utama teks itu sebenarnya?",
+ "jawaban":[
+  {"t":"Kelelawar tidak buta karena matanya bisa melihat.","k":true},
+  {"t":"Banyak kelelawar memakai pantulan suara saat terbang malam.","n":"Ini yang diinginkan Penjaga. Pantulan suara hanya muncul di satu kalimat, dan kalimat itu kembali membahas hal lain."},
+  {"t":"Beberapa kelelawar mencari buah dengan penglihatannya.","n":"Ini contoh. Tanyakan: contoh ini dipakai untuk mendukung pernyataan apa?"},
+  {"t":"Kelelawar memiliki penglihatan paling tajam di antara semua hewan.","n":"Teks tidak membandingkan kelelawar dengan hewan lain."}],
+ "alasan":[
+  {"t":"Karena kalimat-kalimat lain menjelaskan atau mendukung pernyataan itu.","k":true},
+  {"t":"Karena gagasan utama selalu terletak di kalimat terakhir dalam sebuah teks.","n":"Gagasan utama bisa ada di awal, tengah, atau akhir. Periksa isinya, bukan letaknya."},
+  {"t":"Karena contoh tentang makanan paling mudah diingat.","n":"Mudah diingat tidak sama dengan menjadi inti teks."},
+  {"t":"Karena pernyataan yang paling hebat pasti menjadi inti teks.","n":"Pernyataan yang terdengar hebat tetap harus didukung isi teks."}],
+ "umpan":"Jangan menentukan gagasan utama dari letak kalimat. Cari pernyataan yang didukung oleh kalimat-kalimat lain.",
+ "petunjuk":["Hal apa yang dibahas berulang kali dari awal sampai akhir?","Ambil kalimat kedua. Kalimat itu menjelaskan pernyataan yang mana?","Contoh: \"Semut ternyata hewan yang rapi bekerja sama. Ada yang mencari makan. Ada yang menjaga sarang.\" Kalimat kedua dan ketiga adalah contoh. Gagasan utamanya ada di awal: semut bekerja sama."]},
+{"id":"p3","komp":"L2","judul":"Buku Paling Seru",
+ "teks":"Buku \"Jejak di Pulau Karang\" terbit pada tahun 2019. Buku itu terdiri atas 96 halaman. Ceritanya paling seru di antara semua buku di rak ini. Bulan lalu, buku itu dipinjam 14 kali menurut catatan perpustakaan.",
+ "bukti":"Ceritanya paling seru di antara semua buku di rak ini.",
+ "ucap":"Buku ini paling seru. Itu fakta, sebab banyak yang meminjamnya!",
+ "soal":"Kalimat mana yang merupakan opini?",
+ "jawaban":[
+  {"t":"\"Buku itu terbit pada tahun 2019.\"","n":"Tahun terbit bisa dilihat di halaman depan buku. Jadi ini bisa diperiksa."},
+  {"t":"\"Buku itu terdiri atas 96 halaman.\"","n":"Jumlah halaman bisa dihitung. Jadi ini bisa diperiksa."},
+  {"t":"\"Ceritanya paling seru di antara semua buku di rak ini.\"","k":true},
+  {"t":"\"Bulan lalu, buku itu dipinjam 14 kali menurut catatan perpustakaan.\"","n":"Jumlah peminjaman bisa dicocokkan dengan catatan itu."}],
+ "alasan":[
+  {"t":"Karena tahun terbit sudah lewat, jadi tidak bisa diperiksa lagi.","n":"Kejadian yang sudah lewat tetap bisa diperiksa lewat catatan."},
+  {"t":"Karena setiap kalimat yang memuat angka adalah pendapat.","n":"Justru angka sering bisa diperiksa dengan menghitung atau melihat catatan."},
+  {"t":"Karena seru atau tidaknya cerita bergantung pada penilaian tiap orang.","k":true},
+  {"t":"Karena jumlah peminjam membuktikan seberapa seru cerita di dalam sebuah buku.","n":"Orang meminjam buku karena banyak sebab, misalnya tugas sekolah. Jumlah peminjam tidak mengukur keseruan."}],
+ "umpan":"Untuk tiap kalimat, tanyakan: adakah cara memeriksanya yang memberi hasil sama bagi semua orang? Jika hasilnya bergantung pada selera, kalimat itu opini.",
+ "petunjuk":["Kalimat mana yang jawabannya bisa berbeda untuk orang yang berbeda?","Mulai dari kalimat pertama. Bagaimana cara memeriksa tahun terbit? Lakukan hal yang sama untuk kalimat lain.","Contoh: \"Tas ini beratnya 2 kilogram\" bisa ditimbang, jadi fakta. \"Tas ini paling keren\" bergantung selera, jadi opini, walaupun banyak orang membelinya."]},
+{"id":"p4","komp":"L2","judul":"Lokakarya Hari Sabtu",
+ "teks":"Menurut daftar hadir, hanya 12 anak datang ke lokakarya menulis pada hari Sabtu. Lokakarya itu membosankan. Lokakarya berikutnya pasti lebih menyenangkan. Seharusnya semua peserta diberi hadiah.",
+ "bukti":"Menurut daftar hadir",
+ "ucap":"Ada kata \"hanya\" di kalimat pertama. Berarti kalimat itu pasti opini!",
+ "soal":"Kalimat mana yang sebenarnya merupakan fakta?",
+ "jawaban":[
+  {"t":"\"Lokakarya itu membosankan.\"","n":"Membosankan atau tidak bergantung pada perasaan tiap peserta."},
+  {"t":"\"Hanya 12 anak datang ke lokakarya menulis pada hari Sabtu.\"","k":true},
+  {"t":"\"Lokakarya berikutnya pasti lebih menyenangkan.\"","n":"Ini perkiraan tentang hal yang belum terjadi, dan \"menyenangkan\" bergantung pada penilaian orang."},
+  {"t":"\"Seharusnya semua peserta diberi hadiah.\"","n":"Kata \"seharusnya\" di sini menunjukkan saran atau keinginan penulis."}],
+ "alasan":[
+  {"t":"Karena orang yang hadir pasti sependapat tentang acaranya.","n":"Orang yang hadir di acara yang sama bisa punya pendapat berbeda."},
+  {"t":"Karena jumlah anak yang datang bisa dicocokkan dengan daftar hadir.","k":true},
+  {"t":"Karena kata \"pasti\" menunjukkan bahwa kalimat itu sudah terbukti.","n":"Kata \"pasti\" hanya menunjukkan keyakinan penulis. Buktinya tetap harus dicari."},
+  {"t":"Karena memberi hadiah adalah perbuatan baik.","n":"Perbuatan baik pun tetap bisa berupa saran. Yang ditanyakan adalah apa yang bisa dibuktikan."}],
+ "umpan":"Satu kata tidak cukup untuk menentukan fakta atau opini. Periksa isi kalimatnya: adakah data atau catatan yang bisa dipakai untuk membuktikannya?",
+ "petunjuk":["Jangan terpaku pada satu kata. Lihat apa yang bisa dibuktikan.","Cari keterangan sumber di dalam teks. Kalimat mana yang memakai sumber itu?","Contoh: \"Hanya ada dua kursi di ruang ini\" memuat kata \"hanya\", tetapi bisa dihitung. Jadi kalimat itu fakta. \"Kursi ini nyaman\" bergantung pada orang, jadi opini."]},
+{"id":"p5","komp":"L3","judul":"Lantai yang Basah",
+ "teks":"Pukul 15.00, lantai ruang baca kering. Pukul 16.00, lantai di bawah jendela yang terbuka sudah basah. Lantai di bagian lain tetap kering. Di luar, jalan dan halaman juga basah, padahal sebelumnya kering. Bima terakhir terlihat di ruang itu kemarin.",
+ "bukti":"Di luar, jalan dan halaman juga basah, padahal sebelumnya kering.",
+ "ucap":"Pasti Bima menumpahkan air! Ia sering ceroboh.",
+ "soal":"Kesimpulan apa yang paling didukung oleh teks?",
+ "jawaban":[
+  {"t":"Bima menumpahkan air di dekat jendela.","n":"Periksa kapan Bima terakhir terlihat di ruang itu. Apakah cocok dengan waktu lantai menjadi basah?"},
+  {"t":"Atap bocor di seluruh ruang baca.","n":"Jika seluruh atap bocor, bagian lantai lain juga akan basah. Teks menyebut sebaliknya."},
+  {"t":"Air hujan masuk lewat jendela yang terbuka.","k":true},
+  {"t":"Semua buku di ruang baca menjadi rusak karena lantainya basah.","n":"Teks tidak menyebut keadaan buku sama sekali."}],
+ "alasan":[
+  {"t":"Karena orang yang sering ceroboh pasti menjadi penyebab setiap kejadian seperti ini.","n":"Kebiasaan seseorang bukan bukti bahwa ia melakukannya kali ini."},
+  {"t":"Karena lantai yang basah selalu berarti atap bocor.","n":"Lantai bisa basah karena banyak hal. Kata \"selalu\" membuat alasan ini keliru."},
+  {"t":"Karena bagian luar ikut basah dan di dalam hanya bawah jendela yang basah.","k":true},
+  {"t":"Karena air di lantai pasti merusak semua benda di ruangan.","n":"Ini dugaan yang berlebihan. Teks tidak memberi bukti tentang kerusakan."}],
+ "umpan":"Kesimpulan yang kuat cocok dengan semua keterangan dalam teks. Jika satu keterangan saja bertentangan, kesimpulan itu perlu diganti.",
+ "petunjuk":["Bagian mana saja yang basah, dan bagian mana yang tetap kering?","Coba uji tuduhan Penjaga: kapan Bima terakhir terlihat, dan kapan lantai menjadi basah?","Contoh: Tanah di bawah keran basah, tanah lain kering, dan keran masih menetes. Kesimpulannya: air berasal dari keran. Jika hujan penyebabnya, seluruh tanah akan basah."]},
+{"id":"p6","komp":"L3","judul":"Catatan Peminjaman",
+ "teks":"Minggu lalu, anak-anak meminjam 45 buku cerita, 20 buku sains, dan 15 buku sejarah. Minggu ini, mereka meminjam 45 buku cerita, 30 buku sains, dan 15 buku sejarah.",
+ "bukti":["20 buku sains","30 buku sains"],
+ "ucap":"Buku sains naik! Bulan depan buku sains pasti mengalahkan semua buku lain.",
+ "soal":"Kesimpulan mana yang didukung oleh catatan itu?",
+ "jawaban":[
+  {"t":"Bulan depan buku sains akan paling banyak dipinjam.","n":"Catatan hanya memuat dua minggu. Teks tidak memberi tahu apa yang terjadi bulan depan."},
+  {"t":"Anak-anak tidak menyukai buku sejarah.","n":"Masih ada 15 buku sejarah yang dipinjam tiap minggu. Catatan juga tidak menjelaskan perasaan anak-anak."},
+  {"t":"Minggu ini buku sains paling banyak dipinjam.","n":"Bandingkan lagi angka ketiga jenis buku pada minggu ini."},
+  {"t":"Dari minggu lalu ke minggu ini, hanya peminjaman buku sains yang naik.","k":true}],
+ "alasan":[
+  {"t":"Karena sesuatu yang naik minggu ini akan terus naik.","n":"Kenaikan satu kali belum menunjukkan apa yang akan terjadi selanjutnya."},
+  {"t":"Karena angka yang paling kecil berarti tidak ada yang suka.","n":"Angka kecil tidak sama dengan nol, dan jumlah pinjaman bukan ukuran rasa suka."},
+  {"t":"Karena yang kenaikannya terbesar pasti jumlahnya juga terbesar.","n":"Kenaikan dan jumlah adalah dua hal berbeda. Periksa jumlah tiap jenis buku."},
+  {"t":"Karena angka buku sains berubah dari 20 ke 30, sedangkan angka lainnya tetap.","k":true}],
+ "umpan":"Bandingkan angka jenis buku yang sama pada dua minggu itu. Simpulkan hanya yang terlihat dari catatan, jangan menambah ramalan atau perasaan.",
+ "petunjuk":["Catatan ini memuat waktu apa saja? Apakah ada keterangan tentang bulan depan?","Mulai dari buku cerita: berapa minggu lalu, dan berapa minggu ini? Lakukan juga untuk dua jenis lainnya.","Contoh: Senin terjual 10 roti dan 5 susu. Selasa terjual 10 roti dan 8 susu. Kesimpulan yang didukung: penjualan susu naik. \"Besok susu pasti habis\" tidak didukung."]}
+]
+</script>
+
+<script>
+{
+const SOAL=JSON.parse(document.getElementById('soal').textContent), q=id=>SOAL.find(s=>s.id===id);
+const MISI=['m1','m2','m3'], BOS=['p1','p2','p3','p4','p5','p6'];
+const KOMP={L1:'Menemukan gagasan utama',L2:'Membedakan fakta dan opini',L3:'Menarik kesimpulan'};
+// Angka permainan. Ubah di sini saat menyetel tingkat kesulitan.
+const FOKUS=3, KABUT=12, KUAT=5, LEMAH=1, BIAYA_SOROT=2, NALAR_MAKS=5, JEDA_SESI=30*60e3, INGATAN_MAKS=2;
+const KUNCI='negeri-nalar-v1';
+const awal=()=>({sesi:0,tutup:true,waktu:0,layar:'judul',fokus:FOKUS,nalar:0,beruntun:0,gratis:0,misi:{},menang:0,bukti:{},lencana:{},ingatan:[],antreIngatan:[],dicoba:{},muncul:{},bantu:{},laga:null,aktif:null,hasil:null,catatan:[],draf:''});
+let S=awal(), tersimpan=true;
+try{const d=JSON.parse(localStorage.getItem(KUNCI)); if(d)S={...awal(),...d}; localStorage.setItem(KUNCI+'-uji','1'); localStorage.removeItem(KUNCI+'-uji')}catch{tersimpan=false}
+const simpan=()=>{S.waktu=Date.now();try{localStorage.setItem(KUNCI,JSON.stringify(S))}catch{tersimpan=false}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const acak=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=id=>document.getElementById(id);
+const bantu=id=>S.bantu[id]??={p:0,g:0,sorot:false};
+const buktiUntuk=k=>Object.entries(S.bukti).filter(([id])=>q(id).komp===k);
+
+/* ---------- Gambar ---------- */
+const rak=(x,w,warna)=>{let b='';for(let r=0;r<4;r++){let cx=x+8,i=0;while(cx<x+w-16){const bw=9+((i*7+r*5+x)%9),h=40+((i*11+r*13)%16);b+=`<rect x="${cx}" y="${92+r*72-h}" width="${bw}" height="${h}" rx="1.5" fill="${warna[(i*3+r)%warna.length]}"/>`;cx+=bw+2;i++}b+=`<rect x="${x}" y="${92+r*72}" width="${w}" height="9" fill="#7a3d1d"/><rect x="${x}" y="${101+r*72}" width="${w}" height="5" fill="#00000038"/>`}
+ return `<rect x="${x-8}" y="18" width="${w+16}" height="302" fill="#5b2b13"/><rect x="${x}" y="26" width="${w}" height="290" fill="#3b1a0b"/>${b}<rect x="${x-8}" y="18" width="7" height="302" fill="#9a5228"/>`};
+const buku=['#e2533b','#ffd23f','#2f9aa5','#f2eee2','#7b55b8','#ef8f3c'];
+const dara=`<g class="dara"><g transform="translate(250 176)"><ellipse cx="42" cy="186" rx="52" ry="9" fill="#00000045"/><path d="M26 128h13v52H24zM46 128h13l2 52H48z" fill="#8a5033"/><path d="M18 178h22v9H14q0-7 4-9zM47 178h19q6 3 6 9H47z" fill="#16262c"/><path d="M14 72q28-16 56 0l9 66H6z" fill="#fff"/><path d="M52 66q12 1 18 6l9 66H58z" fill="#d5e6ea"/><path d="M8 118h69l4 28H3z" fill="#b6322a"/><path d="M56 118h21l4 28H60z" fill="#8c2019"/><path d="M34 66l8 9 8-9 1 30-9 10-9-10z" fill="#b6322a"/><path d="M68 76l26 22-7 9-24-17z" fill="#fff"/><circle cx="92" cy="102" r="7" fill="#a5643f"/><path d="M14 76L2 112l9 3 12-28z" fill="#fff"/><circle cx="6" cy="117" r="7" fill="#a5643f"/><path d="M14 38Q8 84 20 84l44 0q12 0 6-46z" fill="#22140f"/><circle cx="42" cy="38" r="28" fill="#b9744b"/><path d="M12 42Q8 4 42 4t30 38q-8-18-26-20-20 0-34 20z" fill="#22140f"/><path d="M58 6q12-8 16 2-4 8-14 6z" fill="#ffd23f"/><circle cx="36" cy="42" r="3.4" fill="#1a1010"/><circle cx="57" cy="42" r="3.4" fill="#1a1010"/><path d="M42 53q6 5 12 0" stroke="#5b2413" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M84 88l20-6 22 6v28l-22-5-20 5z" fill="#ffd23f"/><path d="M104 82v29l22 5V88z" fill="#e0ad15"/></g></g>`;
+const petik=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 16Q0 2 14 0v6q-6 2-6 8h6v14H0zM20 16Q20 2 34 0v6q-6 2-6 8h6v14H20z" fill="#ffd23f"/>`;
+const penjaga=k=>`<g class="${k}"><g class="apung"><ellipse cx="850" cy="366" rx="118" ry="13" fill="#00000045"/><path d="M850 42c-62 0-84 62-88 128-4 72-34 118-48 190q26-16 44 0 22-18 46 0 24-18 46 0 24-18 46 0 22-18 46 0 20-14 44 0c-14-72-44-118-48-190-4-66-26-128-88-128z" fill="#5b3a97"/><path d="M850 42c62 0 84 62 88 128 4 72 34 118 48 190q-24-14-44 0-24-18-46 0c20-90 22-240-46-318z" fill="#402672"/><path d="M850 76c-40 0-52 34-52 66s22 54 52 54 52-22 52-54-12-66-52-66z" fill="#1b0f35"/>${petik(806,118,1.05)}${petik(858,118,1.05)}<path d="M762 214q-58 6-78 52l16 10q22-26 62-26zM938 214q58 6 78 52l-16 10q-22-26-62-26z" fill="#6d4bab"/><path d="M640 232l56-10 10 62-56 10z" fill="#fff"/><path d="M650 246l36-6m-34 18l40-7m-37 19l28-5" stroke="#9a86c4" stroke-width="4"/><path d="M1006 226l54 14-14 60-54-14z" fill="#f0eaff"/><path d="M1014 244l34 9m-38 5l38 10m-42 3l26 7" stroke="#9a86c4" stroke-width="4"/><path d="M792 226h116l10 66-68 14-68-14z" fill="#fff"/><path d="M850 226h58l10 66-68 14z" fill="#ddd2f3"/><path d="M806 246h34m-36 16h36m-38 16h38m22-32h32m-32 16h34m-34 16h36" stroke="#8a72bd" stroke-width="4"/></g></g>`;
+const gumpal=k=>`<g class="${k}"><g class="apung"><ellipse cx="830" cy="362" rx="90" ry="11" fill="#00000040"/><path d="M748 338q-40-8-28-46 8-24 34-22-6-52 40-60 26-44 70-16 48-14 56 34 46 6 36 52 30 46-26 58z" fill="#c9b8ea"/><path d="M864 194q48-14 56 34 46 6 36 52 30 46-26 58H850q60-60 14-144z" fill="#a58fd3"/><path d="M788 262l28 10M878 262l-28 10" stroke="#35205f" stroke-width="7" stroke-linecap="round"/><circle cx="804" cy="284" r="9" fill="#35205f"/><circle cx="862" cy="284" r="9" fill="#35205f"/><path d="M810 316q23-16 46 0" stroke="#35205f" stroke-width="6" fill="none" stroke-linecap="round"/></g></g>`;
+const kabut=o=>o<=0?'':`<g fill="#c9b8ea" opacity="${o}">${[-1200,0,1200].map(x=>`<g transform="translate(${x})"><path d="M0 322q80-44 170-14 90-40 190 2 110-46 210-4 110-44 220 0 100-38 200 2 110-30 210 6v86H0z"/><path opacity=".55" d="M0 262q120-46 250-4 120-50 240 6 140-60 270-4 120-44 230 4 110-34 210 4v132H0z"/></g>`).join('')}</g>`;
+function adegan(musuh,o,besar,kena){
+ $('adegan').className=besar?'besar':'';
+ $('adegan').innerHTML=`<svg preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe28a"/><stop offset="1" stop-color="#ff9f59"/></linearGradient></defs><rect x="-1200" width="3600" height="400" fill="#137380"/>${[-470,-230,1240,1480].map(x=>rak(x,190,buku)).join('')}${rak(20,190,buku)}${rak(990,190,buku)}${rak(400,62,buku)}${rak(738,62,buku)}<path d="M492 322V126a108 108 0 01216 0v196z" fill="#0a3f48"/><path d="M506 322V128a94 94 0 01188 0v194z" fill="url(#g)"/><circle cx="642" cy="124" r="26" fill="#fff6d2"/><path d="M506 262q40-34 84-8 50-40 104 2v66H506z" fill="#d4603f"/><path d="M546 262v-44l22-18 22 18v44zM612 268v-62h34v62z" fill="#a83e29"/><path d="M595 34h10v288h-10zM506 176h188v9H506z" fill="#0a3f48"/><path d="M-1200 320h3600v80h-3600z" fill="#b0622f"/><path d="M-1200 320h3600v7h-3600z" fill="#d58a4c"/><path d="M-1200 356h3600M180 327l-60 73M420 327l-30 73M780 327l30 73M1020 327l60 73" stroke="#8a4519" stroke-width="3"/><path d="M506 327h188l90 73H416z" fill="#ffb65c" opacity=".5"/>${dara}<g class="musuh">${musuh==='bos'?penjaga(kena||''):musuh==='kabut'?gumpal(kena||''):''}</g>${kabut(o)}</svg>`;bingkai()}
+// Seluruh tinggi adegan selalu terlihat. Di layar sempit, tokoh digeser mendekat.
+function bingkai(){const v=$('adegan').firstElementChild;if(!v)return;const w=Math.min(2300,v.clientWidth/v.clientHeight*400)||1200,d=Math.max(0,Math.min(140,(1020-w)/2.6));v.setAttribute('viewBox',`${600-w/2} 0 ${w} 400`);v.querySelector('.dara').setAttribute('transform',`translate(${d*.55})`);v.querySelector('.musuh').setAttribute('transform',`translate(${-d})`)}
+addEventListener('resize',bingkai);
+const sisaKabut=()=>S.menang?0:.9-.2*MISI.filter(m=>S.misi[m]).length;
+
+/* ---------- Aturan ---------- */
+function mulaiSesi(){
+ if(S.sesi&&!S.tutup&&Date.now()-S.waktu<JEDA_SESI)return lanjut();
+ S.sesi++;S.tutup=false;S.fokus=FOKUS;S.nalar=0;S.beruntun=0;S.gratis=0;S.dicoba={};S.bantu={};S.laga=null;S.aktif=null;S.hasil=null;
+ S.antreIngatan=S.ingatan.slice(0,INGATAN_MAKS);
+ if(S.antreIngatan.length)return ajukan(S.antreIngatan.shift(),'ingatan');
+ ke('peta')}
+function lanjut(){ke(S.hasil?'hasil':S.aktif?'soal':'peta')}
+function ajukan(id,mode){
+ const s=q(id);S.aktif={id,mode,uj:acak(s.jawaban.length),ua:acak(s.alasan.length),j:null,a:null};S.hasil=null;S.muncul[id]=(S.muncul[id]||0)+1;ke('soal')}
+function mulaiBos(){
+ if(!S.laga){
+  const nilai=id=>(S.bukti[id]?10:0)+(S.muncul[id]||0), per=k=>BOS.filter(id=>q(id).komp===k).sort((a,b)=>nilai(a)-nilai(b));
+  const p=Object.keys(KOMP).map(per);S.fokus=FOKUS;S.laga={hp:KABUT,antre:[...p.map(x=>x[0]),...p.map(x=>x[1])]}}
+ giliran()}
+function giliran(){const a=S.laga.antre,id=a.shift();a.push(id);ajukan(id,'bos')}
+function jawab(){
+ const A=S.aktif,s=q(A.id),b=bantu(A.id),jb=!!s.jawaban[A.j].k,ab=!!s.alasan[A.a].k,jenis=jb?(ab?'kuat':'lemah'):'salah';
+ const pertama=!S.dicoba[A.id], h={id:A.id,mode:A.mode,j:A.j,a:A.a,jenis,rusak:0,nalar:0,bukti:false,lencana:false,jatuh:false,menang:false};
+ S.dicoba[A.id]=1;
+ if(jb){S.beruntun++;if(S.beruntun>1&&S.nalar<NALAR_MAKS){S.nalar++;h.nalar=1}}else S.beruntun=0;
+ if(jenis==='kuat'){
+  S.ingatan=S.ingatan.filter(x=>x!==A.id);
+  if(pertama){h.bukti=!S.bukti[A.id];(S.bukti[A.id]??=[]).includes(S.sesi)||S.bukti[A.id].push(S.sesi);
+   const bk=buktiUntuk(s.komp);
+   if(!S.lencana[s.komp]&&bk.length>=3&&new Set(bk.flatMap(([,v])=>v)).size>=2){S.lencana[s.komp]=S.sesi;h.lencana=true}}
+ }else if(!S.ingatan.includes(A.id))S.ingatan.push(A.id);
+ if(jb&&A.mode==='misi'&&S.misi[A.id]!=='kuat')S.misi[A.id]=jenis;
+ if(A.mode==='bos'&&jb){h.rusak=jenis==='kuat'?KUAT-Math.max(0,b.p-b.g):LEMAH;S.laga.hp=Math.max(0,S.laga.hp-h.rusak);if(!S.laga.hp){h.menang=true;S.menang++}}
+ if(!jb&&A.mode!=='ingatan'){S.fokus--;
+  if(S.fokus<=0){h.jatuh=true;S.fokus=FOKUS;S.gratis++;if(S.laga&&A.mode==='bos')S.laga.hp=KABUT}}
+ delete S.bantu[A.id];S.aktif=null;S.hasil=h;ke('hasil')}
+function usaiHasil(){
+ const h=S.hasil;S.hasil=null;
+ if(h.menang){S.laga=null;return ke('refleksi')}
+ if(h.mode==='bos'&&!h.jatuh)return giliran();
+ if(h.mode==='ingatan'&&S.antreIngatan.length)return ajukan(S.antreIngatan.shift(),'ingatan');
+ ke('peta')}
+
+/* ---------- Layar ---------- */
+const pip=(n,m,k='')=>Array.from({length:m},(_,i)=>`<span class="pip ${k} ${i<n?'y':''}"></span>`).join('');
+function hud(){
+ const el=$('hud');el.hidden=S.layar==='judul';if(el.hidden)return;
+ const bos=S.laga&&(S.aktif?.mode==='bos'||S.hasil?.mode==='bos');
+ el.innerHTML=`<div><span><b>Fokus</b><span role="img" aria-label="${S.fokus} dari ${FOKUS}">${pip(S.fokus,FOKUS)}</span></span><span><b>Nalar</b><span role="img" aria-label="${S.nalar} dari ${NALAR_MAKS}">${pip(S.nalar,NALAR_MAKS,'n')}</span></span>${bos?`<span><b>Kabut Penjaga</b><span class="bar"><i style="width:${S.laga.hp/KABUT*100}%"></i></span> ${S.laga.hp}</span>`:''}${S.layar==='peta'?'<button class="kecil dua-an" data-a="buku">Buku Kompetensi</button>':''}</div>`}
+const L={
+judul(){
+ adegan('bos',.55,true);
+ const ada=S.sesi>0, jalan=ada&&!S.tutup&&Date.now()-S.waktu<JEDA_SESI;
+ return `<h1 tabindex="-1">Negeri Nalar: Perpustakaan Kota</h1>
+ <p>Kabut Tebak membuat warga Negeri Nalar asal menebak. Kamu adalah Dara, siswi magang yang bertugas menjernihkan Perpustakaan Kota. Setiap kali menjawab, sertakan alasanmu. Di sini tebakan tidak cukup.</p>
+ <div class="baris"><button data-a="mulai">${jalan?'Lanjutkan permainan':ada?'Mulai sesi baru':'Mulai petualangan'}</button>${ada?'<button class="dua-an" data-a="buku">Buku Kompetensi</button>':''}</div>
+ <p class="kaki">Prototipe untuk uji coba. Satu sesi sekitar 10–15 menit. ${tersimpan?'Kemajuan disimpan di peramban ini saja.':'Peramban ini tidak mengizinkan penyimpanan, jadi kemajuan hilang saat halaman ditutup.'}</p>`},
+peta(){
+ adegan(null,sisaKabut());
+ const siap=MISI.every(m=>S.misi[m]);
+ return `<h2 tabindex="-1">${S.menang?'Perpustakaan sudah jernih':siap?'Penjaga Kutipan menunggumu':'Pilih misi untuk menipiskan kabut'}</h2>
+ ${S.gratis?`<p>Kamu punya ${S.gratis} petunjuk gratis. Petunjuk gratis tidak mengurangi kekuatan serangan.</p>`:''}
+ <div class="misi">${MISI.map((m,i)=>`<div class="kartu"><h3>Misi ${i+1}: ${esc(q(m).judul)}</h3><p>${esc(q(m).intro)}</p><p class="ket"><b>${S.misi[m]==='kuat'?'Selesai dengan alasan kuat':S.misi[m]?'Selesai, alasannya masih bisa diperkuat':'Belum selesai'}</b></p><button class="kecil" data-a="misi" data-id="${m}">${S.misi[m]?'Mainkan lagi':'Mulai misi'}</button></div>`).join('')}
+ <div class="kartu bos"><h3>Penjaga Kutipan</h3><p>Ucapannya meyakinkan, tetapi tidak selalu didukung bukti. Ujilah setiap ucapannya.</p><p class="ket"><b>${siap?(S.menang?`Sudah dikalahkan ${S.menang} kali`:'Siap dihadapi'):'Terbuka setelah tiga misi selesai'}</b></p><button class="kecil" data-a="bos" ${siap?'':'disabled'}>${S.menang?'Tantang lagi':'Hadapi Penjaga'}</button></div></div>
+ <button class="dua-an kecil" data-a="tutup">Selesai untuk hari ini</button>`},
+soal(){
+ const A=S.aktif,s=q(A.id),b=bantu(A.id);
+ adegan(A.mode==='bos'?'bos':'kabut',A.mode==='bos'?.35:.5);
+ let t=esc(s.teks);if(b.sorot)for(const k of [s.bukti].flat())t=t.replace(esc(k),m=>`<mark>${m}</mark>`);
+ const pilih=(jns,arr,urut,v)=>urut.map(i=>`<label class="pil"><input type="radio" name="${jns}" id="${jns}${i}" value="${i}" ${v===i?'checked':''}><span>${esc(arr[i].t)}</span></label>`).join('');
+ const biaya=Math.max(0,b.p-b.g);
+ return `<h2 tabindex="-1">${A.mode==='ingatan'?'Ingatan Kabut: ':''}${esc(s.judul)}</h2>${A.mode==='ingatan'?'<p>Soal ini pernah membuatmu ragu. Coba lagi dengan tenang. Fokusmu tidak berkurang di sini.</p>':''}
+ <div class="dua"><div class="lekat"><div class="kartu"><div class="teks">${t}</div>
+ <div class="bantu">${b.p?`<ol>${s.petunjuk.slice(0,b.p).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}<div class="baris">${b.p<3?`<button class="kecil dua-an" data-a="petunjuk">${['Minta petunjuk','Minta langkah pertama','Lihat contoh serupa'][b.p]}</button>`:''}${b.sorot?'':`<button class="kecil dua-an" data-a="sorot" ${S.nalar<BIAYA_SOROT?'disabled':''}>Sorot bukti (${BIAYA_SOROT} Nalar)</button>`}</div>
+ <p class="ket">${A.mode==='bos'?`Kekuatan serangan jika jawaban dan alasanmu tepat: ${KUAT-biaya}.`:'Ada tiga tingkat petunjuk.'}${S.gratis&&b.p<3?' Petunjuk berikutnya gratis.':A.mode==='bos'&&b.p<3?' Setiap petunjuk menguranginya 1.':''}</p></div></div></div>
+ <form class="kartu" id="form">${s.ucap?`<div class="ucap"><b>Penjaga Kutipan:</b> “${esc(s.ucap)}”</div>`:''}
+ <fieldset><legend>${esc(s.soal)}</legend>${pilih('j',s.jawaban,A.uj,A.j)}</fieldset>
+ <div id="langkah2" ${A.j===null?'hidden':''}><fieldset><legend>Apa alasan yang mendukung jawabanmu?</legend>${pilih('a',s.alasan,A.ua,A.a)}</fieldset></div>
+ <div class="baris"><button type="submit" id="kirim" ${A.j===null||A.a===null?'disabled':''}>${A.mode==='bos'?'Serang':'Kirim jawaban'}</button>${A.mode==='misi'?'<button type="button" class="dua-an" data-a="peta">Kembali ke peta</button>':''}</div></form></div>`},
+hasil(){
+ const h=S.hasil,s=q(h.id),j=s.jawaban[h.j],a=s.alasan[h.a],kunciA=s.alasan.find(x=>x.k);
+ adegan(h.menang||(h.mode!=='bos'&&h.jenis!=='salah')?null:h.mode==='bos'?'bos':'kabut',h.menang?0:.4,false,h.rusak?'guncang':'');
+ const judul={kuat:'Jawaban dan alasanmu tepat',lemah:'Jawabanmu tepat, alasannya belum',salah:'Jawabanmu belum tepat'}[h.jenis];
+ const ef=[];if(h.rusak)ef.push(`<span class="efek">${h.jenis==='kuat'?'Serangan kuat':'Serangan lemah'}: kabut Penjaga berkurang ${h.rusak}</span>`);
+ if(h.nalar)ef.push('<span class="efek">Nalar bertambah 1</span>');
+ if(h.bukti)ef.push(`<span class="efek">Bukti baru di Buku Kompetensi</span>`);
+ if(h.lencana)ef.push(`<span class="efek">Lencana diraih: ${KOMP[s.komp]}</span>`);
+ if(h.jenis==='salah'&&h.mode!=='ingatan')ef.push(`<span class="efek sakit">${h.mode==='bos'?'Penjaga':'Kabut'} menyerang: Fokus berkurang 1</span>`);
+ const isi=h.jenis==='kuat'?`<section><h3>Mengapa tepat</h3><blockquote>${esc(a.t)}</blockquote><p>${esc(s.umpan)}</p></section>`
+ :h.jenis==='lemah'?`<section><h3>Alasan yang kamu pilih</h3><blockquote>${esc(a.t)}</blockquote><p>${esc(a.n)}</p></section><section><h3>Alasan yang lebih tepat</h3><blockquote>${esc(kunciA.t)}</blockquote><p>${esc(s.umpan)}</p></section>`
+ :`<section><h3>Di sini jalanmu berbeda</h3><blockquote>${esc(j.t)}</blockquote><p>${esc(j.n)}</p></section><section><h3>Tentang alasanmu</h3><blockquote>${esc(a.t)}</blockquote><p>${a.k?'Alasan ini sebenarnya kuat, tetapi tidak cocok dengan jawaban yang kamu pilih. Jawaban mana yang lebih cocok?':esc(a.n)}</p></section><section><h3>Langkah berpikir yang bisa dipakai</h3><p>${esc(s.umpan)}</p></section>`;
+ return `<div class="kartu hasil"><h2 tabindex="-1">${judul}</h2><div class="baris">${ef.join('')}</div>${isi}
+ ${h.jatuh?`<section><h3>Fokusmu habis, tetapi perjalanan belum selesai</h3><p>Dara kembali ke titik simpan. Fokus pulih dan kamu mendapat satu petunjuk gratis.${h.mode==='bos'?' Kabut Penjaga juga pulih.':''}</p></section>`:''}
+ <button data-a="usai">${h.menang?'Lihat perpustakaan yang jernih':h.mode==='bos'&&!h.jatuh?'Giliran berikutnya':h.mode==='ingatan'?'Lanjut':'Kembali ke peta'}</button></div>`},
+refleksi(){
+ adegan(null,0);
+ return `<div class="kartu hasil"><h2 tabindex="-1">Kabut pergi dari Perpustakaan Kota</h2><p>Penjaga Kutipan menutup bukunya. “Ucapanku terdengar meyakinkan, tetapi kamu meminta bukti.”</p>
+ <label for="catatan"><h3>Tulis di Buku Perjalanan</h3>Tulis satu kalimat: aturan apa yang kamu temukan hari ini?</label>
+ <textarea id="catatan" maxlength="300">${esc(S.draf)}</textarea>
+ <div class="baris"><button data-a="catat">Simpan catatan</button><button class="dua-an" data-a="buku">Lewati</button></div></div>`},
+buku(){
+ adegan(null,sisaKabut());
+ return `<div class="kartu"><h2 tabindex="-1">Buku Kompetensi</h2><p>Lencana diraih setelah tiga soal berbeda dijawab tepat beserta alasannya, dalam dua sesi yang berbeda. Hanya percobaan pertama di tiap sesi yang dihitung.</p>
+ ${Object.entries(KOMP).map(([k,n])=>{const b=buktiUntuk(k),s=new Set(b.flatMap(([,v])=>v)).size,c=Math.min(3,b.length);return `<div class="komp"><div><h3>${n}</h3>${S.lencana[k]?'<b>Lencana diraih</b>':`${c} dari 3 soal, ${Math.min(2,s)} dari 2 sesi`}</div><span role="img" aria-label="${c} dari 3 soal">${pip(c,3)}</span></div>`}).join('')}
+ <h3 style="margin-top:14px">Buku Perjalanan</h3>${S.catatan.length?S.catatan.map(c=>`<p>Sesi ${c.sesi}: ${esc(c.teks)}</p>`).join(''):'<p>Belum ada catatan. Kamu bisa menulis setelah mengalahkan Penjaga.</p>'}
+ <div class="baris"><button data-a="${S.tutup?'judul':'peta'}">${S.tutup?'Ke halaman judul':'Ke peta'}</button>${S.tutup?'':'<button class="dua-an" data-a="tutup">Selesai untuk hari ini</button>'}<button class="dua-an" data-a="hapus">Hapus kemajuan</button></div></div>`},
+hapus(){
+ adegan(null,.5);
+ return `<div class="kartu hasil"><h2 tabindex="-1">Hapus semua kemajuan?</h2><p>Lencana, bukti, dan catatan di peramban ini akan hilang dan tidak bisa dikembalikan.</p><div class="baris"><button data-a="buku">Batal</button><button class="dua-an" data-a="hapusYa">Ya, hapus</button></div></div>`}
+};
+function gambar(fokus){const html=L[S.layar]();hud();$('isi').innerHTML=html;if(fokus)$('isi').querySelector('h1,h2')?.focus({preventScroll:true})}
+function ke(l){S.layar=l;simpan();gambar(true);scrollTo(0,0)}
+
+const AKSI={mulai:mulaiSesi,usai:usaiHasil,bos:mulaiBos,
+ buku:()=>ke('buku'),judul:()=>ke('judul'),hapus:()=>ke('hapus'),
+ peta:()=>{S.aktif=null;ke('peta')},
+ misi:b=>ajukan(b.dataset.id,'misi'),
+ tutup:()=>{S.tutup=true;S.aktif=S.hasil=S.laga=null;ke('judul')},
+ hapusYa:()=>{S=awal();ke('judul')},
+ petunjuk:()=>{const b=bantu(S.aktif.id);b.p++;if(S.gratis){S.gratis--;b.g++}simpan();gambar();$('isi').querySelector('[data-a=petunjuk],[data-a=sorot]')?.focus({preventScroll:true})},
+ sorot:()=>{if(S.nalar<BIAYA_SOROT)return;S.nalar-=BIAYA_SOROT;bantu(S.aktif.id).sorot=true;simpan();gambar()},
+ catat:()=>{const t=$('catatan').value.trim();if(!t){$('catatan').focus();return}S.catatan.push({sesi:S.sesi,teks:t});S.draf='';ke('buku')}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)AKSI[b.dataset.a](b)});
+document.addEventListener('change',e=>{const n=e.target.name;if(!S.aktif||(n!=='j'&&n!=='a'))return;S.aktif[n]=+e.target.value;simpan();$('langkah2').hidden=S.aktif.j===null;$('kirim').disabled=S.aktif.j===null||S.aktif.a===null});
+document.addEventListener('input',e=>{if(e.target.id==='catatan'){S.draf=e.target.value;simpan()}});
+document.addEventListener('submit',e=>{e.preventDefault();if(S.aktif&&S.aktif.j!==null&&S.aktif.a!==null)jawab()});
+// Halaman selalu dibuka di judul, kecuali refleksi yang belum disimpan.
+if(S.layar!=='refleksi')S.layar='judul';
+gambar(false);
+}
+</script>
+</body>
+</html>

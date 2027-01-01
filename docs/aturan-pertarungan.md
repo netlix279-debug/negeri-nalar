@@ -48,3 +48,16 @@ Setiap petunjuk mengurangi bonus pada giliran tersebut, tetapi tidak menghentika
 
 - Semua kunci jawaban dan alasan harus diverifikasi sebelum digunakan (lihat `qa/` jika sudah dibuat).
 - Pilihan alasan yang salah harus berasal dari kesalahan umum, bukan dibuat asal, agar pemain belajar mengenali pola keliru.
+
+## Penerapan di Prototipe
+
+Dokumen ini belum menetapkan angka dan beberapa batasan. Prototipe memakai pilihan berikut, yang bisa diubah setelah uji coba:
+
+- Fokus pemain 3. Kabut Penjaga 12. Serangan kuat bernilai 5, dikurangi 1 per petunjuk. Serangan lemah bernilai 1.
+- Nalar bertambah 1 mulai jawaban benar kedua yang beruntun, paling banyak 5. Kemampuan "Sorot bukti" memakai 2 Nalar untuk menandai bagian penting teks.
+- Jika Fokus habis, Fokus pulih dan pemain mendapat satu petunjuk gratis. Dalam pertarungan, kabut Penjaga juga pulih.
+- Serangan kuat dicatat sebagai satu **bukti**, bukan langsung "dikuasai". Lencana mengikuti syarat di "Kemajuan Kompetensi".
+- Hanya percobaan pertama suatu soal di tiap sesi yang dihitung sebagai bukti, supaya mengulang setelah membaca umpan balik tidak dianggap menguasai.
+- Sesi baru dimulai setelah pemain memilih "Selesai untuk hari ini" atau berhenti selama 30 menit.
+- Satu kali salah atau beralasan lemah sudah memasukkan soal ke Ingatan Kabut. Paling banyak dua soal muncul di awal sesi, tanpa mengurangi Fokus.
+- Misi yang salah boleh langsung dicoba lagi dari peta. Larangan soal berulang berlaku dalam pertarungan Penjaga.

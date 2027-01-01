@@ -32,19 +32,24 @@ negeri-nalar/
 │   ├── kerangka-rpg.md       # Konsep, dunia, dan struktur permainan
 │   ├── kompetensi.md         # Daftar kompetensi dan indikatornya
 │   └── aturan-pertarungan.md # Aturan giliran, sumber daya, dan petunjuk
-└── content/
-    └── perpustakaan-kota.md  # Misi untuk wilayah Perpustakaan Kota
+├── content/
+│   └── perpustakaan-kota.md  # Misi dan soal Penjaga untuk Perpustakaan Kota
+├── prototipe/
+│   └── index.html            # Permainan, satu berkas
+└── qa/
+    ├── verifikasi-perpustakaan-kota.md # Hasil pemeriksaan kunci
+    └── periksa.mjs           # Pemeriksaan otomatis isi soal
 ```
 
 ## Cara Menjalankan
 
-Saat ini repositori berisi dokumen desain dan konten misi, belum ada build game.
+Buka `prototipe/index.html` di peramban ponsel atau komputer. Tidak perlu memasang apa pun. Kemajuan disimpan di peramban itu saja.
 
-Rencana untuk prototipe naratif:
+Prototipe dibuat sebagai satu berkas HTML, bukan Twine, karena aturan lencana, pengulangan, dan petunjuk lebih mudah ditulis dan diuji langsung.
 
-1. Susun misi dan pilihan cerita di **Twine** (alat pembuat cerita interaktif berbasis web).
-2. Publikasikan hasilnya sebagai berkas HTML dan buka di peramban.
-3. Uji ke 5–10 anak dari sasaran pengguna, lalu catat di mana mereka bingung atau bosan.
+Setelah mengubah soal, jalankan `node qa/periksa.mjs`.
+
+Langkah berikutnya: uji ke 5–10 anak dari sasaran pengguna, lalu catat di mana mereka bingung atau bosan.
 
 Jika prototipe berkembang menjadi game penuh, pilihan mesin (misalnya Godot atau HTML5) akan dicatat di `docs/`.
 
@@ -54,5 +59,6 @@ Jika prototipe berkembang menjadi game penuh, pilihan mesin (misalnya Godot atau
 - [x] Daftar kompetensi dan aturan pertarungan
 - [x] Misi Perpustakaan Kota (draf)
 - [ ] Verifikasi kunci jawaban oleh guru atau ahli materi
-- [ ] Prototipe naratif
+- [x] Pemeriksaan ulang kunci oleh Claude (`qa/`)
+- [x] Prototipe yang bisa dimainkan
 - [ ] Uji coba dengan anak
