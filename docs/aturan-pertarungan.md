@@ -61,7 +61,9 @@ Setiap petunjuk mengurangi kekuatan jurus 20%, dan jawaban dengan petunjuk tidak
 
 ## Pengulangan dan lencana
 
-- Soal yang salah tidak muncul dua kali berturut-turut, dan didahulukan di sesi berikutnya.
+- Tiap materi punya antrean soal yang ikut tersimpan. Satu soal tidak muncul lagi sebelum semua soal materi itu keluar.
+- Soal yang salah muncul lagi setelah 4 soal lain.
+- Kelemahan monster biasa dan soal gerbang mengikuti materi yang belum 5/5 dan paling jarang muncul.
 - Lencana: tiga soal berbeda dari satu kompetensi dijawab benar beserta alasannya, tanpa petunjuk, dalam dua sesi berbeda. Hanya percobaan pertama tiap sesi yang dihitung.
 - Sesi baru dimulai jika permainan dibuka lagi setelah berhenti 30 menit.
 

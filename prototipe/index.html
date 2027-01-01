@@ -1063,7 +1063,7 @@ const BATU=3;
 
 /* ================= Simpanan ================= */
 const KUNCI='negeri-nalar-rpg-v1';
-const baru=()=>({peta:'hutan',x:PETA.hutan.mulai[0],y:PETA.hutan.mulai[1],simpan:null,hp:AWAL.hp,xp:0,lv:1,koin:0,ramuan:1,pedang:0,perisai:0,batu:0,ambil:{},tebas:{},segel:{},halaman:{},jembatan:true,menang:0,menang4:0,menang5:0,survei:{},dibuka:{},tokoh:null,milik:{},pakai:{},laga:null,tunda:null,belajar:{},jurusLalu:null,kenal:{},sesi:1,waktu:Date.now(),bukti:{},lencana:{},dicoba:{},ingatan:[],main:0,soal:0,benar:0,tanya:0,suara:true,aturan:null});
+const baru=()=>({peta:'hutan',x:PETA.hutan.mulai[0],y:PETA.hutan.mulai[1],simpan:null,hp:AWAL.hp,xp:0,lv:1,koin:0,ramuan:1,pedang:0,perisai:0,batu:0,ambil:{},tebas:{},segel:{},halaman:{},jembatan:true,menang:0,menang4:0,menang5:0,survei:{},dibuka:{},tokoh:null,milik:{},pakai:{},laga:null,tunda:null,belajar:{},jurusLalu:null,antre:{},antreBos:{},akhir:{},tampil:{},misiDicoba:{},kenal:{},sesi:1,waktu:Date.now(),bukti:{},lencana:{},dicoba:{},ingatan:[],main:0,soal:0,benar:0,tanya:0,suara:true,aturan:null});
 let S=baru(),bisaSimpan=true,adaSimpanan=false;
 try{const d=JSON.parse(localStorage.getItem(KUNCI));if(d){S={...S,...d};adaSimpanan=true}localStorage.setItem(KUNCI+'-uji','1');localStorage.removeItem(KUNCI+'-uji')}catch{bisaSimpan=false}
 if(adaSimpanan&&Date.now()-S.waktu>JEDA_SESI){S.sesi++;S.dicoba={}}
@@ -1509,12 +1509,29 @@ function tas(){
 
 /* ================= Soal ================= */
 const buktiUntuk=k=>Object.keys(S.bukti).filter(id=>soalId(id)?.komp===k);
-const antre={};for(const k in JURUS)antre[k]=acak(SINGKAT.filter(s=>s.komp===k).map(s=>s.id));
-const antreBos={};for(const k of ['L1','L2','L3'])antreBos[k]=acak(PANJANG.filter(s=>s.komp===k&&s.id[0]==='p').map(s=>s.id));
-for(const id of S.ingatan){const k=soalId(id)?.komp,a=soalId(id)?.petunjuk instanceof Array?antreBos[k]:antre[k];if(a?.includes(id)){a.splice(a.indexOf(id),1);a.unshift(id)}}
-// Ambil soal pertama lalu taruh di belakang. Jika salah, soal kembali ke urutan kedua, jadi tidak pernah muncul dua kali berturut-turut.
-const ambilSoal=a=>{const id=a.shift();a.push(id);return soalId(id)};
-const ulangi=(a,id)=>{a.splice(a.indexOf(id),1);a.splice(1,0,id)};
+// Antrean soal per materi, ikut tersimpan. Satu soal tidak muncul lagi sebelum semua soal materi itu keluar.
+// Soal yang salah disisipkan kembali sesudah beberapa soal lain. Soal tetap di depan sampai dijawab, jadi menutup game tidak melewatinya.
+const JEDA_ULANG=4;
+const semuaSoal=k=>SINGKAT.filter(s=>s.komp===k).map(s=>s.id);
+function antreUntuk(k){
+ let a=(S.antre[k]||[]).filter(id=>soalId(id));
+ if(!a.length){a=acak(semuaSoal(k));if(a.length>1&&a[0]===S.akhir[k])a.push(a.shift())}
+ return S.antre[k]=a}
+const soalBerikut=k=>soalId(antreUntuk(k)[0]);
+// Penjaga Perpustakaan lebih dulu memakai soal panjang, masing-masing sekali.
+const panjangUntuk=k=>S.antreBos[k]??=acak(PANJANG.filter(s=>s.komp===k&&s.id[0]==='p').map(s=>s.id));
+function selesaiSoal(s,tuntas){
+ const k=s.komp;S.akhir[k]=s.id;S.tampil[k]=(S.tampil[k]||0)+1;
+ const b=S.antreBos[k],panjang=b?.indexOf(s.id)??-1;if(panjang>=0)b.splice(panjang,1);
+ const a=antreUntuk(k),i=a.indexOf(s.id);if(i>=0)a.splice(i,1);
+ if(tuntas)return;
+ if(a.length<JEDA_ULANG)a.push(...acak(semuaSoal(k).filter(x=>x!==s.id&&!a.includes(x))));
+ a.splice(Math.min(JEDA_ULANG,a.length),0,s.id)}
+// Materi yang paling perlu dilatih: yang belum 5/5, lalu yang paling jarang muncul. Tidak sama dengan jurus terakhir.
+function materiBerikut(set){
+ const semua=KELOMPOK[set],calon=semua.length>1?semua.filter(k=>k!==S.jurusLalu):semua;
+ const skor=k=>Math.min(benarUntuk(k),SYARAT)*1000+(S.tampil[k]||0);
+ return calon.reduce((a,k)=>skor(k)<skor(a)?k:a)}
 // Mengajukan satu soal di #isi. Jawaban dulu; alasan ringan (2 pilihan) hanya jika jawaban benar.
 async function tanya(s,atasan=[]){
  const isi=$('isi'),mulai=performance.now(),jedaAwal=lamaJeda,petunjuk=[s.petunjuk].flat();let pakaiPetunjuk=0;S.tanya++;
@@ -1541,12 +1558,15 @@ async function tanya(s,atasan=[]){
 
 /* ================= Segel: soal sebagai pembuka jalan ================= */
 async function bukaSegel(a){
- const id=P.soalSegel[P.segel.indexOf(a.ty)],s=soalId(id),niaga=P.nama==='niaga',alam=P.nama==='alam',taman=P.nama==='taman',nusa=P.nama==='nusa';
+ const id=P.soalSegel[P.segel.indexOf(a.ty)],niaga=P.nama==='niaga',alam=P.nama==='alam',taman=P.nama==='taman',nusa=P.nama==='nusa';
  if(!S.halaman[id])return kata('Segel kabut',nusa?['Segel ini menunggu keping prasasti.','Cari benda yang bersinar di lorong ini.']:taman?['Segel ini menunggu kartu kata.','Cari benda yang bersinar di lorong ini.']:alam?['Segel ini menunggu sampel percobaan.','Cari benda yang bersinar di lorong ini.']:niaga?['Segel ini menunggu anak timbangan.','Cari benda yang bersinar di lorong ini.']:['Segel ini menunggu sebuah halaman yang hilang.','Cari halaman yang bersinar di ruangan ini.']);
+ // Perpustakaan: percobaan pertama memakai soal misi. Selebihnya, dan di wilayah lain, soal diambil dari antrean materi.
+ const misinya=P.nama==='pustaka'&&!S.misiDicoba[id],s=misinya?soalId(id):soalBerikut(materiBerikut({pustaka:'dasar',niaga:'pasar',alam:'alam',taman:'kata',nusa:'nusa'}[P.nama]));
  mode='segel';kendali(false);$('laga').hidden=false;$('musuhbar').hidden=true;L={segel:true,x:a.x,y:a.y};
  const h=await tanya(s,[el('h3','',s.judul||(nusa?'Segel kerajaan':taman?'Segel taman':alam?'Segel laboratorium':'Segel pasar'))]);$('laga').hidden=true;$('musuhbar').hidden=false;L=null;mode='jelajah';kendali(true);
+ if(misinya)S.misiDicoba[id]=1;else selesaiSoal(s,h.benar&&h.alasan);
  if(h.benar){S.segel[id]=1;guncang=.4;bunyi.naik();percik(a.x,a.ty+.5,'#c9b8ea',40);const x=h.alasan?12:6;kabar(h.alasan?'Segel terbuka. Alasanmu kuat!':'Segel terbuka');dapat(x,h.alasan?10:4)}
- else{S.hp=Math.max(1,S.hp-4);guncang=.3;bunyi.kena();getar(60);kabar('Segel menolak. HP berkurang 4. Coba lagi.',2400);geser(S,0,.5)}
+ else{S.hp=Math.max(1,S.hp-4);guncang=.3;bunyi.kena();getar(60);kabar('Segel menolak. HP berkurang 4. Coba soal lain.',2400);geser(S,0,.5)}
  simpan();perbarui()}
 
 /* ================= Pertarungan ================= */
@@ -1592,7 +1612,7 @@ async function mulaiLaga(e,sergap,lanjutan){
  if(mode!=='jelajah')return;
  if(!lanjutan&&kurang(e.d).length){kebal=3;const j=Math.hypot(S.x-e.x,S.y-e.y)||1;geser(S,(S.x-e.x)/j*.6,(S.y-e.y)/j*.6);joyLepas();
   return kata(e.d.n,['Kamu belum bisa menantangku.',`Jawab benar tiap materi ${SYARAT} kali, dengan alasannya:\n`+daftarMateri(syaratDari(e.d)),'Caranya: lawan monster kecil, pilih jurusnya. Monster habis? Istirahat di api unggun.'])}mode='laga';kendali(false);joyLepas();
- const d=e.d,bos=!!d.bos;L={e,hp:d.hp,lemah:d.lemah,efek:[],nalar:0,pesan:'',maju:0,majuM:0,mx:0,mxM:0,sakit:0,kena:0,masuk:0};
+ const d=e.d,bos=!!d.bos;L={e,hp:d.hp,lemah:bos?d.lemah:materiBerikut(d.set||'dasar'),efek:[],nalar:0,pesan:'',maju:0,majuM:0,mx:0,mxM:0,sakit:0,kena:0,masuk:0};
  if(sergap&&!bos)L.hp-=Math.round(d.hp*SERGAP);
  if(lanjutan){const {hp,lemah,nalar,tangkis,terjawab}=lanjutan;Object.assign(L,{hp,lemah,nalar,tangkis,terjawab})}
  document.body.classList.add('laga');
@@ -1607,14 +1627,15 @@ async function mulaiLaga(e,sergap,lanjutan){
   else if(p==='ramuan'){S.ramuan--;S.hp=Math.min(hpMaks(),S.hp+PULIH);L.efek.push({s:'+'+PULIH,u:1,w:'#8ff0a8'});bunyi.koin();perbarui();L.pesan='HP pulih.'}
   else if(p==='tangkis'){L.tangkis=L.tangkisAktif=true;L.pesan='Serangan tadi tertahan.'}
   else if(p==='hantam'){L.nalar=0;$('isi').replaceChildren(el('div','soal','Hantaman Kabut!'));await pukul(atk()*KRITIS,'kritis');L.pesan='Pilih langkahmu.'}
-  else{const cocok=p===L.lemah,a=bos&&cocok&&antreBos[p]?antreBos[p]:antre[p],s=ambilSoal(a),atasan=[];
+  else{const cocok=p===L.lemah,s=bos&&cocok&&panjangUntuk(p)[0]?soalId(panjangUntuk(p)[0]):soalBerikut(p),atasan=[];
    if(s.ucap)atasan.push(el('div','ucap',`Penjaga Kutipan: “${s.ucap}”`));
-   S.tunda=s.id;S.jurusLalu=p;simpan();const h=await tanya(s,atasan);S.tunda=null;
+   S.tunda=s.id;S.jurusLalu=p;simpan();const h=await tanya(s,atasan);S.tunda=null;selesaiSoal(s,h.benar&&h.alasan);
    if(h.benar){L.terjawab=true;const n=Math.max(1,Math.round(atk()*(cocok?KRITIS:BIASA)*(1-POTONG_PETUNJUK*Math.min(3,h.petunjuk))));L.nalar=Math.min(NALAR_MAKS,L.nalar+1);
     $('isi').replaceChildren(el('div','soal',`${JURUS[p].n}!`));await pukul(n,cocok?'kritis':'');
     if(h.alasan){if(L.hp>0)await pukul(Math.round(atk()*KOMBO),'kombo');balas=false;L.pesan='Alasanmu kuat. Musuh goyah dan tidak membalas.'}else L.pesan='Alasan yang tepat membuat musuh goyah.'}
-   else{ulangi(a,s.id);L.pesan='Coba lagi. Ingat petunjuk tadi.'}
-   if(bos&&cocok&&h.benar){const u=d.bos;L.lemah=u[(u.indexOf(L.lemah)+1)%u.length];barMusuh()}}
+   else L.pesan='Soal tadi akan muncul lagi nanti.';
+   if(bos){if(cocok&&h.benar){const u=d.bos;L.lemah=u[(u.indexOf(L.lemah)+1)%u.length];barMusuh()}}
+   else{L.lemah=materiBerikut(d.set||'dasar');barMusuh()}}
   if(L.hp<=0){hasil='menang';break}
   if(balas){$('isi').replaceChildren(el('div','soal',`${d.n} menyerang!`));if(L.tangkisAktif)await tunda(200);await serangMusuh();if(S.hp<=0){hasil='kalah';break}}
  }
@@ -1749,7 +1770,6 @@ $('main').onclick=async()=>{
  if(ADA_SERVER&&!akun)layarAkun(mulaiMain);else mulaiMain()};
 // Pertarungan dan soal yang belum dijawab tidak hilang saat permainan ditutup.
 function lanjutkanLaga(){
- const s=S.tunda&&soalId(S.tunda);if(s){const a=s.petunjuk instanceof Array?antreBos[s.komp]:antre[s.komp];if(a?.includes(s.id)){a.splice(a.indexOf(s.id),1);a.unshift(s.id)}}
  if(!S.laga)return;const e=musuh.find(m=>m.a.kunci===S.laga.k);if(e)mulaiLaga(e,false,S.laga);else S.laga=null}
 if(adaSimpanan||akun)$('main').textContent='Lanjutkan petualangan';
 if(ADA_SERVER)$('ketjudul').dataset.server='1';
@@ -1760,7 +1780,7 @@ ukur();masuk(S.peta,S.x,S.y);kebal=0;
 let akhir=0,otomatis=true;function bingkai(n){const dt=Math.min(.05,(n-akhir)/1000||0);akhir=n;if(otomatis&&!dijeda)langkah(dt);if(mode==='laga'&&otomatis&&!dijeda)S.main+=dt*($('isi').querySelector('.pil')?0:1);gambar();requestAnimationFrame(bingkai)}requestAnimationFrame(bingkai);
 setInterval(()=>{if(mode==='jelajah')simpan()},5000);
 // Pegangan untuk qa/main-otomatis.mjs.
-window.NN={MUSUH,KELOMPOK,get S(){return S},get P(){return P},get mode(){return mode},get musuh(){return musuh},PETA,SEMUA,joy,lewat,dekat,aksi,langkah,masuk,perbarui,cepat(){laju=0;otomatis=false},normal(){laju=1;otomatis=true}};
+window.NN={MUSUH,KELOMPOK,soalBerikut,selesaiSoal,materiBerikut,get S(){return S},get P(){return P},get mode(){return mode},get musuh(){return musuh},PETA,SEMUA,joy,lewat,dekat,aksi,langkah,masuk,perbarui,cepat(){laju=0;otomatis=false},normal(){laju=1;otomatis=true}};
 }
 </script>
 </body>
