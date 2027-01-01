@@ -1,0 +1,81 @@
+{
+ "rules": {
+  ".read": false,
+  ".write": false,
+  "pemain": {
+   "$uid": {
+    ".read": "auth != null && auth.uid === $uid",
+    ".write": "auth != null && auth.uid === $uid",
+    ".validate": "!newData.exists() || newData.hasChildren(['nama','simpanan','waktu'])",
+    "nama": {
+     ".validate": "newData.isString() && newData.val().matches(/^(Kancil|Elang|Penyu|Paus|Komodo|Merak|Rusa|Kuda|Koala|Panda|Bebek|Kelinci|Tupai|Gajah|Bangau|Jalak|Belibis|Kijang|Landak|Lebah) (Ceria|Cerdas|Berani|Rajin|Santai|Lincah|Ramah|Tekun|Hebat|Riang|Jujur|Sigap|Gesit|Bijak|Setia|Tangguh|Sabar|Teliti|Kreatif|Hangat) [1-9][0-9]$/) && auth.token.email === newData.val().replace(' ', '').toLowerCase() + '@kcc.invalid'"
+    },
+    "simpanan": {
+     ".validate": "newData.isString() && newData.val().length <= 40000"
+    },
+    "belajar": {
+     "$komp": {
+      ".validate": "$komp.matches(/^[A-Z][0-9]$/)",
+      "benar": {
+       ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
+      },
+      "salah": {
+       ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
+      },
+      "petunjuk": {
+       ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
+      },
+      "$lain": {
+       ".validate": false
+      }
+     }
+    },
+    "waktu": {
+     ".validate": "newData.val() === now"
+    },
+    "$lain": {
+     ".validate": false
+    }
+   }
+  },
+  "ruang": {
+   "$kode": {
+    ".read": "auth != null && $kode.matches(/^[BCDFGHJKLMNPQRSTVWXZ]{5}$/)",
+    "$uid": {
+     ".write": "auth != null && auth.uid === $uid && $kode.matches(/^[BCDFGHJKLMNPQRSTVWXZ]{5}$/)",
+     ".validate": "!newData.exists() || newData.hasChildren(['n','t','m','x','y','w'])",
+     "n": {
+      ".validate": "newData.isString() && newData.val().matches(/^(Kancil|Elang|Penyu|Paus|Komodo|Merak|Rusa|Kuda|Koala|Panda|Bebek|Kelinci|Tupai|Gajah|Bangau|Jalak|Belibis|Kijang|Landak|Lebah) (Ceria|Cerdas|Berani|Rajin|Santai|Lincah|Ramah|Tekun|Hebat|Riang|Jujur|Sigap|Gesit|Bijak|Setia|Tangguh|Sabar|Teliti|Kreatif|Hangat) [1-9][0-9]$/) && auth.token.email === newData.val().replace(' ', '').toLowerCase() + '@kcc.invalid'"
+     },
+     "t": {
+      ".validate": "newData.val().matches(/^(dara|sinta|raka|aji)$/)"
+     },
+     "k": {
+      ".validate": "newData.isString() && newData.val().length <= 60"
+     },
+     "m": {
+      ".validate": "newData.val().matches(/^(hutan|pustaka|niaga|alam|taman|nusa|balai)$/)"
+     },
+     "x": {
+      ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+     },
+     "y": {
+      ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+     },
+     "a": {
+      ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3"
+     },
+     "p": {
+      ".validate": "newData.isNumber() && newData.val() >= -1 && newData.val() <= 7"
+     },
+     "w": {
+      ".validate": "newData.val() === now"
+     },
+     "$lain": {
+      ".validate": false
+     }
+    }
+   }
+  }
+ }
+}
