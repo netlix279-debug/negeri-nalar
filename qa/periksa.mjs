@@ -58,13 +58,17 @@ for (const s of singkat) {
   for (const t of [s.teks, s.soal, s.petunjuk, ...[...s.jawaban, ...s.alasan].flatMap(x => [x.t, x.n])].filter(Boolean))
     cek(mdJurus.includes(t), `${s.id}: tidak sama dengan content/soal-jurus.md: ${t}`);
 }
-// Laboratorium Alam: 100 soal, separuh MOTS dan separuh HOTS, teks tidak kembar.
-const alam = singkat.filter(s => s.komp[0] === 'I');
-cek(alam.length === 100, `alam: ${alam.length} soal, seharusnya 100`);
-for (const lv of ['MOTS', 'HOTS']) cek(alam.filter(s => s.lv === lv).length === 50, `alam: soal ${lv} harus 50`);
-cek(new Set(alam.map(s => s.teks)).size === alam.length, 'alam: ada teks soal kembar');
-const terpanjang = alam.filter(s => s.jawaban.every(x => x.k || x.t.length < s.jawaban.find(y => y.k).t.length)).length;
-console.log(`Alam: kunci jawaban paling panjang pada ${terpanjang} dari ${alam.length} soal.`);
+// Tiga wilayah masing-masing 100 soal, separuh MOTS dan separuh HOTS, teks tidak kembar.
+const semuaSoal = [...soal, ...singkat];
+for (const [huruf, nama] of [['L', 'Perpustakaan'], ['P', 'Pasar'], ['I', 'Alam']]) {
+  const w = semuaSoal.filter(s => s.komp[0] === huruf);
+  cek(w.length === 100, `${nama}: ${w.length} soal, seharusnya 100`);
+  for (const lv of ['MOTS', 'HOTS']) cek(w.filter(s => s.lv === lv).length === 50, `${nama}: soal ${lv} harus 50`);
+  const p = w.filter(s => s.jawaban.every(x => x.k || x.t.length < s.jawaban.find(y => y.k).t.length));
+  console.log(`${nama}: kunci jawaban paling panjang pada ${p.length} dari ${w.length} soal.`);
+}
+const teks = semuaSoal.map(s => s.teks).filter(Boolean);
+cek(new Set(teks).size === teks.length, 'ada teks soal kembar');
 cek(new Set([...soal, ...singkat].map(s => s.id)).size === soal.length + singkat.length, 'ada id soal kembar');
 
 // Isyarat panjang: kunci yang selalu paling panjang mudah ditebak tanpa berpikir.

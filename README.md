@@ -17,7 +17,7 @@ Game RPG edukasi untuk persiapan masuk SMP/MTs. Pemain membangun kemampuan berpi
 - **Pertarungan:** tebasan dengan ketukan tepat waktu, atau jurus berupa soal singkat
 - **Tiga segel** berisi soal misi, dan **satu penjaga wilayah**
 - **Level, koin, toko, dan barang**
-- **162 soal:** 153 soal singkat, 3 soal misi, 6 soal Penjaga
+- **308 soal:** 299 soal singkat, 3 soal misi, 6 soal Penjaga
 
 ## Struktur Folder
 
