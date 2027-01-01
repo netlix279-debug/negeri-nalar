@@ -71,8 +71,8 @@ Daftar dari pengguna (2027-01-01). Tanda: ✅ ada di prototipe, 🟡 baru sebagi
 |---|---|
 | Ide pokok, menyimpulkan, fakta dan opini | ✅ |
 | Makna tersirat | 🟡 lewat soal kesimpulan |
-| Sinonim, antonim, analogi, klasifikasi kata, kosakata dalam konteks | ⬜ |
-| Bahasa Inggris dasar (tergantung ketentuan sekolah tujuan) | ⬜ |
+| Sinonim, antonim, analogi, klasifikasi kata, kosakata dalam konteks | ✅ Taman Kata |
+| Bahasa Inggris dasar (tergantung ketentuan sekolah tujuan) | ✅ Taman Kata |
 
 ### 3. IPA dan IPS
 
@@ -81,8 +81,8 @@ Daftar dari pengguna (2027-01-01). Tanda: ✅ ada di prototipe, 🟡 baru sebagi
 | Makhluk hidup dan lingkungan | ✅ |
 | Zat, energi, dan perubahan | ✅ |
 | Gaya, cahaya, listrik, dan tata surya | 🟡 planet dalam tata surya belum ada soalnya |
-| IPS kelas 4–6 (alam dan sumber daya, ekonomi, sosial, sejarah, wilayah Indonesia dan Asia Tenggara) | ⬜ |
+| IPS kelas 4–6 (alam dan sumber daya, ekonomi, sosial, sejarah, wilayah Indonesia dan Asia Tenggara) | ✅ Kerajaan Nusantara |
 
 ### 4. Survei karakter
 
-⬜ Belum ada. Bagian ini tidak punya jawaban benar atau salah yang boleh dijadikan serangan. Anak diminta menjawab jujur, jadi jangan diberi hadiah atau hukuman di dalam permainan.
+🟡 Ada di Balai Cermin (`docs/survei-karakter.md`), belum ditinjau psikolog atau guru BK. Bagian ini tidak punya jawaban benar atau salah yang boleh dijadikan serangan. Anak diminta menjawab jujur, jadi jangan diberi hadiah atau hukuman di dalam permainan.

@@ -58,10 +58,10 @@ for (const s of singkat) {
   for (const t of [s.teks, s.soal, s.petunjuk, ...[...s.jawaban, ...s.alasan].flatMap(x => [x.t, x.n])].filter(Boolean))
     cek(mdJurus.includes(t), `${s.id}: tidak sama dengan content/soal-jurus.md: ${t}`);
 }
-// Tiga wilayah masing-masing 100 soal, campuran MOTS dan HOTS, teks tidak kembar.
+// Lima wilayah masing-masing 100 soal, campuran MOTS dan HOTS, teks tidak kembar.
 const semuaSoal = [...soal, ...singkat];
-for (const [huruf, nama] of [['L', 'Perpustakaan'], ['P', 'Pasar'], ['I', 'Alam']]) {
-  const w = semuaSoal.filter(s => s.komp[0] === huruf);
+for (const [huruf, nama] of [['L', 'Perpustakaan'], ['P', 'Pasar'], ['I', 'Alam'], ['VE', 'Taman'], ['N', 'Nusantara']]) {
+  const w = semuaSoal.filter(s => huruf.includes(s.komp[0]));
   cek(w.length === 100, `${nama}: ${w.length} soal, seharusnya 100`);
   for (const lv of ['MOTS', 'HOTS']) cek(w.filter(s => s.lv === lv).length >= 40, `${nama}: soal ${lv} minimal 40`);
   console.log(`${nama}: ${w.filter(s => s.lv === 'MOTS').length} MOTS, ${w.filter(s => s.lv === 'HOTS').length} HOTS.`);
@@ -71,6 +71,14 @@ for (const [huruf, nama] of [['L', 'Perpustakaan'], ['P', 'Pasar'], ['I', 'Alam'
 const teks = semuaSoal.map(s => s.teks).filter(Boolean);
 cek(new Set(teks).size === teks.length, 'ada teks soal kembar');
 cek(new Set([...soal, ...singkat].map(s => s.id)).size === soal.length + singkat.length, 'ada id soal kembar');
+
+// Survei karakter: tidak boleh punya kunci, dan isinya harus sama dengan docs/survei-karakter.md.
+const survei = JSON.parse(html.match(/id="survei">([\s\S]*?)<\/script>/)[1]);
+const mdSurvei = readFileSync(new URL('../docs/survei-karakter.md', import.meta.url), 'utf8');
+for (const s of survei) {
+  cek(s.pilihan.every(p => typeof p === 'string') && s.k === undefined, `${s.id}: survei tidak boleh punya kunci`);
+  for (const t of [s.teks, ...s.pilihan]) cek(mdSurvei.includes(t), `${s.id}: tidak sama dengan docs/survei-karakter.md: ${t}`);
+}
 
 // Isyarat panjang: kunci yang selalu paling panjang mudah ditebak tanpa berpikir.
 for (const jenis of ['jawaban', 'alasan']) {

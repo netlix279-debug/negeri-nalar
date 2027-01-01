@@ -54,7 +54,7 @@ const hasil = await p.evaluate(async () => {
       }
       for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) {
         const k = nx + ',' + ny, c = P.b[ny]?.[nx];
-        if (!dari.has(k) && !isi.has(k) && !'LXMNQR'.includes(c) && (N.lewat(nx, ny) || c === 'o')) {
+        if (!dari.has(k) && !isi.has(k) && !'LXMNQRZVIEJF'.includes(c) && (N.lewat(nx, ny) || c === 'o')) {
           dari.set(k, x + ',' + y); antre.push([nx, ny]);
         }
       }
@@ -157,9 +157,37 @@ const hasil = await p.evaluate(async () => {
   await lawan(N.musuh.find(m => m.id === 'profesor'));
   for (let i = 0; i < 3; i++) { await new Promise(r => setTimeout(r, 100)); await beres(); }
   await pintu('R');
-  return { pasarTamat: N.S.menang2, alamTamat: N.S.menang3, menang: N.S.menang, level: N.S.lv, koin: N.S.koin, lagaDisengaja: laga, soal: N.S.tanya,
+  await pintu('Z');
+  const taman = ['vs1', 'vs2', 'vs3'];
+  for (let i = 0; i < 3; i++) {
+    await pakai(cari(a => a.soal === taman[i])[0]);
+    for (let c = 0; c < 4 && !N.S.segel[taman[i]]; c++) { await datangi(10, N.P.segel[i]); N.aksi(); await beres(); }
+    if (!N.S.segel[taman[i]]) throw new Error('segel tertutup ' + taman[i]);
+  }
+  for (const a of cari(a => a.j === 'peti')) await pakai(a);
+  await lawan(N.musuh.find(m => m.id === 'penyair'));
+  for (let i = 0; i < 3; i++) { await new Promise(r => setTimeout(r, 100)); await beres(); }
+  await pintu('V');
+  await pintu('I');
+  const nusa = ['ns1', 'ns2', 'ns3'];
+  for (let i = 0; i < 3; i++) {
+    await pakai(cari(a => a.soal === nusa[i])[0]);
+    for (let c = 0; c < 4 && !N.S.segel[nusa[i]]; c++) { await datangi(10, N.P.segel[i]); N.aksi(); await beres(); }
+    if (!N.S.segel[nusa[i]]) throw new Error('segel tertutup ' + nusa[i]);
+  }
+  for (const a of cari(a => a.j === 'peti')) await pakai(a);
+  await lawan(N.musuh.find(m => m.id === 'raja'));
+  for (let i = 0; i < 3; i++) { await new Promise(r => setTimeout(r, 100)); await beres(); }
+  await pintu('E');
+  await pintu('J');
+  const sebelum = [N.S.xp, N.S.koin];
+  for (const a of cari(a => a.j === 'cermin')) await pakai(a);
+  if (Object.keys(N.S.survei).length !== 12) throw new Error('survei tercatat ' + Object.keys(N.S.survei).length);
+  if (N.S.xp !== sebelum[0] || N.S.koin !== sebelum[1]) throw new Error('survei tidak boleh memberi hadiah');
+  await pintu('F');
+  return { pasarTamat: N.S.menang2, alamTamat: N.S.menang3, tamanTamat: N.S.menang4, nusaTamat: N.S.menang5, menang: N.S.menang, level: N.S.lv, koin: N.S.koin, lagaDisengaja: laga, soal: N.S.tanya,
     sempurna: N.S.benar, detikBerjalan: Math.round(jalanDetik), lencana: Object.keys(N.S.lencana) };
 });
 await b.close();
 console.log(hasil, galat.length ? galat : 'tanpa galat skrip');
-process.exit(hasil.menang === 1 && hasil.pasarTamat === 1 && hasil.alamTamat === 1 && !galat.length ? 0 : 1);
+process.exit(hasil.menang === 1 && hasil.pasarTamat === 1 && hasil.alamTamat === 1 && hasil.tamanTamat === 1 && hasil.nusaTamat === 1 && !galat.length ? 0 : 1);
