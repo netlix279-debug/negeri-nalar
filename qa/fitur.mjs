@@ -92,5 +92,12 @@ for (const [id, judul] of [['#bajub', 'Lemari Baju'], ['#bukub', 'Buku Kompetens
 }
 await p.click('#jedab'); await p.click('#jedax'); cek(await p.locator('#jeda').isHidden(), 'layar jeda ditutup dengan ✕');
 cek(/Catatan uji: \d+% main/.test(await p.locator('#catatan').textContent()), 'catatan uji tampil di layar');
+// Info kompetensi muncul setiap kali masuk wilayah.
+for (let i = 0; i < 2; i++) {
+  await p.evaluate(() => { window.NN.masuk('hutan', 15.5, 5.5); window.NN.misi('pustaka'); });
+  cek(/Yang dilatih di sini/.test(await p.locator('#bicaraisi').textContent()), `kompetensi wilayah tampil saat masuk (ke-${i + 1})`); await p.click('#tutupx');
+}
+await p.click('#jedab'); await klik('Keluar'); await klik('Ke layar awal'); await p.waitForTimeout(800);
+cek(await p.locator('#judul').isVisible(), 'tombol Keluar kembali ke layar awal');
 cek(!galat.length, 'tanpa galat skrip ' + galat.join('; '));
 await b.close();
