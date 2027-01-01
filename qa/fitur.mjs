@@ -14,9 +14,11 @@ const klik = t => p.locator('button:visible', { hasText: t }).first().click();
 const S = () => p.evaluate(() => JSON.parse(JSON.stringify(window.NN.S)));
 
 await p.goto(url); await p.click('#main');
+await klik('Lanjut'); await klik('Tutup');
 cek(await p.locator('.tokoh button').count() === 4, 'pemain baru memilih satu dari 4 tokoh');
 await klik('Kilat'); cek((await S()).tokoh === 'raka', 'tokoh tersimpan');
-await klik('Lanjut'); await klik('Lanjut'); await klik('Tutup');
+await klik('Lanjut'); await klik('Tutup');
+cek((await p.locator('#tujuan').textContent()) === 'Latihan: kalahkan 1 monster', 'tujuan pertama: latihan');
 
 await p.click('#pesan'); await klik('Ayo semangat!'); await p.waitForTimeout(300);
 await p.screenshot({ path: '/tmp/w/f-balon.png' });
@@ -74,9 +76,24 @@ cek(new Set([...awal, ...sisa]).size === total, `${total} soal satu materi kelua
 const putaranSalah = await p.evaluate(() => { const N = window.NN, n = N.SEMUA.filter(x => x.komp === 'V1').length, urut = []; for (let i = 0; i < n * 2; i++) { const q = N.soalBerikut('V1'); urut.push(q.id); N.selesaiSoal(q); } return { n, a: new Set(urut.slice(0, n)).size, b: new Set(urut.slice(n)).size, sambung: urut[n - 1] !== urut[n] }; });
 cek(putaranSalah.a === putaranSalah.n && putaranSalah.b === putaranSalah.n && putaranSalah.sambung, 'soal salah tidak berulang sebelum semua soal materi keluar');
 cek(await p.evaluate(() => { const N = window.NN; N.S.jurusLalu = null; N.S.belajar = { V1: { benar: 5 }, V2: { benar: 5 }, E1: { benar: 5 } }; N.S.bukti = {}; return N.materiBerikut('kata'); }) === 'E2', 'materi yang belum 5/5 didahulukan');
-// Semua pintu gedung terbuka sejak awal.
-cek(await p.evaluate(() => { const N = window.NN; N.masuk('hutan'); N.S.menang = 0;
-  return [...'MQZIJLB'].every(c => { const y = N.P.b.findIndex(r => r.includes(c)), x = N.P.b[y].indexOf(c); return c === 'L' || N.lewat(x, y); }); }), 'semua gedung terbuka sejak awal');
+// Tiap gedung terkunci sampai 2 soal wilayahnya dijawab benar.
+await p.reload(); await p.click('#main'); await p.waitForTimeout(500);
+await p.evaluate(() => { const N = window.NN; N.S.laga = null; N.S.kenal = {}; N.S.izin = {}; N.masuk('hutan', 22.5, 3.6); });
+await p.waitForSelector('#bicaraisi button:has-text("Jawab soal")');
+cek((await p.locator('#bicaraisi').innerText()).includes('Pasar Angka terkunci') && (await S()).peta === 'hutan', 'gedung terkunci saat pertama didatangi');
+await klik('Jawab soal');
+for (let i = 0; i < 2; i++) {
+  await p.waitForSelector(`#isi h3:has-text("soal ${i + 1} dari 2")`);
+  for (let j = 0; j < 2; j++) {
+    await p.waitForSelector('#isi .pil button:not(:disabled)');
+    const t = await p.evaluate(() => { const N = window.NN, s = N.SEMUA.find(x => x.id === N.S.giliran[N.S.jurusLalu]); return [...s.jawaban, ...s.alasan].filter(x => x.k).map(x => x.t); });
+    await p.evaluate(t => [...document.querySelectorAll('#isi .pil button')].find(b => t.includes(b.textContent)).click(), t);
+    await p.waitForTimeout(600);
+  }
+}
+await p.waitForTimeout(800);
+cek((await S()).peta === 'niaga' && (await S()).izin.niaga === 2, '2 soal benar membuka gedung');
+cek(/^p|^P/.test((await S()).jurusLalu), 'soal kunci sesuai wilayah');
 // Monster di tiap wilayah hanya memakai jurus dari satu mata pelajaran.
 const salah = await p.evaluate(() => {
   const mapel = { hutan: 'M', pustaka: 'L', niaga: 'P', alam: 'I', taman: 'VE', nusa: 'N', balai: '' };
@@ -86,7 +103,7 @@ const salah = await p.evaluate(() => {
 cek(!salah.length, 'jurus sesuai mata pelajaran wilayah ' + salah.join(' '));
 cek(await p.evaluate(() => window.NN.PETA.hutan.ak.some(a => a.j === 'npc' && a.id === 'tika')), 'Tika ada di hutan');
 // Tombol layar dan tombol tutup di pojok popup.
-await p.evaluate(() => window.NN.masuk('hutan'));
+await p.click('#tutupx'); await p.evaluate(() => window.NN.masuk('hutan'));
 for (const [id, judul] of [['#bajub', 'Lemari Baju'], ['#bukub', 'Buku Kompetensi']]) {
   await p.click(id); const ada = await p.locator('#bicaraisi h2', { hasText: judul }).isVisible(); await p.click('#tutupx');
   cek(ada && await p.locator('#bicara').isHidden(), `${judul} dibuka dari layar dan ditutup dengan ✕`);
