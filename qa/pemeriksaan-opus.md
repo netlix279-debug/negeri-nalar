@@ -29,3 +29,7 @@ Model Opus membaca 100 soal, lalu memeriksa ulang 31 soal pengganti.
 - Wajib diperbaiki: nk31 (lokasi candi), nk71 (petunjuk), nk78 (kunci menyentuh hal yang diperselisihkan), lalu nk37, nk44, nk21. Semua diperbaiki.
 - 31 soal yang hanya menguji ingatan diganti soal penerapan. Label HOTS yang terlalu tinggi diturunkan. Hasilnya 58 MOTS / 42 HOTS.
 - Perbaikan terakhir memakai teks pengganti dari Opus dan tidak dibaca ulang olehnya.
+
+## Survei karakter (12 situasi)
+Model Opus meninjau bahasa dan risikonya. Ini **bukan** pengganti tinjauan psikolog anak atau guru BK, yang belum dilakukan.
+Temuan diterapkan: peringatan bahwa orang lain di HP yang sama bisa membaca catatan, situasi pot pecah dipindahkan dari rumah ke kelas, urutan pilihan divariasikan, konfirmasi sebelum menghapus, dan bahasa. Perbaikan tidak dibaca ulang oleh Opus.

@@ -85,4 +85,4 @@ Daftar dari pengguna (2027-01-01). Tanda: ✅ ada di prototipe, 🟡 baru sebagi
 
 ### 4. Survei karakter
 
-⬜ Belum ada. Bagian ini tidak punya jawaban benar atau salah yang boleh dijadikan serangan. Anak diminta menjawab jujur, jadi jangan diberi hadiah atau hukuman di dalam permainan.
+🟡 Ada di Balai Cermin (`docs/survei-karakter.md`), belum ditinjau psikolog atau guru BK. Bagian ini tidak punya jawaban benar atau salah yang boleh dijadikan serangan. Anak diminta menjawab jujur, jadi jangan diberi hadiah atau hukuman di dalam permainan.

@@ -13,3 +13,11 @@ for k,n in [('M1','Hutan Angka: Belah Pecahan'),('L1','Perpustakaan: Sorot Inti 
             out+=[f"{j}:",""]+[f"- ✔ {p['t']}" if p.get('k') else f"- {p['t']} *({p['n']})*" for p in s[key]]+[""]
         out+=[f"**Petunjuk:** {s['petunjuk']}"]
 open('content/soal-jurus.md','w').write('\n'.join(out)+'\n')
+
+s=json.loads(re.search(r'id="survei">([\s\S]*?)</script>',h).group(1))
+out=["# Survei Karakter (Balai Cermin)","","**Perlu ditinjau psikolog anak atau guru BK sebelum dipakai ke anak.** Ditulis Claude, bukan alat ukur psikologi yang teruji.","","- Tidak ada jawaban benar atau salah, tidak ada skor, XP, koin, atau serangan.","- Pilihan boleh dilewati, diubah, dan dihapus.","- Catatan hanya tersimpan di HP itu (Buku Perjalanan) dan tidak dikirim ke mana pun. Siapa pun yang memegang HP dapat membacanya.","- Hasil tidak boleh dipakai untuk menilai, memberi peringkat, atau menyeleksi anak.","- Urutan pilihan tetap, dari data `survei` di `prototipe/index.html`."]
+for n in dict.fromkeys(x['nilai'] for x in s):
+    out+=["",f"## {n}"]
+    for x in [y for y in s if y['nilai']==n]:
+        out+=["",f"### {x['id']} [perlu ditinjau psikolog/guru BK]","",x['teks'],""]+[f"- {p}" for p in x['pilihan']]
+open('docs/survei-karakter.md','w').write('\n'.join(out)+'\n')

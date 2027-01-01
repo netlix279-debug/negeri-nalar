@@ -72,6 +72,14 @@ const teks = semuaSoal.map(s => s.teks).filter(Boolean);
 cek(new Set(teks).size === teks.length, 'ada teks soal kembar');
 cek(new Set([...soal, ...singkat].map(s => s.id)).size === soal.length + singkat.length, 'ada id soal kembar');
 
+// Survei karakter: tidak boleh punya kunci, dan isinya harus sama dengan docs/survei-karakter.md.
+const survei = JSON.parse(html.match(/id="survei">([\s\S]*?)<\/script>/)[1]);
+const mdSurvei = readFileSync(new URL('../docs/survei-karakter.md', import.meta.url), 'utf8');
+for (const s of survei) {
+  cek(s.pilihan.every(p => typeof p === 'string') && s.k === undefined, `${s.id}: survei tidak boleh punya kunci`);
+  for (const t of [s.teks, ...s.pilihan]) cek(mdSurvei.includes(t), `${s.id}: tidak sama dengan docs/survei-karakter.md: ${t}`);
+}
+
 // Isyarat panjang: kunci yang selalu paling panjang mudah ditebak tanpa berpikir.
 for (const jenis of ['jawaban', 'alasan']) {
   const n = soal.filter(s => s[jenis].every(x => x.k || x.t.length < s[jenis].find(y => y.k).t.length)).map(s => s.id);
