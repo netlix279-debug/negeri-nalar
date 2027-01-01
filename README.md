@@ -39,7 +39,7 @@ negeri-nalar/
 
 Buka `prototipe/index.html` di peramban HP (tegak atau mendatar) atau komputer. Di komputer: tombol panah atau WASD, spasi untuk aksi, Shift untuk lari. Kemajuan disimpan di peramban itu saja.
 
-Setelah mengubah soal, jalankan `node qa/periksa.mjs`. Setelah mengubah peta atau aturan, jalankan `node qa/main-otomatis.mjs`.
+Setelah mengubah soal, jalankan `node qa/periksa.mjs`. Setelah mengubah peta atau aturan, jalankan `node qa/main-otomatis.mjs` dan `node qa/fitur.mjs`.
 
 ## Status
 

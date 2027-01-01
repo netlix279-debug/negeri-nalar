@@ -2,7 +2,7 @@
 
 ## Yang berubah dari aturan awal
 
-- Pemain tidak lagi wajib menjawab soal tiap giliran. **Tebas** adalah serangan tanpa soal.
+- Pemain tidak wajib menjawab soal tiap giliran. **Tebas** adalah serangan tanpa soal, tetapi tidak bisa menghabisi musuh: HP musuh tertahan di 1 sampai minimal satu jurus dijawab benar di pertarungan itu.
 - Alasan ditanyakan hanya setelah jawaban benar, dengan dua pilihan.
 - **Fokus** diganti HP, dan **Nalar** menjadi pengisi jurus Hantaman.
 - "Sorot bukti" dihapus. Petunjuk tinggal satu tingkat pada soal jurus (soal misi dan Penjaga tetap tiga).
@@ -31,6 +31,20 @@ Setiap petunjuk mengurangi kekuatan jurus 20%, dan jawaban dengan petunjuk tidak
 - Segel: salah menjawab mengurangi 4 HP (tidak sampai 0) dan segel tetap tertutup.
 - Ramuan memulihkan 20 HP, harga 8 koin. Pedang 30 koin (+3 Attack). Perisai 25 koin (serangan musuh −2).
 - HP habis: Dara kembali ke api unggun dengan HP penuh. Level dan barang tetap.
+
+## Agar soal tidak dilewati
+
+- Pilihan jawaban dan alasan baru bisa diketuk setelah waktu baca (1,2 sampai 5 detik, menurut panjang teks).
+- Setelah jawaban salah, tombol Lanjut menunggu 2,5 detik.
+- Jika permainan ditutup di tengah pertarungan, pertarungan dilanjutkan dan soal yang belum dijawab muncul lagi saat jurus itu dipilih.
+- Kabur tetap boleh, tanpa XP atau koin.
+
+## Jeda, tokoh, dan kostum
+
+- Tombol **Jeda** menghentikan peta dan adu ketepatan, serta menyimpan. Permainan juga terjeda saat layar ditinggalkan.
+- Tokoh: Dara, Sinta, Raka, atau Aji. Nama tidak diketik sendiri.
+- **Pesan** menampilkan balon berisi kalimat siap pilih, tanpa ketik bebas.
+- **Lemari Baju** (dari Tas atau Toko Bu Sari): kaos, topi, dan aksesori dibeli dengan koin, dua mahkota dibuka dengan lencana. Hanya tampilan, tanpa uang asli atau kotak acak.
 
 ## Umpan balik
 

@@ -1,6 +1,6 @@
 # Backlog Fitur Lanjutan
 
-Daftar dari pengguna (2027-01-01). **Belum dikerjakan.** Catatan di kolom kanan dari Claude, sebagai bahan saat fitur itu dibahas.
+Daftar dari pengguna (2027-01-01). Poin 2, 4, 5, dan 6 sudah dikerjakan (lihat `aturan-pertarungan.md`). Poin 1 dan 3 belum. Catatan di kolom kanan dari Claude, sebagai bahan saat fitur itu dibahas.
 
 | No | Fitur | Catatan |
 |---|---|---|
