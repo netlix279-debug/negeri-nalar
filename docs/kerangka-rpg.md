@@ -33,7 +33,7 @@
 |---|---|---|
 | Hutan Angka | Pecahan (M1) | Ada di prototipe |
 | Perpustakaan Kota | Literasi (L1, L2, L3) | Ada di prototipe |
-| Pasar Angka | Penalaran matematika | Rencana |
+| Pasar Angka | Perbandingan, geometri, kecepatan, data dan pola | Ada di prototipe |
 | Menara Logika | Logika deduktif | Rencana |
 | Laboratorium Alam | Konsep IPA, misalnya "Golem Energi" yang lemah terhadap soal kalor | Rencana |
 
@@ -53,6 +53,10 @@
 2. Pulihkan jembatan dan masuk Perpustakaan Kota.
 3. Temukan tiga halaman hilang dan buka tiga segel dengan soal misi.
 4. Kalahkan Penjaga Kutipan.
+
+## Pasar Angka
+
+Terbuka lewat gapura di utara Hutan Angka setelah Penjaga Kutipan kalah. Tiga segel dibuka dengan anak timbangan dan soal cerita bertingkat, lalu Saudagar Kabut menunggu di ujung. Monsternya: Kepiting Timbangan (Timbang Banding), Golem Ubin (Ukur Lahan), Kancil Kilat (Langkah Kilat), dan Ular Pola (Baca Pola).
 
 ## Kemajuan belajar
 

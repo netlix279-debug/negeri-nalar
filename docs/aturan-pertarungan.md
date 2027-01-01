@@ -24,6 +24,7 @@ Setiap petunjuk mengurangi kekuatan jurus 20%, dan jawaban dengan petunjuk tidak
 
 ## Angka
 
+- Level tertinggi 12. Di Pasar Angka, empat jurus diganti jurus matematika.
 - HP 30, bertambah 6 per level. Attack 5, bertambah 2 per level.
 - Menyergap (menebas monster di peta) memotong 25% HP musuh.
 - Penjaga Kutipan hanya menerima 25% kerusakan dari Tebas.

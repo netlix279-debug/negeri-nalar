@@ -1,5 +1,7 @@
 # Daftar Kompetensi: Negeri Nalar
 
+**Negeri Nalar menekankan pemahaman konsep, penalaran (HOTS), literasi, dan logika, bukan sekadar hafalan rumus atau definisi.** Soal yang baik meminta anak memakai konsep pada situasi, memilih informasi yang relevan, atau menjelaskan alasannya. Soal yang bisa dijawab hanya dengan mengingat rumus atau definisi perlu diganti. Aturan ini berlaku untuk semua materi di daftar cakupan di bawah, termasuk IPA dan IPS.
+
 Setiap kompetensi dilacak secara terpisah di Buku Kompetensi. Indikator di bawah dipakai untuk menentukan apakah pemain sudah menguasai suatu keterampilan, bukan hanya apakah ia menang.
 
 ## Literasi (Perpustakaan Kota)
@@ -55,11 +57,13 @@ Daftar dari pengguna (2027-01-01). Tanda: ✅ ada di prototipe, 🟡 baru sebagi
 | Materi | Status |
 |---|---|
 | Pecahan | ✅ |
-| Desimal | 🟡 satu soal |
-| Persen, bilangan bulat, FPB/KPK, pola bilangan | ⬜ |
-| Perbandingan senilai dan berbalik nilai, tiga besaran, skala peta, pembesaran bangun | ⬜ |
-| Keliling dan luas, volume, sudut, kecepatan-jarak-waktu | ⬜ |
-| Tabel dan diagram, peluang sederhana, pola dan aljabar dasar | ⬜ |
+| Desimal | 🟡 sedikit |
+| Pola bilangan | ✅ |
+| Persen, bilangan bulat, FPB/KPK | ⬜ |
+| Perbandingan senilai dan berbalik nilai, tiga besaran, skala peta, pembesaran bangun | ✅ |
+| Keliling dan luas, volume, sudut, kecepatan-jarak-waktu | ✅ (volume dan sudut satu soal) |
+| Tabel, peluang sederhana, pola dan aljabar dasar | ✅ |
+| Diagram bergambar atau grafik | ⬜ |
 
 ### 2. Literasi dan kemampuan verbal
 

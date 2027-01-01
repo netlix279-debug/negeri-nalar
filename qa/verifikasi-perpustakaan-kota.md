@@ -51,4 +51,4 @@ Kesembilan soal dibaca ulang dan tiap pilihan salah dicoba dibela dari teks. Sem
 
 ## Soal jurus (`content/soal-jurus.md`)
 
-26 soal singkat ditulis Claude dan dibaca ulang oleh penulisnya sendiri. **Belum ada orang kedua yang memeriksa.** `node qa/periksa.mjs` hanya memeriksa struktur dan kecocokan dengan dokumen, bukan kebenaran isinya.
+Soal singkat (termasuk 27 soal Pasar Angka, hitungannya sudah dicek ulang) ditulis Claude dan dibaca ulang oleh penulisnya sendiri. **Belum ada orang kedua yang memeriksa.** `node qa/periksa.mjs` hanya memeriksa struktur dan kecocokan dengan dokumen, bukan kebenaran isinya.

@@ -54,7 +54,7 @@ const hasil = await p.evaluate(async () => {
       }
       for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) {
         const k = nx + ',' + ny, c = P.b[ny]?.[nx];
-        if (!dari.has(k) && !isi.has(k) && c !== 'L' && c !== 'X' && (N.lewat(nx, ny) || c === 'o')) {
+        if (!dari.has(k) && !isi.has(k) && !'LXMN'.includes(c) && (N.lewat(nx, ny) || c === 'o')) {
           dari.set(k, x + ',' + y); antre.push([nx, ny]);
         }
       }
@@ -127,9 +127,28 @@ const hasil = await p.evaluate(async () => {
   }
   await lawan(N.musuh.find(m => m.id === 'bos'));
   for (let i = 0; i < 3; i++) { await new Promise(r => setTimeout(r, 100)); await beres(); }
-  return { menang: N.S.menang, level: N.S.lv, koin: N.S.koin, lagaDisengaja: laga, soal: N.S.tanya,
+  // Keluar perpustakaan, lewat gapura, lalu tamatkan Pasar Angka.
+  async function pintu(huruf) {
+    const y = N.P.b.findIndex(r => r.includes(huruf)), x = N.P.b[y].indexOf(huruf), peta = N.S.peta;
+    await datangi(x, y); await keArah(x + .5, y + .5); await beres();
+    if (N.S.peta === peta) throw new Error('pintu ' + huruf + ' tidak membawa ke mana pun');
+  }
+  await pintu('X');
+  await pintu('M');
+  if (N.S.peta !== 'niaga') throw new Error('belum di pasar: ' + N.S.peta);
+  const pasar = ['s1', 's2', 's3'];
+  for (let i = 0; i < 3; i++) {
+    await pakai(cari(a => a.soal === pasar[i])[0]);
+    for (let c = 0; c < 4 && !N.S.segel[pasar[i]]; c++) { await datangi(10, N.P.segel[i]); N.aksi(); await beres(); }
+    if (!N.S.segel[pasar[i]]) throw new Error('segel tertutup ' + pasar[i]);
+  }
+  for (const a of cari(a => a.j === 'peti')) await pakai(a);
+  await lawan(N.musuh.find(m => m.id === 'saudagar'));
+  for (let i = 0; i < 3; i++) { await new Promise(r => setTimeout(r, 100)); await beres(); }
+  await pintu('N');
+  return { pasarTamat: N.S.menang2, menang: N.S.menang, level: N.S.lv, koin: N.S.koin, lagaDisengaja: laga, soal: N.S.tanya,
     sempurna: N.S.benar, detikBerjalan: Math.round(jalanDetik), lencana: Object.keys(N.S.lencana) };
 });
 await b.close();
 console.log(hasil, galat.length ? galat : 'tanpa galat skrip');
-process.exit(hasil.menang === 1 && !galat.length ? 0 : 1);
+process.exit(hasil.menang === 1 && hasil.pasarTamat === 1 && !galat.length ? 0 : 1);

@@ -12,12 +12,12 @@ Game RPG edukasi untuk persiapan masuk SMP/MTs. Pemain membangun kemampuan berpi
 
 ## Cakupan Prototipe
 
-- **Dua wilayah yang dijelajahi:** Hutan Angka dan Perpustakaan Kota
+- **Tiga wilayah yang dijelajahi:** Hutan Angka, Perpustakaan Kota, dan Pasar Angka (terbuka setelah Penjaga Kutipan kalah)
 - **Kontrol sentuh:** arah di kiri bawah, tombol aksi dan lari di kanan bawah
 - **Pertarungan:** tebasan dengan ketukan tepat waktu, atau jurus berupa soal singkat
 - **Tiga segel** berisi soal misi, dan **satu penjaga wilayah**
 - **Level, koin, toko, dan barang**
-- **35 soal:** 26 soal jurus, 3 soal misi, 6 soal Penjaga
+- **62 soal:** 53 soal singkat, 3 soal misi, 6 soal Penjaga
 
 ## Struktur Folder
 
