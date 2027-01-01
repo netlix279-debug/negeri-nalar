@@ -16,7 +16,7 @@ const S = () => p.evaluate(() => JSON.parse(JSON.stringify(window.NN.S)));
 await p.goto(url); await p.click('#main');
 cek(await p.locator('.tokoh button').count() === 4, 'pemain baru memilih satu dari 4 tokoh');
 await klik('Raka'); cek((await S()).tokoh === 'raka', 'tokoh tersimpan');
-await klik('Lanjut'); await klik('Tutup');
+await klik('Lanjut'); await klik('Lanjut'); await klik('Tutup');
 
 await p.click('#pesan'); await klik('Ayo semangat!'); await p.waitForTimeout(300);
 await p.screenshot({ path: '/tmp/w/f-balon.png' });
@@ -56,12 +56,15 @@ await p.evaluate(() => { const N = window.NN; N.S.laga = null; N.S.belajar = {};
 const keBos = () => p.evaluate(() => { const N = window.NN; N.masuk('pustaka', 11, 20); const e = N.musuh.find(m => m.id === 'bos'); N.masuk('pustaka', e.x, e.y + 1.2); });
 for (let i = 0; i < 3 && await p.locator('.jurus').isVisible(); i++) await klik('Kabur');
 await keBos(); await p.waitForTimeout(3500);
-cek((await p.locator('#bicaraisi').innerText()).includes('belum siap'), 'penjaga menolak sebelum latihan cukup');
+cek((await p.locator('#bicaraisi').innerText()).includes('belum bisa'), 'penjaga menolak sebelum latihan cukup');
 await klik('Lanjut'); await klik('Lanjut'); await klik('Tutup');
 await p.evaluate(() => { for (const k of ['L1', 'L2', 'L3']) window.NN.S.belajar[k] = { benar: 5, salah: 0, petunjuk: 0 }; window.NN.S.jurusLalu = 'L2'; });
 await keBos(); await p.waitForSelector('.jurus', { timeout: 15000 });
 cek(await p.locator('.jurus button', { hasText: 'Pisah Fakta' }).isDisabled() && await p.locator('.jurus button:not(:disabled)').count() === 2, 'jurus yang baru dipakai terkunci');
 
+// Semua pintu gedung terbuka sejak awal.
+cek(await p.evaluate(() => { const N = window.NN; N.masuk('hutan'); N.S.menang = 0;
+  return [...'MQZIJLB'].every(c => { const y = N.P.b.findIndex(r => r.includes(c)), x = N.P.b[y].indexOf(c); return c === 'L' || N.lewat(x, y); }); }), 'semua gedung terbuka sejak awal');
 // Monster di tiap wilayah hanya memakai jurus dari satu mata pelajaran.
 const salah = await p.evaluate(() => {
   const mapel = { hutan: 'M', pustaka: 'L', niaga: 'P', alam: 'I', taman: 'VE', nusa: 'N', balai: '' };

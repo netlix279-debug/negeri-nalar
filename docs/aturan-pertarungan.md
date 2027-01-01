@@ -38,6 +38,7 @@ Setiap petunjuk mengurangi kekuatan jurus 20%, dan jawaban dengan petunjuk tidak
 - Jurus yang baru dipakai terkunci sampai jurus lain dipakai. Hutan Angka hanya punya satu jurus, jadi tidak dikunci.
 - Penjaga wilayah (dan Raksasa Pecahan) baru bisa ditantang setelah setiap materinya dijawab benar beserta alasannya minimal 5 kali.
 - Kemajuan per materi ada di **Tas → Buku Kompetensi**.
+- Semua gedung terbuka sejak awal dan jembatan sudah utuh. Batu Angka menjadi misi tambahan di Hutan Angka (hadiah 30 koin).
 
 ## Agar soal tidak dilewati
 

@@ -118,8 +118,6 @@ const hasil = await p.evaluate(async () => {
   if (raksasa) await lawan(raksasa);
   for (const a of cari(a => a.j === 'batu')) await pakai(a);
   if (N.S.batu !== 3) throw new Error('batu ' + N.S.batu);
-  await datangi(14, 7); N.aksi(); await beres();
-  if (!N.S.jembatan) throw new Error('jembatan belum pulih');
   for (const a of cari(a => a.j === 'peti' && a.y < 6)) await pakai(a);
   await datangi(15, 3); await keArah(15.5, 3.5); await beres();
   if (N.S.peta !== 'pustaka') throw new Error('belum masuk perpustakaan, di ' + N.S.x + ',' + N.S.y);
