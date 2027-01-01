@@ -1,4 +1,4 @@
-# Kerangka RPG: Negeri Nalar
+# Kerangka RPG: Kota Cerdas Ceria
 
 ## Arah desain
 
@@ -18,7 +18,7 @@
 
 ## Konsep
 
-- **Premis:** Kabut Tebak menyelimuti Negeri Nalar. Pemain berperan sebagai Dara, siswi magang yang menjernihkannya.
+- **Premis:** Kabut Tebak menyelimuti Kota Cerdas Ceria. Pemain berperan sebagai Dara, siswi magang yang menjernihkannya.
 - **Prinsip inti:** penalaran adalah kekuatan terbesar Dara. Tebasan biasa cukup untuk monster kecil, tetapi jurus yang dijawab tepat jauh lebih kuat.
 
 ## Satu siklus permainan

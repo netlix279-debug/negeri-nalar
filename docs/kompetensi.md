@@ -1,6 +1,6 @@
-# Daftar Kompetensi: Negeri Nalar
+# Daftar Kompetensi: Kota Cerdas Ceria
 
-**Negeri Nalar menekankan pemahaman konsep, penalaran (HOTS), literasi, dan logika, bukan sekadar hafalan rumus atau definisi.** Soal yang baik meminta anak memakai konsep pada situasi, memilih informasi yang relevan, atau menjelaskan alasannya. Soal yang bisa dijawab hanya dengan mengingat rumus atau definisi perlu diganti. Aturan ini berlaku untuk semua materi di daftar cakupan di bawah, termasuk IPA dan IPS.
+**Kota Cerdas Ceria menekankan pemahaman konsep, penalaran (HOTS), literasi, dan logika, bukan sekadar hafalan rumus atau definisi.** Soal yang baik meminta anak memakai konsep pada situasi, memilih informasi yang relevan, atau menjelaskan alasannya. Soal yang bisa dijawab hanya dengan mengingat rumus atau definisi perlu diganti. Aturan ini berlaku untuk semua materi di daftar cakupan di bawah, termasuk IPA dan IPS.
 
 Setiap kompetensi dilacak secara terpisah di Buku Kompetensi. Indikator di bawah dipakai untuk menentukan apakah pemain sudah menguasai suatu keterampilan, bukan hanya apakah ia menang.
 

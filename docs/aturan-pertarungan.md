@@ -1,4 +1,4 @@
-# Aturan Pertarungan: Negeri Nalar
+# Aturan Pertarungan: Kota Cerdas Ceria
 
 ## Yang berubah dari aturan awal
 

@@ -1,4 +1,4 @@
-# Negeri Nalar
+# Kota Cerdas Ceria
 
 Game RPG edukasi untuk persiapan masuk SMP/MTs. Pemain membangun kemampuan berpikir (penalaran, literasi, logika, pemahaman konsep), bukan sekadar menghafal rumus atau definisi.
 
