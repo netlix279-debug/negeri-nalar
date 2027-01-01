@@ -735,11 +735,20 @@ const HUTAN=`
 ####..hhh.....==....hhh...####
 ####...=......==.....=..s.####
 ####...===============....####
-####....w.....==.....t....####
-####..........==..o.......####
-####..oo...P..C.......o...####
+####....w.....==..=..t....####
+####..........==..=.......####
+####..oo...P..C...=...o...####
+#####.............=......#####
+#####......========......#####
+#####......=......=......#####
+#####Whhhhh=Uhhhhh=jhhhhh#####
+#####hhhhhh=hhhhhh=hhhhhh#####
+#####hhIIhh=hhZZhh=hhJJhh#####
+#####..================..#####
+#####o..................o#####
 #####....................#####
-########I########Z####J#######`;
+##############################
+`;
 const PUSTAKA=`
 ########################
 ########################
@@ -907,8 +916,8 @@ const TAMAN=`
 ###########VV#############
 ##########################`;
 // Q = gapura ke laboratorium, R = jalan pulang dari laboratorium.
-// Z = gapura ke Taman Kata (selatan hutan), V = jalan pulang dari taman.
-// I = gapura ke Kerajaan Nusantara (barat daya hutan), E = jalan pulang dari kerajaan.
+// Z = pintu Taman Kata (alun-alun selatan), V = jalan pulang dari taman. U, W, j = gedung di alun-alun.
+// I = pintu Kerajaan Nusantara, E = jalan pulang dari kerajaan.
 // M = gapura ke pasar (terbuka setelah Penjaga Kutipan kalah), N = jalan pulang.
 // LEGENDA: # pohon/dinding, ~ air, = jalan, _ karpet, o semak (bisa ditebas), r rak, T meja, f pagar, h bangunan,
 // B jembatan, D segel, L pintu perpustakaan, X pintu keluar, C api unggun (pulih dan simpan), c peti, g Batu Angka, q halaman hilang
@@ -925,7 +934,7 @@ const BALAI=`
 ########FF########
 ##################
 `;
-// J = gapura ke Balai Cermin (survei karakter), F = jalan pulang. 1-4 = cermin nilai.
+// J = pintu Balai Cermin (survei karakter), F = jalan pulang. 1-4 = cermin nilai.
 const AKTOR={'1':{j:'cermin',id:'Kejujuran'},'2':{j:'cermin',id:'Tanggung jawab'},'3':{j:'cermin',id:'Kerja sama'},'4':{j:'cermin',id:'Disiplin'},e:{j:'npc',id:'ratna'},w:{j:'npc',id:'wira'},s:{j:'npc',id:'sari'},t:{j:'npc',id:'tika'},a:{j:'npc',id:'lala'},S:{j:'papan'},C:{j:'api'},c:{j:'peti'},g:{j:'batu'},q:{j:'halaman'},p:{j:'musuh',id:'pola'},t:{j:'musuh',id:'timbangan'},i:{j:'musuh',id:'ubin'},k:{j:'musuh',id:'kilat'},
  m:{j:'musuh',id:'pecahan'},G:{j:'musuh',id:'raksasa'},u:{j:'musuh',id:'opini'},n:{j:'musuh',id:'rincian'},l:{j:'musuh',id:'loncat'},K:{j:'musuh',id:'bos'}};
 const PETA={};
@@ -1061,18 +1070,27 @@ function monster(c,id,t){
 const stempel={};let skala=1;
 function gambarBenda(nama){ // sprite tetap disimpan supaya HP tidak berat
  const kk=nama+skala;if(stempel[kk])return stempel[kk];
- const D={pohon:[96,110],rak:[48,84],rumah:[152,130],gedung:[400,190],kios:[52,80],lab:[52,70],papankata:[52,70],candi:[52,70],semak:[56,52],dinding:[48,72]}[nama],c=document.createElement('canvas');c.width=D[0]*skala;c.height=D[1]*skala;const g=c.getContext('2d');g.scale(skala,skala);
+ const D={pohon:[96,110],rak:[48,84],rumah:[152,130],gedung:[400,190],kios:[52,80],lab:[52,70],papankata:[52,70],candi:[52,70],istana:[292,202],taman:[292,202],balai:[292,202],semak:[56,52],dinding:[48,72]}[nama],c=document.createElement('canvas');c.width=D[0]*skala;c.height=D[1]*skala;const g=c.getContext('2d');g.scale(skala,skala);
  if(nama==='pohon'){elips(g,48,98,26,8,'#00000038');kotak(g,41,70,14,28,5,'#7a4a24');kotak(g,49,70,6,28,3,'#5d3518');[[48,58,30,'#1c6b4a'],[30,54,20,'#1c6b4a'],[66,54,20,'#1c6b4a'],[48,34,24,'#1c6b4a'],[46,50,25,'#2a8a5c'],[32,46,15,'#2a8a5c'],[45,28,18,'#2a8a5c'],[38,24,9,'#4cb37c'],[28,42,7,'#4cb37c'],[56,44,7,'#4cb37c']].forEach(q=>bulat(g,...q))}
  if(nama==='semak'){elips(g,28,46,22,6,'#00000033');[[16,34,13,'#3a8f3f'],[40,34,13,'#3a8f3f'],[28,26,16,'#3a8f3f'],[22,22,8,'#67ba58'],[40,28,6,'#67ba58']].forEach(q=>bulat(g,...q));[[18,34],[34,20],[38,38]].forEach(q=>bulat(g,...q,3,'#ff6f61'))}
  if(nama==='kios'){elips(g,26,74,24,5,'#00000033');kotak(g,6,28,4,46,2,'#7a4a24');kotak(g,42,28,4,46,2,'#7a4a24');kotak(g,3,48,46,26,3,'#b98345');[[12,'#d9402f'],[22,'#ffd23f'],[32,'#2f9e5b'],[41,'#ef8f3c']].forEach(([x,w])=>{bulat(g,x,46,6,w);bulat(g,x-3,50,5,w)});for(let i=0;i<5;i++){kotak(g,1+i*10,8,10,18,0,i%2?'#fffaf0':'#d9402f');bulat(g,6+i*10,26,5,i%2?'#fffaf0':'#d9402f')}}
  if(nama==='lab'){elips(g,26,64,24,5,'#00000033');kotak(g,6,40,5,24,2,'#56707a');kotak(g,41,40,5,24,2,'#56707a');kotak(g,2,34,48,12,3,'#e8eef2');[[14,'#2f9e5b'],[27,'#1f9aa5'],[40,'#d9402f']].forEach(([x,w])=>{kotak(g,x-3,12,6,10,1,'#cfe3ea');poli(g,[[x-3,20],[x+3,20],[x+9,34],[x-9,34]],'#cfe3ea');poli(g,[[x-6,27],[x+6,27],[x+9,34],[x-9,34]],w);bulat(g,x+1,8,2,w)})}
  if(nama==='papankata'){elips(g,26,64,24,5,'#00000033');kotak(g,23,40,6,24,2,'#7a4a24');kotak(g,3,14,46,30,5,'#fffaf0');kotak(g,3,14,46,8,3,'#b0428a');g.fillStyle='#23183d';g.font='700 14px "Baloo 2",sans-serif';g.textAlign='center';g.fillText('A\u2194Z',26,37);[[9,60,'#ff8fb3'],[17,64,'#ffd23f'],[37,63,'#ff8fb3'],[44,59,'#fff']].forEach(q=>bulat(g,q[0],q[1],4,q[2]))}
  if(nama==='candi'){elips(g,26,64,24,5,'#00000033');[[4,50,44,14],[9,36,34,14],[14,23,24,13],[19,12,14,11]].forEach(([x,y,w,t],i)=>{kotak(g,x,y,w,t,2,i%2?'#8d8580':'#a59c94');kotak(g,x,y,w,3,0,'#c4bbb0')});bulat(g,26,9,6,'#a59c94');kotak(g,22,52,8,12,3,'#3f3a36')}
+ if(['istana','taman','balai'].includes(nama)){const [tembok,alas,atap,atap2]={istana:['#e9b98a','#8a4a2a','#a8432a','#c98a1f'],taman:['#fde3ef','#a7597f','#b0428a','#d96aa9'],balai:['#dcecfb','#4f6f93','#2f5a8a','#4a8fd0']}[nama];
+  kotak(g,8,70,276,128,4,tembok);kotak(g,8,184,276,14,0,alas);
+  if(nama==='istana'){[[0,60,292,20],[34,40,224,22],[74,22,144,20],[114,6,64,18]].forEach(([x,y,w,t],i)=>{kotak(g,x,y,w,t,3,i%2?atap2:atap)});bulat(g,146,6,6,'#ffd23f')}
+  else if(nama==='taman'){poli(g,[[0,80],[40,26],[252,26],[292,80]],atap);for(let i=0;i<9;i++)bulat(g,18+i*32,78,13,i%2?atap2:'#fffaf0');[[70,26],[146,14],[222,26]].forEach(([x,y])=>{for(let i=0;i<5;i++)bulat(g,x+Math.cos(i*1.26)*10,y+Math.sin(i*1.26)*10,8,'#fffaf0');bulat(g,x,y,7,'#ffd23f')})}
+  else{g.fillStyle=atap;g.beginPath();g.ellipse(146,78,146,60,0,Math.PI,0);g.fill();elips(g,146,38,20,26,'#c9a227');elips(g,146,38,15,21,'#dff4ff');garis(g,[[140,30],[148,22]],3,'#fff')}
+  [24,232].forEach(x=>{kotak(g,x,116,36,50,16,'#6b3a17');kotak(g,x+4,120,28,42,13,'#ffd98a');garis(g,[[x+18,120],[x+18,162]],3,'#6b3a17')});
+  [76,202].forEach(x=>{kotak(g,x,112,14,84,2,'#fffaf0');kotak(g,x-3,108,20,7,2,'#fffaf0')});kotak(g,98,122,96,76,30,'#2c1208')}
  if(nama==='dinding'){kotak(g,0,0,48,72,0,'#3b1a34');kotak(g,0,24,48,48,0,'#6e2f4f');kotak(g,0,24,48,5,0,'#a8577a');kotak(g,0,62,48,10,0,'#4d1f3a');g.fillStyle='#7d3a5c';for(let i=0;i<3;i++)g.fillRect(7+i*16,34,3,24)}
  if(nama==='rak'){kotak(g,0,0,48,84,3,'#5b2b13');kotak(g,0,0,48,10,3,'#9a5228');const W=['#d9402f','#ffd23f','#1f9aa5','#fffaf0','#7a3fae','#ef8f3c'];for(let r=0;r<2;r++){kotak(g,4,13+r*33,40,29,0,'#2c1208');let x=5,i=r*3;while(x<40){const w=5+(i*7+r)%4,h=19+(i*5)%8;g.fillStyle=W[(i*5+r)%6];g.fillRect(x,42+r*33-h,w,h);x+=w+1;i++}}}
  if(nama==='rumah'){kotak(g,8,56,136,70,4,'#f6e3bd');kotak(g,8,112,136,14,0,'#c99c62');poli(g,[[0,62],[22,8],[130,8],[152,62]],'#d9402f');poli(g,[[76,8],[130,8],[152,62],[76,62]],'#b22f22');for(let i=0;i<3;i++)garis(g,[[18-i*6,24+i*14],[134+i*6,24+i*14]],2,'#00000026');kotak(g,60,80,30,46,5,'#6b3a17');bulat(g,83,104,2.5,'#ffd23f');[22,104].forEach(x=>{kotak(g,x,78,26,22,3,'#6b3a17');kotak(g,x+3,81,20,16,1,'#ffe28a')})}
  if(nama==='gedung'){kotak(g,10,70,380,118,0,'#e8c9a0');kotak(g,10,172,380,16,0,'#a7744a');poli(g,[[0,74],[60,26],[340,26],[400,74]],'#4b2f7f');poli(g,[[130,74],[200,2],[270,74]],'#6d4bab');bulat(g,200,48,13,'#ffd23f');garis(g,[[200,48],[200,40]],2.5,'#4b2f7f');garis(g,[[200,48],[206,51]],2.5,'#4b2f7f');[36,84,276,324].forEach(x=>{kotak(g,x,92,38,56,18,'#6b3a17');kotak(g,x+4,96,30,48,14,'#ffd98a');garis(g,[[x+19,96],[x+19,144]],3,'#6b3a17')});[134,252].forEach(x=>{kotak(g,x,78,14,94,2,'#fffaf0');kotak(g,x-3,74,20,7,2,'#fffaf0')});kotak(g,156,96,88,92,40,'#2c1208')}
  return stempel[kk]={c,w:D[0],h:D[1]}}
+
+const GEDUNG={W:{gambar:'istana',nama:'KERAJAAN NUSANTARA',warna:'#9a5a12'},U:{gambar:'taman',nama:'TAMAN KATA',warna:'#8f2f6c'},j:{gambar:'balai',nama:'BALAI CERMIN',warna:'#2f5a8a'}};
 
 /* ================= Dunia ================= */
 let cv=$('layar'),cx=cv.getContext('2d'),W=0,H=0,dpr=1,P,dasar=null,mini=null;
@@ -1101,14 +1119,14 @@ function lukisDasar(){
   else if(P.nama==='balai'){kotak(g,X,Y,U+1,U+1,0,'=F'.includes(c)?'#e6d6f2':(x+y)%2?'#b9d3ea':'#aecbe5');g.strokeStyle='#ffffff66';g.lineWidth=1.5;g.strokeRect(X+4,Y+4,U-8,U-8)}
   else if(h){kotak(g,X,Y,U+1,U+1,0,(x+y)%2?'#7cc45a':'#76bd55');
    if(c==='.'||c==='o'){const r=acakTitik(x,y,1);if(r<.35)for(let i=0;i<3;i++)garis(g,[[X+10+r*60+i*4,Y+30],[X+9+r*60+i*5,Y+24]],2,'#559a3d');else if(r<.47){const w=r<.41?'#fff':'#ffd23f';for(let i=0;i<5;i++)bulat(g,X+24+Math.cos(i*1.26)*4,Y+22+Math.sin(i*1.26)*4,2.6,w);bulat(g,X+24,Y+22,2.2,'#ef8f3c')}}
-   if('=BL'.includes(c)&&c!=='B'){kotak(g,X,Y,U+1,U+1,0,'#e9cf95');const q=(a,b)=>!'=LBSC'.includes(P.b[b]?.[a]||'#');g.fillStyle='#d3b374';if(q(x-1,y))g.fillRect(X,Y,4,U+1);if(q(x+1,y))g.fillRect(X+U-4,Y,4,U+1);if(q(x,y-1))g.fillRect(X,Y,U+1,4);if(q(x,y+1))g.fillRect(X,Y+U-4,U+1,4);if(acakTitik(x,y,2)<.4)elips(g,X+14+acakTitik(x,y,3)*20,Y+24,4,2.6,'#cfae6d')}
+   if('=BLIZJ'.includes(c)&&c!=='B'){kotak(g,X,Y,U+1,U+1,0,'#e9cf95');const q=(a,b)=>!'=LBSCIZJ'.includes(P.b[b]?.[a]||'#');g.fillStyle='#d3b374';if(q(x-1,y))g.fillRect(X,Y,4,U+1);if(q(x+1,y))g.fillRect(X+U-4,Y,4,U+1);if(q(x,y-1))g.fillRect(X,Y,U+1,4);if(q(x,y+1))g.fillRect(X,Y+U-4,U+1,4);if(acakTitik(x,y,2)<.4)elips(g,X+14+acakTitik(x,y,3)*20,Y+24,4,2.6,'#cfae6d')}
    if(c==='~'||c==='B'){kotak(g,X,Y,U+1,U+1,0,'#2f9ac4');if(!'~B'.includes(P.b[y-1]?.[x]||'~')){g.fillStyle='#8a6a3a';g.fillRect(X,Y,U+1,9);g.fillStyle='#bfe9f2';g.fillRect(X,Y+9,U+1,3)}const r=acakTitik(x,y,4);garis(g,[[X+8+r*14,Y+24+r*10],[X+22+r*14,Y+24+r*10]],2.5,'#7fd0e6')}
    if(c==='f'){garis(g,[[X,Y+18],[X+U,Y+18]],5,'#9a6a35');garis(g,[[X,Y+30],[X+U,Y+30]],5,'#9a6a35');kotak(g,X+18,Y+8,10,34,3,'#b98345')}
   }else{kotak(g,X,Y,U+1,U+1,0,'#c98f55');g.fillStyle='#b67c45';for(let i=0;i<3;i++)g.fillRect(X,Y+i*16,U+1,2);g.fillRect(X+(y*17+x*7)%40,Y,2,16);g.fillRect(X+(y*29+x*13)%40,Y+16,2,16);g.fillRect(X+(y*11+x*23)%40,Y+32,2,16);
    if('_DX'.includes(c)){kotak(g,X,Y,U+1,U+1,0,'#c43a4b');const q=a=>!'_DX'.includes(P.b[y][a]);g.fillStyle='#ffd23f';if(q(x-1))g.fillRect(X+4,Y,3,U+1);if(q(x+1))g.fillRect(X+U-7,Y,3,U+1)}
    if(c==='T'){elips(g,X+24,Y+32,22,12,'#00000030');elips(g,X+24,Y+22,23,15,'#8a4a22');elips(g,X+24,Y+19,23,14,'#b0672f');kotak(g,X+12,Y+12,13,10,1,'#fffaf0');kotak(g,X+26,Y+14,10,9,1,'#d9402f')}}}
  // peta kecil
- mini=$('peta');mini.width=P.w*4;mini.height=P.h*4;const m=mini.getContext('2d');for(let y=0;y<P.h;y++)for(let x=0;x<P.w;x++){const c=P.b[y][x];m.fillStyle={'#':P.nama!=='pustaka'?'#1c6b4a':'#3b1a34',M:'#d9402f',Q:'#1f9aa5',Z:'#b0428a',I:'#c98a1f',J:'#4a8fd0','~':'#2f9ac4','=':'#e9cf95',r:'#5b2b13',_:'#c43a4b',h:'#d9402f',H:'#d9402f',Y:'#4b2f7f',B:'#9a6a35',D:'#a56be0',L:'#ffd23f',X:'#ffd23f'}[c]||(P.nama==='hutan'?'#7cc45a':P.nama==='niaga'?'#c9b7a6':P.nama==='alam'?'#9fd3b4':P.nama==='taman'?'#b5d67a':P.nama==='nusa'?'#d59a72':P.nama==='balai'?'#b9d3ea':'#c98f55');m.fillRect(x*4,y*4,4,4)}
+ mini=$('peta');mini.width=P.w*4;mini.height=P.h*4;const m=mini.getContext('2d');for(let y=0;y<P.h;y++)for(let x=0;x<P.w;x++){const c=P.b[y][x];m.fillStyle={'#':P.nama!=='pustaka'?'#1c6b4a':'#3b1a34',M:'#d9402f',Q:'#1f9aa5',Z:'#b0428a',I:'#c98a1f',J:'#4a8fd0',U:'#b0428a',W:'#c98a1f',j:'#4a8fd0','~':'#2f9ac4','=':'#e9cf95',r:'#5b2b13',_:'#c43a4b',h:'#d9402f',H:'#d9402f',Y:'#4b2f7f',B:'#9a6a35',D:'#a56be0',L:'#ffd23f',X:'#ffd23f'}[c]||(P.nama==='hutan'?'#7cc45a':P.nama==='niaga'?'#c9b7a6':P.nama==='alam'?'#9fd3b4':P.nama==='taman'?'#b5d67a':P.nama==='nusa'?'#d59a72':P.nama==='balai'?'#b9d3ea':'#c98f55');m.fillRect(x*4,y*4,4,4)}
  mini.dasar=m.getImageData(0,0,mini.width,mini.height)}
 function ukur(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;const petak=Math.max(7.6,Math.min(13,W/62)),s=Math.max(.8,Math.min(1.7,Math.min(W/petak/U,H/8/U)));zoom=s;const b=Math.ceil(s*dpr*2)/2;if(b!==skala){skala=b;for(const k in stempel)delete stempel[k]}}
 let zoom=1;addEventListener('resize',ukur);
@@ -1138,11 +1156,11 @@ function langkah(dt){
  if(c==='N'){masuk('hutan',21.5,2.6);arah=0;simpan();kabar('Hutan Angka');return}
  if(c==='Q'){masuk('alam',11,27.5);arah=1;simpan();kabar('Laboratorium Alam');return}
  if(c==='Z'){masuk('taman',11,27.5);arah=1;simpan();kabar('Taman Kata');return}
- if(c==='V'){masuk('hutan',17.5,38.4);arah=1;simpan();kabar('Hutan Angka');return}
+ if(c==='V'){masuk('hutan',15,44.4);arah=0;simpan();kabar('Hutan Angka');return}
  if(c==='I'){masuk('nusa',11,27.5);arah=1;simpan();kabar('Kerajaan Nusantara');return}
- if(c==='E'){masuk('hutan',8.5,38.4);arah=1;simpan();kabar('Hutan Angka');return}
+ if(c==='E'){masuk('hutan',8,44.4);arah=0;simpan();kabar('Hutan Angka');return}
  if(c==='J'){masuk('balai',9.5,8.5);arah=1;simpan();kabar('Balai Cermin');return}
- if(c==='F'){masuk('hutan',22.5,38.4);arah=1;simpan();kabar('Hutan Angka');return}
+ if(c==='F'){masuk('hutan',22,44.4);arah=0;simpan();kabar('Hutan Angka');return}
  if(c==='R'){masuk('hutan',9.5,2.6);arah=0;simpan();kabar('Hutan Angka');return}
  for(const e of musuh){e.t-=dt;e.fase=(e.fase||0)+dt;const d=Math.hypot(S.x-e.x,S.y-e.y),rumah=Math.hypot(e.x-e.a.rx,e.y-e.a.ry);
   if(e.g>0){e.g-=dt;continue}
@@ -1168,15 +1186,15 @@ async function pakai(a){
  if(a.j==='api'){S.hp=hpMaks();S.simpan={peta:S.peta,x:S.x,y:S.y};isiMusuh();kebal=1;bunyi.naik();percik(a.x,a.y-.4,'#ff9f59',14);kabar('HP pulih dan perjalanan tersimpan');simpan();return perbarui()}
  if(a.j==='jembatan'){if(S.batu<BATU)return kata('Jembatan patah',[`Tiang jembatan punya ${BATU} lubang. Kamu baru membawa ${S.batu} Batu Angka.`,'Batu Angka tersebar di hutan. Cari di jalan samping, di balik semak, dan di sarang monster.']);
   S.jembatan=true;guncang=.5;bunyi.naik();percik(a.x,a.y,'#7fe0e6',26);simpan();perbarui();return kata('Jembatan pulih',['Ketiga batu menyala dan papan jembatan tersambung lagi. Jalan ke Perpustakaan Kota terbuka.'])}
- if(a.j==='papan')return kata('Papan jalan',['Utara: Perpustakaan Kota. Hati-hati, jembatan patah.','Selatan: Taman Kata, Kerajaan Nusantara, dan Balai Cermin, terbuka setelah kabut perpustakaan pergi.','Tips: tebas monster di peta untuk menyergapnya. Tekan Lari untuk menghindar.','Saat bertarung, ketuk tepat waktu: Tebas jadi lebih keras, dan serangan musuh bisa ditahan.']);
+ if(a.j==='papan')return kata('Papan jalan',['Utara: Perpustakaan Kota. Hati-hati, jembatan patah.','Alun-alun selatan: gedung Kerajaan Nusantara, Taman Kata, dan Balai Cermin. Pintunya terbuka setelah kabut perpustakaan pergi.','Tips: tebas monster di peta untuk menyergapnya. Tekan Lari untuk menghindar.','Saat bertarung, ketuk tepat waktu: Tebas jadi lebih keras, dan serangan musuh bisa ditahan.']);
  if(a.j==='segel')return bukaSegel(a);
  if(a.j==='cermin')return cermin(a.id);
- if(a.j==='gapurabalai')return kata('Gapura Balai Cermin',['Gapura di selatan hutan ini tertutup kabut dari perpustakaan.','Kalahkan Penjaga Kutipan dulu, lalu kembali ke sini.']);
+ if(a.j==='gapurabalai')return kata('Pintu Balai Cermin',['Pintu gedung ini tertutup kabut dari perpustakaan.','Kalahkan Penjaga Kutipan dulu, lalu kembali ke sini.']);
  if(a.id==='ratna')return kata('Bu Ratna, penjaga balai',['Di balai ini tidak ada monster dan tidak ada jawaban benar atau salah.','Dekati cermin, lalu pilih yang paling mirip dengan kebiasaanmu. Boleh juga dilewati.','Catatanmu hanya tersimpan di HP ini dan tidak dikirim ke mana pun. Orang lain yang memakai HP ini bisa membacanya. Kamu bisa menghapusnya lewat Tas, di Buku Perjalanan.']);
  if(a.j==='gapura')return kata('Gapura Pasar Angka',['Gapura ini tertutup kabut dari perpustakaan.','Kalahkan Penjaga Kutipan dulu, lalu kembali ke sini.']);
  if(a.j==='gerbang')return kata('Gerbang Laboratorium Alam',['Gerbang ini tertutup kabut dari perpustakaan.','Kalahkan Penjaga Kutipan dulu, lalu kembali ke sini.']);
- if(a.j==='gapurataman')return kata('Gapura Taman Kata',['Gapura di selatan hutan ini tertutup kabut dari perpustakaan.','Kalahkan Penjaga Kutipan dulu, lalu kembali ke sini.']);
- if(a.j==='gapuranusa')return kata('Gapura Kerajaan Nusantara',['Gapura batu di selatan hutan ini tertutup kabut dari perpustakaan.','Kalahkan Penjaga Kutipan dulu, lalu kembali ke sini.']);
+ if(a.j==='gapurataman')return kata('Pintu Taman Kata',['Pintu gedung ini tertutup kabut dari perpustakaan.','Kalahkan Penjaga Kutipan dulu, lalu kembali ke sini.']);
+ if(a.j==='gapuranusa')return kata('Pintu Kerajaan Nusantara',['Pintu gedung ini tertutup kabut dari perpustakaan.','Kalahkan Penjaga Kutipan dulu, lalu kembali ke sini.']);
  if(a.id==='empu')return kata('Empu Wikan, penjaga prasasti',S.menang5?['Catatan negeri sudah utuh lagi. Terima kasih, Dara.']:['Raja Lupa membuat warga lupa tempat, masa lalu, dan cara hidup bersama.','Cari keping prasasti di tiap lorong untuk membuka segel. Arca Lupa lemah terhadap Jejak Sejarah.']);
  if(a.id==='sekar')return kata('Kak Sekar, penjaga taman',S.menang4?['Kata-kata di taman ini sudah jelas lagi. Thank you!']:['Penyair Kabut mengacak arti kata, Indonesia maupun Inggris.','Cari kartu kata di tiap lorong untuk membuka segel. Beo Kamus lemah terhadap Word Spark.']);
  if(a.id==='ranti')return kata('Bu Ranti, peneliti',S.menang3?['Percobaan kita berjalan lagi. Terima kasih!']:['Profesor Kabut membuat semua percobaan asal tebak.','Cari sampel di tiap lorong untuk membuka segel. Golem Energi lemah terhadap Nyala Kalor.']);
@@ -1198,7 +1216,7 @@ function bukuPerjalanan(){
  for(const q of SURVEI)if(q.pilihan.includes(S.survei[q.id])){const e=el('div');e.append(el('b','',q.nilai),el('br'),el('small','',q.teks),el('br'),document.createTextNode(`Ceritamu: ${S.survei[q.id]}`));d.append(e)}
  const kosong=!d.childElementCount;
  const hapus=tombol('Hapus catatan',()=>buka(el('h3','','Hapus semua catatanmu?'),el('p','','Ini tidak bisa dibatalkan.'),tombol('Batal',bukuPerjalanan),tombol('Ya, hapus',()=>{S.survei={};simpan();bukuPerjalanan()},'sepi')),'sepi');hapus.disabled=kosong;
- buka(el('h2','','Buku Perjalanan'),el('p','',kosong?'Belum ada cerita. Kunjungi cermin di Balai Cermin, selatan Hutan Angka.':'Ini cerita tentang kebiasaanmu saat ini, bukan nilai dan bukan ukuran sifatmu. Kebiasaan bisa berubah. Kalau kamu mau, ceritakan kepada orang dewasa yang kamu percaya.'),d,hapus,tombol('Tutup',tutupBicara))}
+ buka(el('h2','','Buku Perjalanan'),el('p','',kosong?'Belum ada cerita. Kunjungi cermin di Balai Cermin, di alun-alun selatan Hutan Angka.':'Ini cerita tentang kebiasaanmu saat ini, bukan nilai dan bukan ukuran sifatmu. Kebiasaan bisa berubah. Kalau kamu mau, ceritakan kepada orang dewasa yang kamu percaya.'),d,hapus,tombol('Tutup',tutupBicara))}
 function kata(nama,baris){return new Promise(r=>{mode='bicara';kendali(false);const k=$('bicara'),b=$('bicaraisi');k.hidden=false;let i=0;const tampil=()=>{b.replaceChildren(el('h3','',nama),el('p','',baris[i]),tombol(i<baris.length-1?'Lanjut':'Tutup',()=>{if(++i<baris.length)tampil();else{tutupBicara();r()}}))};tampil()})}
 function tutupBicara(){$('bicara').hidden=true;mode='jelajah';kendali(true);perbarui()}
 function buka(...isi){mode='bicara';kendali(false);$('bicara').hidden=false;$('bicaraisi').replaceChildren(...isi);$('bicara').scrollTop=0}
@@ -1334,7 +1352,7 @@ async function tamatNusa(){
 async function tamat(){
  S.menang++;simpan();await tunda(900);const tot=S.main+S.soal||1;
  await kata('Penjaga Kutipan',['“Ucapanku terdengar meyakinkan, tetapi kamu meminta bukti.”','Kabut Tebak pergi dari Perpustakaan Kota.']);
- const p=el('div','pil');for(const x of ['Cari hal yang dijelaskan oleh kalimat lain.','Tanyakan: bisakah ini dibuktikan?','Coret dulu yang tidak mungkin.'])p.append(tombol(x,()=>{S.aturan=x;simpan();buka(el('h2','','Petualangan selesai'),el('p','',`Aturanmu: ${x}`),el('p','',`Level ${S.lv}, ${S.benar} jurus sempurna dari ${S.tanya} soal. ${Math.round(S.main/tot*100)}% waktumu dipakai bermain di luar soal.`),el('p','','Gerbang Pasar Angka dan Laboratorium Alam di utara Hutan Angka sekarang terbuka, juga Taman Kata, Kerajaan Nusantara, dan Balai Cermin di selatan.'),tombol('Pergi ke Pasar Angka',()=>{tutupBicara();masuk('niaga',11,27.5);arah=1;simpan()}),tombol('Lanjut menjelajah',tutupBicara))}));
+ const p=el('div','pil');for(const x of ['Cari hal yang dijelaskan oleh kalimat lain.','Tanyakan: bisakah ini dibuktikan?','Coret dulu yang tidak mungkin.'])p.append(tombol(x,()=>{S.aturan=x;simpan();buka(el('h2','','Petualangan selesai'),el('p','',`Aturanmu: ${x}`),el('p','',`Level ${S.lv}, ${S.benar} jurus sempurna dari ${S.tanya} soal. ${Math.round(S.main/tot*100)}% waktumu dipakai bermain di luar soal.`),el('p','','Gerbang Pasar Angka dan Laboratorium Alam di utara Hutan Angka sekarang terbuka, juga Taman Kata, Kerajaan Nusantara, dan Balai Cermin di alun-alun selatan.'),tombol('Pergi ke Pasar Angka',()=>{tutupBicara();masuk('niaga',11,27.5);arah=1;simpan()}),tombol('Lanjut menjelajah',tutupBicara))}));
  buka(el('h2','','Aturan mana yang paling membantumu?'),p)}
 
 /* ================= Tampilan ================= */
@@ -1345,7 +1363,7 @@ function tujuan(){
  if(S.peta==='taman'){if(S.menang4)return 'Taman sudah jernih. Cari peti yang terlewat.';const j=PETA.taman.soalSegel.findIndex(s=>!S.segel[s]);if(j<0)return 'Hadapi Penyair Kabut';return S.halaman[PETA.taman.soalSegel[j]]?'Bawa kartu kata ke segel':'Cari kartu kata di lorong ini'}
  if(S.peta==='alam'){if(S.menang3)return 'Laboratorium sudah jernih. Cari peti yang terlewat.';const j=PETA.alam.soalSegel.findIndex(s=>!S.segel[s]);if(j<0)return 'Hadapi Profesor Kabut';return S.halaman[PETA.alam.soalSegel[j]]?'Bawa sampel ke segel':'Cari sampel percobaan di lorong ini'}
  if(S.peta==='niaga'){if(S.menang2)return 'Pasar sudah jernih. Cari peti yang terlewat.';const j=PETA.niaga.soalSegel.findIndex(s=>!S.segel[s]);if(j<0)return 'Hadapi Saudagar Kabut';return S.halaman[PETA.niaga.soalSegel[j]]?'Bawa anak timbangan ke segel':'Cari anak timbangan di lorong ini'}
- if(S.menang){const sisa=[!S.menang2&&'Pasar Angka (utara)',!S.menang3&&'Laboratorium Alam (utara)',!S.menang4&&'Taman Kata (selatan)',!S.menang5&&'Kerajaan Nusantara (selatan)'].filter(Boolean);return sisa.length?'Pergi ke '+sisa.join(' atau '):'Semua wilayah sudah jernih.'}
+ if(S.menang){const sisa=[!S.menang2&&'Pasar Angka (utara)',!S.menang3&&'Laboratorium Alam (utara)',!S.menang4&&'Taman Kata (alun-alun selatan)',!S.menang5&&'Kerajaan Nusantara (alun-alun selatan)'].filter(Boolean);return sisa.length>1?`Masih ${sisa.length} wilayah: cek utara hutan dan alun-alun selatan`:sisa.length?'Pergi ke '+sisa[0]:'Semua wilayah sudah jernih.'}
  if(S.peta==='hutan'){if(S.jembatan)return 'Masuk ke Perpustakaan Kota di utara';if(S.batu>=BATU)return 'Pasang batu di jembatan utara';return `Cari Batu Angka: ${S.batu} dari ${BATU}`}
  const u=PETA.pustaka.soalSegel,i=u.findIndex(s=>!S.segel[s]);if(i<0)return 'Hadapi Penjaga Kutipan';return S.halaman[u[i]]?'Bawa halaman ke segel kabut':'Cari halaman hilang di ruangan ini'}
 function perbarui(){
@@ -1367,13 +1385,11 @@ function gambar(){
   if(c==='#'){if(P.nama!=='pustaka'){if(y<P.h+1&&(x>=-1&&x<=P.w))daftar.push([y+.8,()=>cap('pohon',X,Y,-24+((x*7+y*3)%5-2)*2,-58)])}else if(P.b[y]&&P.b[y][x])daftar.push([y+.9,()=>cap('dinding',X,Y,0,-24)])}
   else if(c==='r')daftar.push([y+.95,()=>P.nama==='nusa'?cap('candi',X,Y,-2,-22):P.nama==='taman'?cap('papankata',X,Y,-2,-22):P.nama==='alam'?cap('lab',X,Y,-2,-22):P.nama==='niaga'?cap('kios',X,Y,-2,-34):cap('rak',X,Y,0,-38)]);
   else if(c==='Q')daftar.push([y+.7,()=>{kotak(cx,X-6,Y-30,10,76,3,'#2f557a');kotak(cx,X+44,Y-30,10,76,3,'#2f557a');kotak(cx,X-14,Y-40,76,16,6,'#1f9aa5');teksKanvas('LAB',X+24,Y-28,13,'#fff');if(!S.menang)for(let i=0;i<3;i++)bulat(cx,X+10+i*14,Y+14+Math.sin(t*2+i)*5,14,'#a56be0cc')}]);
-  else if(c==='Z')daftar.push([y+2,()=>{kotak(cx,X-6,Y-6,10,56,3,'#6d2a57');kotak(cx,X+44,Y-6,10,56,3,'#6d2a57');kotak(cx,X-14,Y+26,76,18,6,'#b0428a');teksKanvas('TAMAN',X+24,Y+39,13,'#fff');if(!S.menang)for(let i=0;i<3;i++)bulat(cx,X+10+i*14,Y+10+Math.sin(t*2+i)*5,14,'#a56be0cc')}]);
-  else if(c==='I')daftar.push([y+2,()=>{kotak(cx,X-6,Y-6,10,56,3,'#7a5a14');kotak(cx,X+44,Y-6,10,56,3,'#7a5a14');kotak(cx,X-18,Y+26,84,18,6,'#c98a1f');teksKanvas('KERAJAAN',X+24,Y+39,12,'#fff');if(!S.menang)for(let i=0;i<3;i++)bulat(cx,X+10+i*14,Y+10+Math.sin(t*2+i)*5,14,'#a56be0cc')}]);
-  else if(c==='J')daftar.push([y+2,()=>{kotak(cx,X-6,Y-6,10,56,3,'#2f5a8a');kotak(cx,X+44,Y-6,10,56,3,'#2f5a8a');kotak(cx,X-14,Y+26,76,18,6,'#4a8fd0');teksKanvas('BALAI',X+24,Y+39,13,'#fff');if(!S.menang)for(let i=0;i<3;i++)bulat(cx,X+10+i*14,Y+10+Math.sin(t*2+i)*5,14,'#a56be0cc')}]);
   else if(c==='M')daftar.push([y+.7,()=>{kotak(cx,X-6,Y-30,10,76,3,'#8a3d2f');kotak(cx,X+44,Y-30,10,76,3,'#8a3d2f');kotak(cx,X-14,Y-40,76,16,6,'#d9402f');teksKanvas('PASAR',X+24,Y-28,13,'#ffd23f');if(!S.menang)for(let i=0;i<3;i++)bulat(cx,X+10+i*14,Y+14+Math.sin(t*2+i)*5,14,'#a56be0cc')}]);
   else if(c==='o'&&!lewat(x,y))daftar.push([y+.8,()=>cap('semak',X,Y,-4,-6)]);
   else if(c==='H')daftar.push([y+2,()=>cap('rumah',X,Y,-4,-30)]);
   else if(c==='Y')daftar.push([y+2.9,()=>cap('gedung',X,Y,-8,-44)]);
+  else if(GEDUNG[c])daftar.push([y+2.9,()=>{const g=GEDUNG[c];cap(g.gambar,X,Y,-2,-56);kotak(cx,X+34,Y+24,220,32,9,g.warna);teksKanvas(g.nama,X+144,Y+47,21,'#fff');if(!S.menang)for(let i=0;i<6;i++)bulat(cx,X+104+i*16,Y+118+Math.sin(t*2+i)*6,17,'#a56be0cc')}]);
   else if(c==='B'){if(S.jembatan){kotak(cx,X,Y,U+1,U+1,0,'#a86f38');for(let i=0;i<4;i++)kotak(cx,X,Y+i*12,U+1,2,0,'#7a4a24');kotak(cx,tile(x-1,y)==='B'?X+U-5:X,Y,5,U+1,0,'#7a4a24')}else kotak(cx,X+8,Y+(y%2?30:2),32,10,2,'#7a4a24')}
   else if(c==='D'&&!lewat(x,y))daftar.push([y+.7,()=>{for(let i=0;i<5;i++)bulat(cx,X+8+i*9,Y+14+Math.sin(t*2+i+x)*6,15,i%2?'#a56be0':'#7a3fae');if(tile(x-1,y)==='D'){bulat(cx,X,Y+12,17,'#1d1436');bulat(cx,X,Y+12,13,'#ffd23f');cx.fillStyle='#1d1436';cx.font='700 22px "Baloo 2"';cx.textAlign='center';cx.fillText('?',X,Y+20)}}])}
  const tanda=(x,y)=>{const b=Math.sin(t*4)*3;poli(cx,[[x-6,y-9+b],[x+6,y-9+b],[x,y+b]],'#ffd23f')};
