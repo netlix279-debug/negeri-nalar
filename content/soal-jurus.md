@@ -1,0 +1,5708 @@
+# Soal Jurus
+
+Soal singkat yang muncul saat pemain memakai jurus atau membuka segel pasar dan laboratorium. Semua ditulis Claude dan **belum diperiksa guru**. Pemeriksaan oleh Claude ada di `qa/`.
+
+Isi dokumen ini sama dengan data `soal-singkat` di `prototipe/index.html`. Jika salah satu diubah, ubah juga yang lain, lalu jalankan `node qa/periksa.mjs`.
+
+Tanda ✔ adalah kunci. Teks dalam kurung adalah umpan balik yang dilihat pemain. Urutan pilihan diacak di dalam permainan. Level MOTS berarti menerapkan konsep, HOTS berarti menalar dua langkah atau lebih; label ini perkiraan Claude.
+
+## Hutan Angka: Belah Pecahan
+
+### a1 · MOTS [perlu diperiksa guru]
+
+> Pizza A dibagi 4 potong sama besar. Pizza B dibagi 8 potong sama besar. Ukuran kedua pizza sama.
+
+**Soal:** Potongan mana yang lebih besar?
+
+Jawaban:
+
+- ✔ Satu potong pizza A
+- Satu potong pizza B *(Angka 8 memang lebih besar, tetapi artinya pizza dibagi lebih banyak.)*
+- Sama besar *(Ukuran pizzanya sama, tetapi jumlah potongannya berbeda.)*
+
+Alasan:
+
+- ✔ Makin sedikit pembagiannya, makin besar tiap potong.
+- Pecahan dengan angka lebih kecil selalu lebih besar. *(Coba 1/4 dan 3/4. Angka 1 lebih kecil, tetapi 1/4 bukan yang lebih besar.)*
+
+**Petunjuk:** Bayangkan satu kue dibagi untuk 2 orang, lalu untuk 10 orang.
+
+### a2 · MOTS [perlu diperiksa guru]
+
+> Botol Rani terisi 1/2. Botol Yoga terisi 2/4. Botol mereka sama besar.
+
+**Soal:** Isi botol siapa yang lebih banyak?
+
+Jawaban:
+
+- ✔ Sama banyak
+- Rani *(2/4 berarti 2 dari 4 bagian. Itu tepat setengah.)*
+- Yoga *(Angka 2 dan 4 lebih besar, tetapi perbandingannya sama dengan 1 dan 2.)*
+
+Alasan:
+
+- ✔ 2 adalah setengah dari 4.
+- Botolnya sama besar, jadi isinya pasti sama. *(Botol yang sama besar bisa berisi air yang berbeda banyaknya.)*
+
+**Petunjuk:** Gambar botol dengan 4 garis bagian. Isi 2 bagian. Setinggi apa airnya?
+
+### a3 · MOTS [perlu diperiksa guru]
+
+> Dara mengisi lentera 1/2 penuh, lalu menambah 1/4 lagi.
+
+**Soal:** Berapa isi lentera sekarang?
+
+Jawaban:
+
+- ✔ 3/4
+- 2/6 *(Pembilang dan penyebut tidak dijumlahkan langsung. 2/6 malah lebih sedikit dari 1/2.)*
+- 1/6 *(1/6 lebih sedikit dari 1/2, padahal isinya baru saja ditambah.)*
+
+Alasan:
+
+- ✔ 1/2 sama dengan 2/4, lalu ditambah 1/4.
+- 1 + 1 di atas, 2 + 4 di bawah. *(Cara itu menghasilkan 2/6, bukan 3/4.)*
+
+**Petunjuk:** Ubah 1/2 menjadi perempatan dulu.
+
+### a4 · HOTS [perlu diperiksa guru]
+
+> Kamu punya 12 koin dan memakai 1/3 bagiannya untuk membeli ramuan.
+
+**Soal:** Berapa sisa koinmu?
+
+Jawaban:
+
+- ✔ 8 koin
+- 4 koin *(4 adalah koin yang dipakai, bukan sisanya.)*
+- 9 koin *(1/3 bagian tidak berarti 3 koin.)*
+
+Alasan:
+
+- ✔ Sepertiga dari 12 adalah 4, lalu 12 dikurangi 4.
+- 12 dikurangi 3, lalu dikurangi 1. *(Hasilnya kebetulan 8. Untuk 30 koin, cara ini memberi 26, padahal sisanya 20.)*
+
+**Petunjuk:** Bagi 12 koin menjadi 3 tumpukan yang sama. Satu tumpukan dipakai.
+
+### a5 · MOTS [perlu diperiksa guru]
+
+> Tiga peti terisi koin: peti A 2/3 penuh, peti B 2/5 penuh, peti C 2/9 penuh. Ukuran peti sama.
+
+**Soal:** Peti mana yang paling penuh?
+
+Jawaban:
+
+- ✔ Peti A
+- Peti B *(Semuanya 2 bagian, tetapi seperlima lebih kecil daripada sepertiga.)*
+- Peti C *(Dibagi 9 berarti tiap bagiannya lebih kecil.)*
+
+Alasan:
+
+- ✔ Sama-sama 2 bagian, dan sepertiga adalah bagian terbesar.
+- Penyebut terkecil selalu paling besar, berapa pun pembilangnya. *(Coba 1/3 dan 4/5. Penyebut 3 lebih kecil, tetapi 4/5 lebih besar.)*
+
+**Petunjuk:** Jumlah bagiannya sama, yaitu 2. Bandingkan besar tiap bagian.
+
+### a6 · MOTS [perlu diperiksa guru]
+
+> Panjang jembatan 10 meter. Baru 3/5 bagiannya yang selesai.
+
+**Soal:** Berapa meter yang sudah selesai?
+
+Jawaban:
+
+- ✔ 6 meter
+- 3 meter *(3 adalah jumlah bagian, bukan jumlah meter.)*
+- 4 meter *(Itu panjang yang belum selesai.)*
+
+Alasan:
+
+- ✔ Tiap seperlima panjangnya 2 meter, dan ada 3 bagian.
+- 3/5 lebih dari setengah, jadi pasti 6 meter. *(Lebih dari setengah baru berarti lebih dari 5 meter. Itu belum menentukan 6 meter.)*
+
+**Petunjuk:** Bagi 10 meter menjadi 5 bagian yang sama. Berapa meter satu bagian?
+
+### a7 · MOTS [perlu diperiksa guru]
+
+> Bima makan 1/4 kue kecil. Sita makan 1/4 kue yang jauh lebih besar.
+
+**Soal:** Siapa yang makan kue lebih banyak?
+
+Jawaban:
+
+- ✔ Sita
+- Bima *(Kue Bima lebih kecil, jadi seperempatnya juga lebih kecil.)*
+- Sama banyak *(Pecahannya sama, tetapi ukuran kuenya berbeda.)*
+
+Alasan:
+
+- ✔ Seperempat dari kue yang lebih besar juga lebih besar.
+- 1/4 selalu berarti jumlah yang sama. *(Jika begitu, keduanya makan sama banyak. Besar 1/4 bergantung pada ukuran utuhnya.)*
+
+**Petunjuk:** Bayangkan seperempat kue mangkuk dan seperempat kue pengantin.
+
+### a8 · MOTS [perlu diperiksa guru]
+
+> Kamu sudah menjelajahi 0,5 bagian dari peta.
+
+**Soal:** Pecahan mana yang sama nilainya dengan 0,5?
+
+Jawaban:
+
+- ✔ 1/2
+- 1/5 *(1/5 sama dengan 0,2.)*
+- 5/100 *(5/100 sama dengan 0,05.)*
+
+Alasan:
+
+- ✔ 0,5 berarti 5 dari 10 bagian, yaitu setengah.
+- Ada angka 5, jadi pecahannya memakai angka 5. *(Dengan cara itu kamu akan memilih 1/5, padahal 1/5 sama dengan 0,2.)*
+
+**Petunjuk:** Angka pertama di belakang koma berarti persepuluhan.
+
+## Perpustakaan: Sorot Inti (gagasan utama)
+
+### b1 · MOTS [perlu diperiksa guru]
+
+> Kucing perpustakaan suka tidur di rak. Ia juga mengejar bola kertas. Setiap pagi ia menyapa pengunjung.
+
+**Soal:** Judul mana yang paling cocok?
+
+Jawaban:
+
+- ✔ Tingkah Kucing Perpustakaan
+- Bola Kertas Ajaib *(Bola kertas hanya disebut satu kali.)*
+- Cara Merawat Kucing *(Teks tidak membahas cara merawat kucing.)*
+
+Alasan:
+
+- ✔ Semua kalimat menceritakan perbuatan kucing itu.
+- Kucing disebut di kalimat pertama. *(Letak kata tidak cukup. Cari hal yang dibahas oleh semua kalimat.)*
+
+**Petunjuk:** Apa yang sama dari ketiga kalimat itu?
+
+### b2 · MOTS [perlu diperiksa guru]
+
+> Madu bisa disimpan sangat lama. Kadar airnya rendah. Kuman sulit hidup di dalamnya.
+
+**Soal:** Kalimat mana yang menjadi inti?
+
+Jawaban:
+
+- ✔ Madu bisa disimpan sangat lama.
+- Kadar airnya rendah. *(Ini penjelasan mengapa madu awet. Penjelasan mendukung inti.)*
+- Kuman sulit hidup di dalamnya. *(Ini juga penjelasan. Penjelasan untuk kalimat yang mana?)*
+
+Alasan:
+
+- ✔ Dua kalimat lain menjelaskan mengapa madu awet.
+- Kalimat inti selalu yang pertama. *(Tidak selalu. Inti juga bisa ada di tengah atau di akhir.)*
+
+**Petunjuk:** Coba tanyakan "mengapa?" pada tiap kalimat. Kalimat mana yang dijawab oleh kalimat lain?
+
+### b3 · MOTS [perlu diperiksa guru]
+
+> Daun pisang bisa membungkus makanan. Buahnya enak dimakan. Batangnya bisa dijadikan mainan. Pohon pisang memang banyak gunanya.
+
+**Soal:** Kalimat mana yang menjadi inti?
+
+Jawaban:
+
+- ✔ Pohon pisang memang banyak gunanya.
+- Buahnya enak dimakan. *(Ini satu contoh kegunaan saja.)*
+- Daun pisang bisa membungkus makanan. *(Ini contoh pertama. Masih ada contoh lain.)*
+
+Alasan:
+
+- ✔ Kalimat lain memberi contoh kegunaannya.
+- Kalimat inti selalu ada di akhir. *(Letaknya bisa di awal, tengah, atau akhir. Periksa isinya.)*
+
+**Petunjuk:** Tiga kalimat adalah contoh. Contoh dari apa?
+
+### b4 · MOTS [perlu diperiksa guru]
+
+> Dulu sungai kota penuh sampah. Warga membersihkannya setiap Minggu. Kini ikan mulai kembali.
+
+**Soal:** Apa inti cerita ini?
+
+Jawaban:
+
+- ✔ Usaha warga membuat sungai pulih.
+- Sungai kota penuh dengan sampah. *(Itu keadaan dulu. Ceritanya berlanjut setelah itu.)*
+- Ikan hidup di sungai. *(Ikan adalah tanda perubahan, bukan seluruh cerita.)*
+
+Alasan:
+
+- ✔ Pernyataan itu mencakup masalah, usaha, dan hasilnya.
+- Bagian tentang warga paling seru. *(Seru atau tidak bergantung pada pembaca. Inti dilihat dari isi.)*
+
+**Petunjuk:** Bandingkan keadaan di awal dan di akhir. Apa yang membuatnya berubah?
+
+### b5 · MOTS [perlu diperiksa guru]
+
+> Tidur cukup membantu kita mengingat pelajaran. Tidur juga memulihkan tenaga. Anak yang cukup tidur lebih mudah memusatkan perhatian.
+
+**Soal:** Teks ini membahas apa?
+
+Jawaban:
+
+- ✔ Manfaat tidur cukup
+- Cara belajar cepat *(Pelajaran hanya disebut sebagai satu hal yang terbantu.)*
+- Jam tidur anak *(Teks tidak menyebut pukul berapa anak harus tidur.)*
+
+Alasan:
+
+- ✔ Setiap kalimat menyebut satu manfaat tidur.
+- Kata "tidur" paling sering muncul. *(Itu awal yang baik, tetapi belum cukup. "Jam tidur anak" juga memuat kata tidur.)*
+
+**Petunjuk:** Apa yang diberikan tidur pada tiap kalimat?
+
+### b6 · MOTS [perlu diperiksa guru]
+
+> Paus adalah mamalia. Paus bernapas dengan paru-paru. Paus menyusui anaknya. Laut itu luas.
+
+**Soal:** Kalimat mana yang tidak mendukung inti teks?
+
+Jawaban:
+
+- ✔ Laut itu luas.
+- Paus bernapas dengan paru-paru. *(Ini ciri mamalia, jadi mendukung inti.)*
+- Paus menyusui anaknya. *(Menyusui adalah ciri mamalia, jadi mendukung inti.)*
+
+Alasan:
+
+- ✔ Kalimat itu tidak menjelaskan mengapa paus termasuk mamalia.
+- Kalimat itu tidak benar. *(Kalimatnya benar. Kalimat yang benar pun bisa tidak mendukung inti.)*
+
+**Petunjuk:** Intinya: paus adalah mamalia. Kalimat mana yang tidak membantu membuktikannya?
+
+### lt01 · MOTS [perlu diperiksa guru]
+
+> Perpustakaan menyediakan buku cerita, komik, dan ensiklopedia. Anak bisa memilih bacaan sesuai minat.
+
+**Soal:** Gagasan utama teks ini adalah?
+
+Jawaban:
+
+- ✔ Perpustakaan menyediakan beragam bacaan
+- Komik adalah bacaan yang paling disukai semua anak *(Teks tidak membandingkan kesukaan.)*
+- Ensiklopedia berisi pengetahuan *(Itu hanya salah satu jenis.)*
+
+Alasan:
+
+- ✔ Semua jenis bacaan mendukung satu pernyataan.
+- Komik disebut di tengah, jadi itu inti. *(Posisi tidak menentukan inti.)*
+
+**Petunjuk:** Apa yang mencakup semua jenis?
+
+### lt02 · MOTS [perlu diperiksa guru]
+
+> Menanam pohon membuat udara lebih sejuk. Akarnya menahan tanah. Daunnya memberi tempat berteduh.
+
+**Soal:** Judul yang paling tepat?
+
+Jawaban:
+
+- ✔ Manfaat Menanam Pohon
+- Cara Menyiram Daun *(Teks tidak membahas menyiram.)*
+- Akar yang Panjang *(Akar hanya satu bagian.)*
+
+Alasan:
+
+- ✔ Setiap kalimat menyebut manfaat.
+- Kata daun muncul. *(Satu kata belum mewakili teks.)*
+
+**Petunjuk:** Apa kesamaan ketiga kalimat?
+
+### lt03 · MOTS [perlu diperiksa guru]
+
+> Bu Tini menjual kue sejak subuh. Ia memilih bahan segar. Pembelinya selalu kembali.
+
+**Soal:** Apa yang diceritakan teks ini?
+
+Jawaban:
+
+- ✔ Usaha kue Bu Tini yang disukai
+- Cara membuat kue yang enak sebelum subuh tiba *(Resep tidak dijelaskan.)*
+- Harga bahan kue *(Harga tidak disebut.)*
+
+Alasan:
+
+- ✔ Kalimat saling menggambarkan usaha yang berhasil.
+- Subuh adalah hal paling penting. *(Waktu hanya keterangan.)*
+
+**Petunjuk:** Siapa yang dibahas dan apa usahanya?
+
+### lt04 · MOTS [perlu diperiksa guru]
+
+> Lebah mengumpulkan nektar. Lebah juga membantu penyerbukan. Tanpa lebah banyak buah sulit terbentuk.
+
+**Soal:** Inti teks?
+
+Jawaban:
+
+- ✔ Lebah berperan penting bagi tumbuhan
+- Lebah hanya membuat madu *(Teks tidak menyebut madu.)*
+- Buah selalu manis *(Rasa tidak dibahas.)*
+
+Alasan:
+
+- ✔ Dua kalimat mendukung pentingnya lebah.
+- Lebah hewan kecil. *(Ukuran tidak disebut.)*
+
+**Petunjuk:** Apa peran lebah?
+
+### lt05 · MOTS [perlu diperiksa guru]
+
+> Sepeda tidak memakai bahan bakar. Bersepeda menyehatkan jantung. Parkirnya pun hemat tempat.
+
+**Soal:** Apa gagasan utamanya?
+
+Jawaban:
+
+- ✔ Bersepeda punya banyak keuntungan
+- Parkir sepeda sulit *(Teks menyebut hemat tempat.)*
+- Jantung adalah organ penting *(Kalimat itu hanya bagian dari manfaat.)*
+
+Alasan:
+
+- ✔ Tiap kalimat memberi satu keuntungan.
+- Bahan bakar disebut pertama. *(Urutan tidak menentukan.)*
+
+**Petunjuk:** Apa yang sama dari tiga kalimat?
+
+### lt06 · MOTS [perlu diperiksa guru]
+
+> Kelas 5 mengadakan pojok baca. Setiap siswa membawa satu buku. Waktu istirahat jadi lebih ramai dengan membaca.
+
+**Soal:** Judul paling tepat?
+
+Jawaban:
+
+- ✔ Pojok Baca Kelas 5
+- Istirahat di Kantin *(Kantin tidak disebut.)*
+- Buku Mahal *(Harga tidak disebut.)*
+
+Alasan:
+
+- ✔ Semua kalimat tentang pojok baca.
+- Judul harus memakai angka. *(Angka hanya kebetulan.)*
+
+**Petunjuk:** Kegiatan apa yang dibicarakan?
+
+### lt07 · MOTS [perlu diperiksa guru]
+
+> Air hujan bisa ditampung. Air itu dipakai menyiram tanaman. Tagihan air pun lebih hemat.
+
+**Soal:** Inti teks?
+
+Jawaban:
+
+- ✔ Menampung air hujan bermanfaat
+- Hujan selalu menyebabkan banjir *(Banjir tidak disebut.)*
+- Tanaman perlu banyak pupuk *(Pupuk tidak disebut.)*
+
+Alasan:
+
+- ✔ Kalimat kedua dan ketiga adalah manfaatnya.
+- Kata "air" disebut berkali-kali. *(Jumlah sebutan saja belum cukup.)*
+
+**Petunjuk:** Untuk apa air ditampung?
+
+### lt08 · MOTS [perlu diperiksa guru]
+
+> Seni batik diwariskan turun-temurun. Tiap daerah punya motif khas. Kini batik dipakai di sekolah dan kantor.
+
+**Soal:** Apa yang dibahas?
+
+Jawaban:
+
+- ✔ Batik adalah warisan yang masih dipakai sampai kini
+- Aturan seragam sekolah *(Teks hanya menyebut batik dipakai di sekolah, bukan aturannya.)*
+- Daerah penghasil kain sutra *(Sutra tidak disebut.)*
+
+Alasan:
+
+- ✔ Warisan, motif, dan pemakaian sekarang mendukung batik.
+- Sekolah disebut paling akhir. *(Posisi tidak menentukan.)*
+
+**Petunjuk:** Apa yang menyatukan kalimat?
+
+### lt09 · HOTS [perlu diperiksa guru]
+
+> Dulu warga membuang sampah di selokan. Setelah ada jadwal gotong royong, selokan bersih. Banjir kecil pun jarang terjadi.
+
+**Soal:** Gagasan utama yang paling mencakup?
+
+Jawaban:
+
+- ✔ Gotong royong warga mengurangi masalah selokan dan banjir
+- Warga dulu biasa membuang sampahnya ke selokan dekat rumah mereka *(Itu keadaan awal saja.)*
+- Banjir kecil tidak mungkin terjadi lagi *(Teks berkata jarang, bukan tidak mungkin.)*
+
+Alasan:
+
+- ✔ Masalah, tindakan, dan hasil dirangkum bersama.
+- Kalimat pertama selalu inti. *(Inti bisa di mana saja.)*
+
+**Petunjuk:** Temukan masalah, usaha, dan hasil.
+
+### lt10 · HOTS [perlu diperiksa guru]
+
+> Gawai memudahkan mencari informasi. Namun, dipakai terlalu lama membuat mata lelah dan tidur terganggu.
+
+**Soal:** Gagasan utama teks?
+
+Jawaban:
+
+- ✔ Gawai berguna, tetapi perlu dibatasi
+- Gawai sama sekali tidak berguna *(Teks menyebut gawai memudahkan.)*
+- Mata lelah karena membaca buku *(Buku tidak dibahas.)*
+
+Alasan:
+
+- ✔ Dua sisi yang disebut digabung menjadi satu pesan.
+- Yang negatif selalu inti. *(Pertentangan harus dilihat seluruhnya.)*
+
+**Petunjuk:** Perhatikan kata "namun".
+
+### lt11 · HOTS [perlu diperiksa guru]
+
+> Orang mengira kaktus tidak pernah berbunga. Padahal, banyak jenis kaktus berbunga indah pada musim tertentu.
+
+**Soal:** Inti teks adalah?
+
+Jawaban:
+
+- ✔ Anggapan kaktus tidak berbunga ternyata keliru
+- Semua kaktus hanya bisa hidup di gurun yang panas *(Gurun tidak disebut.)*
+- Semua bunga kaktus berwarna merah *(Warna tidak disebut.)*
+
+Alasan:
+
+- ✔ Teks membantah anggapan pada kalimat pertama.
+- Kalimat pertama pasti inti karena letaknya di awal. *(Kalimat pertama justru dibantah.)*
+
+**Petunjuk:** Perhatikan kata "padahal".
+
+### lt12 · HOTS [perlu diperiksa guru]
+
+> Buah lokal lebih segar karena jaraknya dekat. Petani sekitar pun ikut terbantu. Karena itu, membeli buah lokal itu baik.
+
+**Soal:** Kalimat mana yang menjadi inti?
+
+Jawaban:
+
+- ✔ Membeli buah lokal itu baik
+- Buah lokal lebih segar karena jaraknya dekat *(Itu alasan pendukung.)*
+- Petani sekitar ikut terbantu *(Itu alasan lain.)*
+
+Alasan:
+
+- ✔ Kata "karena itu" menandai kesimpulan dari dua alasan.
+- Kalimat terpanjang adalah inti. *(Panjang tidak menentukan.)*
+
+**Petunjuk:** Apa yang didukung alasan?
+
+### lt13 · HOTS [perlu diperiksa guru]
+
+> Rina gagal membuat roti tiga kali. Ia mencatat takaran dan suhu, lalu memperbaikinya. Pada percobaan keempat rotinya mengembang.
+
+**Soal:** Pesan utama teks?
+
+Jawaban:
+
+- ✔ Belajar dari kegagalan dengan memperbaiki cara membawa hasil
+- Membuat roti selalu gagal tiga kali sebelum akhirnya berhasil *(Tidak ada aturan seperti itu.)*
+- Suhu oven harus tinggi *(Suhu tepat tidak disebut.)*
+
+Alasan:
+
+- ✔ Perbaikan setelah kegagalan berakhir dengan keberhasilan.
+- Angka empat adalah inti cerita. *(Angka hanya urutan.)*
+
+**Petunjuk:** Apa yang berubah antara percobaan?
+
+### lt14 · HOTS [perlu diperiksa guru]
+
+> Sungai kita memberi air untuk sawah, sumber ikan, dan jalur perahu. Bila tercemar, ketiganya terancam.
+
+**Soal:** Apa yang ingin ditekankan?
+
+Jawaban:
+
+- ✔ Menjaga sungai penting karena banyak yang bergantung padanya
+- Sawah jauh lebih penting bagi warga daripada sungai di desa itu *(Teks tidak membandingkan begitu.)*
+- Perahu mencemari sungai *(Tidak disebut.)*
+
+Alasan:
+
+- ✔ Manfaat dan ancaman bersama mendukung perlunya menjaga.
+- Ikan disebut di tengah. *(Posisi bukan penentu.)*
+
+**Petunjuk:** Apa yang terancam?
+
+### lt15 · HOTS [perlu diperiksa guru]
+
+> Museum bukan hanya tempat menyimpan benda lama. Di sana pengunjung bisa belajar, bertanya, dan membayangkan kehidupan dulu.
+
+**Soal:** Inti teks?
+
+Jawaban:
+
+- ✔ Museum adalah tempat belajar yang hidup
+- Museum hanyalah gudang tempat menyimpan benda tua *(Teks membantah itu.)*
+- Benda lama harganya mahal *(Harga tidak disebut.)*
+
+Alasan:
+
+- ✔ Kata "bukan hanya" mengarahkan ke fungsi yang lebih luas.
+- Benda lama disebut pertama. *(Yang pertama disebut justru diperluas.)*
+
+**Petunjuk:** Perhatikan kata "bukan hanya".
+
+### lt16 · HOTS [perlu diperiksa guru]
+
+> Tidur cukup membantu ingatan. Sarapan memberi tenaga. Bergerak membuat badan segar. Ketiganya menunjang belajar.
+
+**Soal:** Manakah yang merupakan gagasan utama?
+
+Jawaban:
+
+- ✔ Kebiasaan sehat menunjang belajar
+- Sarapan memberi tenaga untuk belajar di pagi hari *(Itu satu contoh.)*
+- Tidur membantu ingatan *(Itu contoh lain.)*
+
+Alasan:
+
+- ✔ Kalimat terakhir merangkum tiga kebiasaan.
+- Kalimat pertama menjadi inti. *(Contoh belum mencakup semua.)*
+
+**Petunjuk:** Apa yang merangkum?
+
+### lt17 · HOTS [perlu diperiksa guru]
+
+> Di desa itu listrik sering padam. Warga memasang panel surya bersama. Kini anak-anak bisa belajar malam.
+
+**Soal:** Gagasan pokok yang tepat?
+
+Jawaban:
+
+- ✔ Panel surya bersama membantu mengatasi listrik padam
+- Anak-anak di desa itu paling suka belajar pada malam hari *(Kesukaan tidak disebut.)*
+- Listrik padam tidak bisa diatasi *(Teks menunjukkan solusi.)*
+
+Alasan:
+
+- ✔ Masalah, solusi, dan dampak saling terkait.
+- Malam adalah kata kunci. *(Satu kata belum cukup.)*
+
+**Petunjuk:** Apa masalah dan jalan keluarnya?
+
+### lt18 · HOTS [perlu diperiksa guru]
+
+> Beberapa hewan berhibernasi saat musim dingin. Detak jantungnya melambat dan mereka hemat energi.
+
+**Soal:** Apa inti teks?
+
+Jawaban:
+
+- ✔ Hibernasi membantu hewan bertahan dengan menghemat energi
+- Semua hewan tidur sepanjang tahun agar tidak cepat lapar *(Hanya beberapa dan musim tertentu.)*
+- Musim dingin selalu bersalju *(Salju tidak disebut.)*
+
+Alasan:
+
+- ✔ Penjelasan jantung mendukung penghematan energi.
+- Jantung paling penting. *(Jantung hanya rincian.)*
+
+**Petunjuk:** Untuk apa detak melambat?
+
+### lt19 · HOTS [perlu diperiksa guru]
+
+> Warung Pak Joko memakai daun pisang sebagai pembungkus. Sampah plastiknya berkurang, dan aroma makanannya disukai pembeli.
+
+**Soal:** Manakah gagasan yang paling mewakili?
+
+Jawaban:
+
+- ✔ Daun pisang sebagai pembungkus memberi keuntungan
+- Pembeli membuang semua plastiknya di warung milik Pak Joko *(Tidak disebut.)*
+- Daun pisang tumbuh di warung *(Tidak disebut.)*
+
+Alasan:
+
+- ✔ Dua hasil disebut mendukung pilihan daun pisang.
+- Aroma adalah satu-satunya alasan. *(Ada juga dampak lingkungan.)*
+
+**Petunjuk:** Ada berapa manfaat?
+
+### lt60 · MOTS [perlu diperiksa guru]
+
+> Petugas menyapu halaman, memangkas rumput, dan mengosongkan tempat sampah setiap pagi.
+
+**Soal:** Inti teks ini?
+
+Jawaban:
+
+- ✔ Petugas merawat kebersihan halaman setiap pagi
+- Rumput di halaman cepat sekali tumbuh setiap pagi *(Kecepatan tumbuh tidak dibahas.)*
+- Tempat sampah berwarna hijau *(Warna tidak disebut.)*
+
+Alasan:
+
+- ✔ Semua kegiatan adalah perawatan kebersihan.
+- Kegiatan yang disebut terakhir menjadi inti. *(Satu kegiatan hanya contoh.)*
+
+**Petunjuk:** Apa kesamaan kegiatannya?
+
+### lt61 · MOTS [perlu diperiksa guru]
+
+> Ikan hias perlu air bersih, makanan secukupnya, dan suhu yang sesuai.
+
+**Soal:** Judul yang tepat?
+
+Jawaban:
+
+- ✔ Cara Merawat Ikan Hias
+- Harga Akuarium *(Harga tidak disebut.)*
+- Warna Ikan Laut *(Warna tidak dibahas.)*
+
+Alasan:
+
+- ✔ Tiga hal itu adalah syarat perawatan.
+- Judul diambil dari kata terakhir. *(Satu kata belum mewakili.)*
+
+**Petunjuk:** Untuk apa ketiga hal itu?
+
+### lt62 · MOTS [perlu diperiksa guru]
+
+> Dalam festival ada lomba tari, pameran lukisan, dan pertunjukan musik.
+
+**Soal:** Apa yang digambarkan?
+
+Jawaban:
+
+- ✔ Beragam kegiatan seni di festival
+- Cara melukis yang benar *(Cara tidak dijelaskan.)*
+- Juara lomba tari *(Juara tidak disebut.)*
+
+Alasan:
+
+- ✔ Semua kegiatan berada di festival dan berkaitan seni.
+- Lomba disebut paling awal. *(Urutan tidak menentukan.)*
+
+**Petunjuk:** Di mana semua kegiatan terjadi?
+
+### lt63 · HOTS [perlu diperiksa guru]
+
+> Sebagian orang menganggap membaca komik membuang waktu. Namun, komik yang baik dapat menambah kosakata dan melatih memahami urutan cerita.
+
+**Soal:** Pendirian penulis yang paling tepat?
+
+Jawaban:
+
+- ✔ Komik yang baik dapat bermanfaat
+- Semua komik membuang waktu *(Itu anggapan yang dibantah.)*
+- Komik lebih baik daripada semua buku *(Teks tidak membandingkan.)*
+
+Alasan:
+
+- ✔ Kata "namun" membawa pandangan penulis dengan dua manfaat.
+- Anggapan di awal pasti pendapat penulis. *(Penulis membantahnya.)*
+
+**Petunjuk:** Apa yang datang setelah kata "namun"?
+
+### lt64 · HOTS [perlu diperiksa guru]
+
+> Pak RT mengajak warga menanam sayur di pot. Dalam dua bulan, sebagian warga tidak perlu membeli cabai.
+
+**Soal:** Gagasan utama?
+
+Jawaban:
+
+- ✔ Menanam di pot membantu memenuhi sebagian kebutuhan dapur
+- Semua warga desa berhenti belanja ke pasar sepenuhnya *(Teks hanya menyebut sebagian dan cabai.)*
+- Harga cabai turun di pasar *(Tidak disebut.)*
+
+Alasan:
+
+- ✔ Ajakan dan hasilnya menunjukkan manfaat menanam.
+- Pak RT orang paling penting. *(Tokoh belum tentu inti.)*
+
+**Petunjuk:** Apa hasil ajakan itu?
+
+### lt65 · HOTS [perlu diperiksa guru]
+
+> Robot pembersih bisa menyapu lantai. Ia tidak bisa menaiki tangga atau memungut kertas besar, sehingga manusia tetap dibutuhkan.
+
+**Soal:** Inti yang paling lengkap?
+
+Jawaban:
+
+- ✔ Robot membantu, tetapi belum menggantikan manusia sepenuhnya
+- Robot pembersih tidak berguna sama sekali di dalam rumah *(Robot bisa menyapu.)*
+- Robot dapat memanjat tangga *(Bertentangan dengan teks.)*
+
+Alasan:
+
+- ✔ Kemampuan dan keterbatasan dirangkum bersama.
+- Kalimat pertama selalu inti. *(Ada keterbatasan yang penting.)*
+
+**Petunjuk:** Gabungkan kedua kalimat.
+
+## Perpustakaan: Pisah Fakta (fakta dan opini)
+
+### c1 · MOTS [perlu diperiksa guru]
+
+**Soal:** Mana yang merupakan fakta?
+
+Jawaban:
+
+- ✔ Gedung ini punya 3 lantai.
+- Gedung ini paling indah di kota. *(Indah atau tidak bergantung pada penilaian orang.)*
+- Gedung ini sebaiknya dicat biru. *(Kata "sebaiknya" di sini menunjukkan saran.)*
+
+Alasan:
+
+- ✔ Jumlah lantai bisa dihitung siapa pun.
+- Kalimat yang memuat angka pasti fakta. *("Film ini kuberi nilai 10" memuat angka, tetapi tetap penilaian.)*
+
+**Petunjuk:** Kalimat mana yang bisa kamu periksa dengan datang ke gedung itu?
+
+### c2 · MOTS [perlu diperiksa guru]
+
+**Soal:** Mana yang merupakan opini?
+
+Jawaban:
+
+- ✔ Soto lebih enak daripada bakso.
+- Harga soto di warung ini Rp10.000. *(Harga bisa dilihat di daftar menu.)*
+- Air yang dipanaskan bisa mendidih. *(Ini bisa dibuktikan dengan memanaskan air.)*
+
+Alasan:
+
+- ✔ Rasa enak bisa berbeda bagi tiap orang.
+- Lebih banyak orang yang suka bakso. *(Jumlah penggemar tidak menentukan. Tanyakan: bisakah "enak" dibuktikan sama bagi semua orang?)*
+
+**Petunjuk:** Cari kalimat yang bergantung pada selera.
+
+### c3 · MOTS [perlu diperiksa guru]
+
+> Penjual berkata, "Semua orang tahu buku ini yang terbaik!"
+
+**Soal:** Ucapan penjual itu termasuk apa?
+
+Jawaban:
+
+- ✔ Opini
+- Fakta, karena semua orang tahu *(Ungkapan "semua orang tahu" bukan bukti.)*
+- Fakta, karena ia penjual buku *(Penjual buku pun bisa menyampaikan pendapat.)*
+
+Alasan:
+
+- ✔ "Terbaik" bergantung pada penilaian orang.
+- Penjual pasti berbohong. *(Opini tidak sama dengan bohong. Ia mungkin sungguh menganggapnya terbaik.)*
+
+**Petunjuk:** Adakah alat untuk mengukur "terbaik"?
+
+### c4 · MOTS [perlu diperiksa guru]
+
+> "Surabaya adalah ibu kota Jawa Barat."
+
+**Soal:** Apa yang tepat tentang kalimat itu?
+
+Jawaban:
+
+- ✔ Bisa diperiksa, dan ternyata salah
+- Opini, karena isinya salah *(Salah tidak berarti opini. Kalimat ini bisa dicek kebenarannya.)*
+- Fakta, karena menyebut nama kota *(Menyebut nama tempat tidak membuat sebuah kalimat benar.)*
+
+Alasan:
+
+- ✔ Kalimat itu bisa dicocokkan dengan peta.
+- Semua kalimat yang salah adalah opini. *(Opini berisi penilaian. Kalimat ini berisi keterangan yang keliru.)*
+
+**Petunjuk:** Bisakah kamu mengeceknya di buku peta? Apa hasilnya?
+
+### c5 · MOTS [perlu diperiksa guru]
+
+> Yoga: "Aku lari 100 meter dalam 18 detik." Sita: "Yoga pelari paling keren."
+
+**Soal:** Siapa yang menyampaikan hal yang bisa diukur?
+
+Jawaban:
+
+- ✔ Yoga
+- Sita *("Keren" tidak bisa diukur dengan alat.)*
+- Keduanya *(Satu ucapan memakai ukuran. Yang satu lagi memakai penilaian.)*
+
+Alasan:
+
+- ✔ Waktu lari bisa dicatat dengan stopwatch.
+- Yoga berbicara tentang dirinya sendiri. *(Orang juga bisa beropini tentang dirinya, misalnya "Aku hebat".)*
+
+**Petunjuk:** Alat ukur apa yang cocok untuk tiap ucapan?
+
+### c6 · MOTS [perlu diperiksa guru]
+
+> Hujan turun selama dua jam. Sungguh sore yang membosankan.
+
+**Soal:** Bagian mana yang merupakan opini?
+
+Jawaban:
+
+- ✔ Sore itu membosankan
+- Hujan turun dua jam *(Lamanya hujan bisa diukur dengan jam.)*
+- Keduanya *(Periksa satu per satu. Salah satunya bisa diukur.)*
+
+Alasan:
+
+- ✔ Orang lain bisa menganggap sore itu menyenangkan.
+- Kalimat kedua selalu berisi opini. *(Urutan kalimat tidak menentukan. Periksa isinya.)*
+
+**Petunjuk:** Bagian mana yang jawabannya bisa berbeda untuk tiap orang?
+
+### lt20 · MOTS [perlu diperiksa guru]
+
+> Tugu itu dibangun pada tahun 1975.
+
+**Soal:** Pernyataan ini termasuk apa?
+
+Jawaban:
+
+- ✔ Fakta
+- Opini *(Tahun pembangunan bisa dicek.)*
+- Saran *(Tidak ada ajakan.)*
+
+Alasan:
+
+- ✔ Bisa diperiksa lewat catatan.
+- Terdengar meyakinkan. *(Keyakinan tidak membuat fakta.)*
+
+**Petunjuk:** Bisakah diperiksa?
+
+### lt21 · MOTS [perlu diperiksa guru]
+
+> Menurut saya, warna hijau paling menenangkan.
+
+**Soal:** Pernyataan ini termasuk apa?
+
+Jawaban:
+
+- ✔ Opini
+- Fakta *(Menenangkan berbeda bagi tiap orang.)*
+- Data *(Tidak ada pengukuran.)*
+
+Alasan:
+
+- ✔ Kata "menurut saya" menunjukkan penilaian pribadi.
+- Warna bisa dilihat, jadi fakta. *(Yang dinilai adalah rasanya.)*
+
+**Petunjuk:** Apakah semua orang sama?
+
+### lt22 · MOTS [perlu diperiksa guru]
+
+> Air mendidih pada 100°C di permukaan laut.
+
+**Soal:** Pernyataan ini?
+
+Jawaban:
+
+- ✔ Fakta
+- Opini *(Bisa diukur.)*
+- Harapan *(Tidak ada keinginan.)*
+
+Alasan:
+
+- ✔ Dapat diukur dengan termometer.
+- Kalimat yang memuat angka selalu fakta. *(Angka juga harus bisa diperiksa kebenarannya.)*
+
+**Petunjuk:** Alat apa yang membuktikan?
+
+### lt23 · MOTS [perlu diperiksa guru]
+
+> Film itu adalah film terbaik sepanjang masa.
+
+**Soal:** Pernyataan ini?
+
+Jawaban:
+
+- ✔ Opini
+- Fakta *("Terbaik" bergantung selera.)*
+- Petunjuk *(Tidak ada langkah.)*
+
+Alasan:
+
+- ✔ Kata "terbaik" menunjukkan penilaian.
+- Banyak yang menonton berarti fakta. *(Jumlah penonton tidak mengukur mutu.)*
+
+**Petunjuk:** Kata apa yang menilai?
+
+### lt24 · MOTS [perlu diperiksa guru]
+
+> Koperasi sekolah buka pukul 07.00 setiap hari.
+
+**Soal:** Bagaimana cara mengeceknya?
+
+Jawaban:
+
+- ✔ Datang pada pukul itu
+- Menanyakan perasaan teman *(Perasaan tidak memeriksa jadwal.)*
+- Menebak *(Tebakan bukan pemeriksaan.)*
+
+Alasan:
+
+- ✔ Jadwal bisa diamati langsung.
+- Semua jadwal adalah opini. *(Jadwal dapat diperiksa.)*
+
+**Petunjuk:** Bagaimana melihat kebenarannya?
+
+### lt25 · MOTS [perlu diperiksa guru]
+
+> Siswa seharusnya memakai topi saat upacara.
+
+**Soal:** Termasuk apa kalimat ini?
+
+Jawaban:
+
+- ✔ Saran atau pendapat
+- Fakta hasil ukur *(Tidak ada ukuran.)*
+- Berita kejadian *(Tidak menceritakan kejadian.)*
+
+Alasan:
+
+- ✔ Kata "seharusnya" menandai saran.
+- Upacara itu ada, jadi semua fakta. *(Yang dinilai anjurannya.)*
+
+**Petunjuk:** Cari kata anjuran.
+
+### lt26 · MOTS [perlu diperiksa guru]
+
+> Gajah adalah hewan darat terbesar saat ini.
+
+**Soal:** Pernyataan ini?
+
+Jawaban:
+
+- ✔ Fakta
+- Opini *(Ukuran hewan dapat diukur.)*
+- Keinginan *(Tidak ada keinginan.)*
+
+Alasan:
+
+- ✔ Ukuran bisa dibandingkan dengan data.
+- Kata "terbesar" selalu opini. *(Terbesar bisa diukur.)*
+
+**Petunjuk:** Bisakah ditimbang?
+
+### lt27 · MOTS [perlu diperiksa guru]
+
+> Es krim vanila lebih lezat daripada cokelat.
+
+**Soal:** Pernyataan ini?
+
+Jawaban:
+
+- ✔ Opini
+- Fakta *(Lezat bergantung lidah.)*
+- Data penjualan *(Tidak ada angka.)*
+
+Alasan:
+
+- ✔ Rasa berbeda bagi tiap orang.
+- Vanila sering dibeli jadi lezat. *(Pembelian tidak mengukur rasa.)*
+
+**Petunjuk:** Selera siapa?
+
+### lt28 · HOTS [perlu diperiksa guru]
+
+> "Menurut laporan, 80 dari 100 siswa memakai sepeda. Ini menunjukkan sepeda adalah kendaraan terbaik."
+
+**Soal:** Bagian mana yang opini?
+
+Jawaban:
+
+- ✔ Sepeda adalah kendaraan terbaik
+- 80 dari 100 siswa memakai sepeda *(Itu data yang bisa dicek.)*
+- Menurut laporan *(Itu menunjukkan sumber.)*
+
+Alasan:
+
+- ✔ Terbaik adalah penilaian yang tidak dibuktikan angka pemakaian.
+- Semua kalimat berangka adalah opini. *(Angka bisa dicek.)*
+
+**Petunjuk:** Bagian mana yang tidak bisa dicek dengan menghitung?
+
+### lt29 · HOTS [perlu diperiksa guru]
+
+> "Perpustakaan menambah 200 buku. Pasti semua anak sekarang senang membaca."
+
+**Soal:** Kalimat kedua sebaiknya dinilai bagaimana?
+
+Jawaban:
+
+- ✔ Klaim yang belum didukung bukti
+- Fakta karena ada kata "pasti" *(Kata "pasti" hanya keyakinan.)*
+- Data hasil hitung *(Tidak ada hitungan tentang senang.)*
+
+Alasan:
+
+- ✔ Menambah buku belum membuktikan semua anak senang.
+- Buku banyak selalu berarti senang. *(Perlu bukti tentang minat anak.)*
+
+**Petunjuk:** Apa buktinya?
+
+### lt30 · HOTS [perlu diperiksa guru]
+
+> Dua iklan: A "Mengandung 5 g serat per porsi". B "Serat paling enak di dunia".
+
+**Soal:** Mana yang bisa diperiksa dan mengapa?
+
+Jawaban:
+
+- ✔ A, karena kandungan bisa diuji
+- B, karena memakai kata "dunia" *(Kata "dunia" tidak membuktikan.)*
+- Keduanya sama-sama fakta *(Enak bergantung selera.)*
+
+Alasan:
+
+- ✔ Isi gizi dapat diukur di laboratorium.
+- B lebih meyakinkan. *(Meyakinkan bukan bukti.)*
+
+**Petunjuk:** Mana yang bisa diukur?
+
+### lt31 · HOTS [perlu diperiksa guru]
+
+> "Sekolah kita juara lomba tahun lalu, jadi sekolah kita pasti yang terbaik dalam segala hal."
+
+**Soal:** Apa masalah pernyataan itu?
+
+Jawaban:
+
+- ✔ Menyimpulkan terlalu luas dari satu prestasi
+- Tidak ada masalah, karena juara berarti unggul dalam semua hal *(Satu lomba tidak mewakili segala hal.)*
+- Tahun lalu tidak bisa dicek *(Prestasi bisa dicek.)*
+
+Alasan:
+
+- ✔ Satu data tidak cukup untuk "segala hal".
+- Juara selalu berarti terbaik. *(Juara di satu bidang saja.)*
+
+**Petunjuk:** Apa jangkauan klaimnya?
+
+### lt32 · MOTS [perlu diperiksa guru]
+
+> "Harga cabai naik dua kali lipat minggu ini. Para penjual tidak peduli pada pembeli."
+
+**Soal:** Mana bagian fakta?
+
+Jawaban:
+
+- ✔ Harga cabai naik dua kali lipat
+- Para penjual tidak peduli *(Itu penilaian.)*
+- Keduanya fakta *(Yang kedua belum dibuktikan.)*
+
+Alasan:
+
+- ✔ Harga dapat dicek dengan catatan pasar.
+- Kalimat tegas pasti fakta. *(Nada tegas bukan bukti.)*
+
+**Petunjuk:** Bagaimana mengeceknya?
+
+### lt33 · MOTS [perlu diperiksa guru]
+
+> Surat pembaca: "Jalan depan sekolah punya 12 lubang. Sungguh memalukan. Perbaikan harus dilakukan minggu ini."
+
+**Soal:** Manakah yang fakta?
+
+Jawaban:
+
+- ✔ Jalan itu punya 12 lubang
+- Sungguh memalukan *(Rasa malu bergantung penilaian.)*
+- Harus diperbaiki minggu ini *(Itu tuntutan atau saran.)*
+
+Alasan:
+
+- ✔ Lubang dapat dihitung.
+- Kalimat dengan kata "harus" adalah fakta. *(Kata "harus" menandai anjuran.)*
+
+**Petunjuk:** Mana yang bisa dihitung?
+
+### lt34 · HOTS [perlu diperiksa guru]
+
+> "Penelitian sekolah: siswa yang sarapan rata-rata nilainya 5 poin lebih tinggi. Jadi sarapan membuat siswa pintar."
+
+**Soal:** Bagian mana yang perlu hati-hati?
+
+Jawaban:
+
+- ✔ Kesimpulan bahwa sarapan membuat pintar
+- Rata-rata nilai 5 poin lebih tinggi *(Itu temuan yang bisa dicek.)*
+- Penelitian sekolah *(Itu sumbernya.)*
+
+Alasan:
+
+- ✔ Perbedaan rata-rata belum membuktikan sebab.
+- Angka penelitian selalu opini. *(Temuan dan sebab berbeda.)*
+
+**Petunjuk:** Adakah sebab lain?
+
+### lt35 · HOTS [perlu diperiksa guru]
+
+> "Toko Maju menjual 300 roti kemarin. Semua orang di kota ini menyukai rotinya."
+
+**Soal:** Mengapa kalimat kedua lemah?
+
+Jawaban:
+
+- ✔ Penjualan tidak membuktikan semua orang suka
+- Kalimat itu tidak mengulang angka penjualan roti *(Walaupun angkanya diulang, rasa suka semua orang tetap belum terbukti.)*
+- Roti tidak bisa dihitung *(Roti bisa dihitung. Yang belum terbukti adalah rasa suka semua orang.)*
+
+Alasan:
+
+- ✔ Penjualan 300 roti tidak menunjukkan pendapat seluruh warga kota.
+- Kata "semua" selalu benar. *(Kata "semua" perlu bukti kuat.)*
+
+**Petunjuk:** Siapa yang dihitung?
+
+### lt36 · MOTS [perlu diperiksa guru]
+
+> Andi: "Saya lebih tinggi 3 cm daripada Budi." Budi: "Tapi saya lebih keren."
+
+**Soal:** Siapa yang pernyataannya bisa diuji dengan alat?
+
+Jawaban:
+
+- ✔ Andi
+- Budi *(Keren tidak bisa diukur.)*
+- Keduanya *(Hanya satu memakai ukuran.)*
+
+Alasan:
+
+- ✔ Tinggi badan dapat diukur penggaris.
+- Keren juga bisa diukur dengan penggaris. *(Penggaris hanya mengukur panjang.)*
+
+**Petunjuk:** Alat ukur apa?
+
+### lt37 · HOTS [perlu diperiksa guru]
+
+> Poster: "9 dari 10 anak memilih jus ini! Minumlah, pasti sehat."
+
+**Soal:** Apa yang perlu diragukan?
+
+Jawaban:
+
+- ✔ Klaim pasti sehat tanpa data gizi
+- Angka 9 dari 10 tidak bisa dicek sama sekali *(Survei bisa diperiksa.)*
+- Ajakan minum *(Ajakan bukan klaim fakta.)*
+
+Alasan:
+
+- ✔ Disukai belum berarti sehat.
+- Disukai banyak anak berarti sehat. *(Rasa suka dan gizi berbeda.)*
+
+**Petunjuk:** Apa hubungan suka dan sehat?
+
+### lt38 · HOTS [perlu diperiksa guru]
+
+> "Kata ketua kelas, besok libur." Di papan pengumuman tertulis jadwal ujian besok.
+
+**Soal:** Bagaimana menyikapinya?
+
+Jawaban:
+
+- ✔ Percayai pengumuman resmi dan cek ulang kabarnya
+- Libur saja, sebab ketua kelas pasti tahu jadwal sekolah *(Kabar lisan perlu dicek.)*
+- Abaikan keduanya *(Pengumuman perlu diperhatikan.)*
+
+Alasan:
+
+- ✔ Sumber resmi lebih kuat daripada kabar lisan.
+- Kabar yang disampaikan duluan selalu benar. *(Urutan tidak membuktikan.)*
+
+**Petunjuk:** Mana sumber resmi?
+
+### lt66 · MOTS [perlu diperiksa guru]
+
+> Sepak bola dimainkan oleh 11 orang tiap tim di pertandingan resmi.
+
+**Soal:** Pernyataan ini?
+
+Jawaban:
+
+- ✔ Fakta
+- Opini *(Aturan jumlah pemain bisa dicek.)*
+- Harapan *(Tidak ada keinginan.)*
+
+Alasan:
+
+- ✔ Tercatat dalam aturan permainan.
+- Banyak orang suka sepak bola. *(Kesukaan tidak membuktikan jumlah.)*
+
+**Petunjuk:** Di mana bisa dicek?
+
+### lt67 · MOTS [perlu diperiksa guru]
+
+> Pantai itu seharusnya dikunjungi semua orang.
+
+**Soal:** Pernyataan ini?
+
+Jawaban:
+
+- ✔ Opini
+- Fakta *(Tidak bisa dibuktikan dengan data.)*
+- Laporan *(Tidak ada data kejadian.)*
+
+Alasan:
+
+- ✔ Kata "seharusnya" menunjukkan anjuran.
+- Pantai adalah benda nyata. *(Keberadaan pantai tidak membuktikan anjuran.)*
+
+**Petunjuk:** Apa kata anjurannya?
+
+### lt68 · HOTS [perlu diperiksa guru]
+
+> "Lampu hemat energi memakai 9 watt, lampu lama 60 watt. Maka lampu baru pasti lebih indah."
+
+**Soal:** Mengapa bagian terakhir lemah?
+
+Jawaban:
+
+- ✔ Data daya tidak membuktikan keindahan
+- Karena pemakaian daya dalam watt tidak bisa diukur *(Watt bisa diukur.)*
+- Karena lampu lama sudah rusak *(Tidak disebut.)*
+
+Alasan:
+
+- ✔ Hemat daya dan indah adalah dua hal berbeda.
+- Angka selalu membuktikan semua klaim. *(Angka hanya membuktikan yang diukur.)*
+
+**Petunjuk:** Apa yang diukur watt?
+
+### lt69 · HOTS [perlu diperiksa guru]
+
+> "Seorang anak sembuh dari batuk setelah minum teh jahe. Jadi teh jahe menyembuhkan semua batuk."
+
+**Soal:** Apa kelemahan utamanya?
+
+Jawaban:
+
+- ✔ Satu kejadian tidak cukup untuk berlaku bagi semua
+- Teh jahe tidak boleh diminum oleh anak yang sedang batuk *(Tidak relevan dengan klaim.)*
+- Batuk tidak bisa sembuh *(Anak itu sembuh.)*
+
+Alasan:
+
+- ✔ Bisa saja sembuh karena sebab lain atau hanya pada sebagian orang.
+- Pengalaman satu orang selalu benar untuk semua. *(Contoh tunggal terbatas.)*
+
+**Petunjuk:** Berapa orang yang diuji?
+
+### lt70 · MOTS [perlu diperiksa guru]
+
+> "Di kantin, 45 porsi nasi habis sebelum pukul 10. Menurut Bu Ida, penjualnya, nasi itu paling enak di kota."
+
+**Soal:** Pisahkan: mana yang fakta?
+
+Jawaban:
+
+- ✔ 45 porsi nasi habis sebelum pukul 10
+- Nasi itu paling enak di kota *(Itu penilaian Bu Ida.)*
+- Bu Ida pasti benar karena ia penjualnya *(Status penjual tidak membuktikan.)*
+
+Alasan:
+
+- ✔ Jumlah porsi dan jam bisa dihitung dan dicek.
+- Ucapan orang dewasa selalu fakta. *(Siapa pun bisa berpendapat.)*
+
+**Petunjuk:** Apa yang bisa dihitung?
+
+## Perpustakaan: Tarik Simpul (kesimpulan)
+
+### d1 · MOTS [perlu diperiksa guru]
+
+> Semua murid kelas 6 membawa topi. Dara murid kelas 6.
+
+**Soal:** Kesimpulan mana yang pasti benar?
+
+Jawaban:
+
+- ✔ Dara membawa topi.
+- Semua yang membawa topi murid kelas 6. *(Murid kelas lain mungkin juga membawa topi.)*
+- Dara suka memakai topi. *(Membawa topi tidak berarti suka memakainya.)*
+
+Alasan:
+
+- ✔ Dara termasuk dalam "semua murid kelas 6".
+- Orang yang bertopi biasanya murid. *("Biasanya" belum pasti, dan teks tidak menyebutnya.)*
+
+**Petunjuk:** Dara masuk kelompok yang mana?
+
+### d2 · HOTS [perlu diperiksa guru]
+
+> Jika hujan, lapangan menjadi basah. Pagi ini lapangan basah.
+
+**Soal:** Kesimpulan mana yang paling tepat?
+
+Jawaban:
+
+- ✔ Mungkin hujan, mungkin ada sebab lain.
+- Sudah pasti tadi turun hujan. *(Lapangan juga bisa basah karena disiram.)*
+- Tidak mungkin tadi turun hujan. *(Hujan tetap mungkin, karena hujan membuat lapangan basah.)*
+
+Alasan:
+
+- ✔ Lapangan basah bisa punya lebih dari satu sebab.
+- Hujan jarang turun pada pagi hari. *(Teks tidak memberi keterangan itu.)*
+
+**Petunjuk:** Adakah cara lain yang membuat lapangan basah?
+
+### d3 · MOTS [perlu diperiksa guru]
+
+> Ana lebih tinggi daripada Budi. Budi lebih tinggi daripada Cici.
+
+**Soal:** Siapa yang paling pendek di antara mereka?
+
+Jawaban:
+
+- ✔ Cici
+- Budi *(Ada satu orang yang lebih pendek daripada Budi.)*
+- Tidak bisa diketahui *(Bisa. Susun tiga nama itu dari yang tertinggi.)*
+
+Alasan:
+
+- ✔ Cici di bawah Budi, dan Budi di bawah Ana.
+- Nama Cici disebut terakhir. *(Urutan penyebutan bukan ukuran tinggi.)*
+
+**Petunjuk:** Tulis tiga nama itu berurutan dari yang tertinggi.
+
+### d4 · MOTS [perlu diperiksa guru]
+
+> Satu kunci disimpan di peti merah, biru, atau hijau. Kunci tidak ada di peti merah. Peti biru kosong.
+
+**Soal:** Di mana kuncinya?
+
+Jawaban:
+
+- ✔ Peti hijau
+- Peti biru *(Teks menyebut peti biru kosong.)*
+- Peti merah *(Teks menyebut kunci tidak ada di peti merah.)*
+
+Alasan:
+
+- ✔ Dua peti lainnya sudah tidak mungkin.
+- Peti hijau disebut paling akhir. *(Urutan penyebutan bukan bukti.)*
+
+**Petunjuk:** Coret peti yang tidak mungkin, satu per satu.
+
+### d5 · MOTS [perlu diperiksa guru]
+
+> Tika melihat awan gelap. Ia lalu mengambil payung dan jas hujan.
+
+**Soal:** Apa yang paling mungkin dipikirkan Tika?
+
+Jawaban:
+
+- ✔ Sebentar lagi bisa turun hujan.
+- Payungnya masih baru. *(Teks tidak menyebut keadaan payungnya.)*
+- Hari ini pasti banjir. *(Itu terlalu jauh. Awan gelap belum tentu berarti banjir.)*
+
+Alasan:
+
+- ✔ Awan gelap, payung, dan jas hujan cocok dengan hujan.
+- Semua orang selalu membawa payung. *(Teks hanya menceritakan Tika, dan ia mengambil payung setelah melihat awan.)*
+
+**Petunjuk:** Hubungkan yang dilihat Tika dengan yang dilakukannya.
+
+### d6 · HOTS [perlu diperiksa guru]
+
+> Toko buku selalu tutup pada hari Senin. Hari ini toko itu buka.
+
+**Soal:** Kesimpulan mana yang pasti benar?
+
+Jawaban:
+
+- ✔ Hari ini bukan hari Senin.
+- Hari ini hari Selasa. *(Bisa Selasa, tetapi bisa juga hari lain.)*
+- Toko itu buka setiap hari Minggu. *(Teks hanya memberi tahu tentang hari Senin.)*
+
+Alasan:
+
+- ✔ Kalau hari ini Senin, toko pasti tutup.
+- Hari setelah Senin adalah Selasa. *(Itu benar, tetapi tidak membuktikan hari apa sekarang.)*
+
+**Petunjuk:** Andaikan hari ini Senin. Apakah toko akan buka?
+
+### lt39 · MOTS [perlu diperiksa guru]
+
+> Rani membawa payung dan jas hujan. Langit gelap.
+
+**Soal:** Apa yang mungkin ia pikirkan?
+
+Jawaban:
+
+- ✔ Akan turun hujan
+- Akan panas sekali *(Payung dan jas hujan cocok dengan hujan.)*
+- Ia mau berenang *(Tidak disebut.)*
+
+Alasan:
+
+- ✔ Perlengkapan dan langit gelap mendukung hujan.
+- Payung selalu untuk panas. *(Di sini ada jas hujan.)*
+
+**Petunjuk:** Hubungkan barang dan langit.
+
+### lt40 · MOTS [perlu diperiksa guru]
+
+> Dani menguap terus dan matanya berat.
+
+**Soal:** Kesimpulan yang wajar?
+
+Jawaban:
+
+- ✔ Dani mengantuk
+- Dani sedang lapar *(Tidak ada tanda lapar.)*
+- Dani marah *(Tidak ada tanda marah.)*
+
+Alasan:
+
+- ✔ Menguap dan mata berat tanda mengantuk.
+- Menguap berarti marah. *(Itu tidak terkait.)*
+
+**Petunjuk:** Tanda apa yang tampak?
+
+### lt41 · MOTS [perlu diperiksa guru]
+
+> Meja penuh tepung, mangkuk kotor, dan aroma kue.
+
+**Soal:** Apa yang mungkin terjadi?
+
+Jawaban:
+
+- ✔ Seseorang baru membuat kue
+- Seseorang melukis *(Tidak ada cat.)*
+- Seseorang mencuci baju *(Tidak ada baju.)*
+
+Alasan:
+
+- ✔ Tepung dan aroma kue saling mendukung.
+- Tepung dipakai untuk melukis saja. *(Aroma kue penting.)*
+
+**Petunjuk:** Apa petunjuknya?
+
+### lt42 · MOTS [perlu diperiksa guru]
+
+> Semua ikan bernapas dengan insang. Nemo adalah ikan.
+
+**Soal:** Kesimpulannya?
+
+Jawaban:
+
+- ✔ Nemo bernapas dengan insang
+- Nemo bernapas dengan paru-paru *(Bertentangan dengan aturan.)*
+- Semua yang berinsang adalah Nemo *(Terbalik.)*
+
+Alasan:
+
+- ✔ Nemo termasuk semua ikan.
+- Nama menentukan cara bernapas. *(Yang menentukan jenisnya.)*
+
+**Petunjuk:** Nemo masuk kelompok mana?
+
+### lt43 · MOTS [perlu diperiksa guru]
+
+> Tanaman di pot A disiram tiap hari dan segar. Pot B tidak disiram dan layu.
+
+**Soal:** Apa penyebab yang mungkin?
+
+Jawaban:
+
+- ✔ Pot B kekurangan air
+- Pot B terlalu banyak air *(B tidak disiram.)*
+- Pot A lebih mahal *(Harga tidak disebut.)*
+
+Alasan:
+
+- ✔ Perbedaan yang disebut hanya penyiraman.
+- Harga pot menentukan layu. *(Tidak ada keterangan harga.)*
+
+**Petunjuk:** Apa bedanya?
+
+### lt44 · MOTS [perlu diperiksa guru]
+
+> Sepatu Budi basah dan berlumpur.
+
+**Soal:** Apa yang paling mungkin?
+
+Jawaban:
+
+- ✔ Ia melewati tanah basah
+- Ia tidur *(Tidur tidak membuat lumpur.)*
+- Ia memasak *(Tidak terkait.)*
+
+Alasan:
+
+- ✔ Lumpur berasal dari tanah basah.
+- Lumpur selalu dari dapur. *(Dapur bukan sumber lumpur.)*
+
+**Petunjuk:** Dari mana lumpur?
+
+### lt45 · MOTS [perlu diperiksa guru]
+
+> Lampu di semua kelas tiba-tiba mati bersamaan.
+
+**Soal:** Kesimpulan yang paling mungkin?
+
+Jawaban:
+
+- ✔ Listrik sedang padam
+- Satu lampu rusak *(Lampu di semua kelas mati, bukan hanya satu.)*
+- Semua siswa mematikan lampu *(Tidak ada bukti.)*
+
+Alasan:
+
+- ✔ Banyak lampu mati serentak menunjukkan sumber listrik.
+- Satu lampu rusak memadamkan semua. *(Lampu di semua kelas mati, bukan hanya satu.)*
+
+**Petunjuk:** Berapa yang mati?
+
+### lt46 · MOTS [perlu diperiksa guru]
+
+> Kursi tempat Sari duduk masih hangat, tasnya ada di meja.
+
+**Soal:** Apa yang mungkin?
+
+Jawaban:
+
+- ✔ Sari baru saja di situ
+- Sari tidak masuk minggu ini *(Bertentangan dengan tas dan hangat.)*
+- Kursi dipanaskan matahari dan Sari di rumah *(Tidak ada keterangan matahari.)*
+
+Alasan:
+
+- ✔ Kursi hangat dan tas menandakan baru duduk.
+- Tas selalu berarti orang pergi jauh. *(Petunjuk lain ada.)*
+
+**Petunjuk:** Gabungkan dua petunjuk.
+
+### lt47 · HOTS [perlu diperiksa guru]
+
+> Di lomba, Ana finis sebelum Bela. Citra finis setelah Bela. Dedi finis sebelum Ana.
+
+**Soal:** Siapa finis terakhir?
+
+Jawaban:
+
+- ✔ Citra
+- Bela *(Citra setelah Bela.)*
+- Ana *(Ana sebelum Bela.)*
+
+Alasan:
+
+- ✔ Urutannya Dedi, Ana, Bela, Citra.
+- Yang disebut terakhir selalu terakhir finis. *(Nama disebut tidak menentukan.)*
+
+**Petunjuk:** Susun dari depan.
+
+### lt48 · HOTS [perlu diperiksa guru]
+
+> Semua anggota klub memakai pita. Beberapa anak berpita bukan anggota klub. Eko berpita.
+
+**Soal:** Pernyataan mana yang tepat?
+
+Jawaban:
+
+- ✔ Belum pasti apakah Eko anggota
+- Eko pasti anggota *(Ada anak berpita bukan anggota.)*
+- Eko pasti bukan anggota *(Anggota juga berpita.)*
+
+Alasan:
+
+- ✔ Pita tidak hanya dipakai anggota.
+- Berpita berarti anggota. *(Aturan itu tidak berlaku terbalik.)*
+
+**Petunjuk:** Bisakah bukan anggota berpita?
+
+### lt49 · HOTS [perlu diperiksa guru]
+
+> Kue di toples berkurang setelah adik sendirian di rumah. Remah kue ada di bajunya. Kucing berada di luar rumah.
+
+**Soal:** Kesimpulan paling kuat?
+
+Jawaban:
+
+- ✔ Adik mungkin memakan kue
+- Kucing memakan kue *(Kucing di luar.)*
+- Kue hilang sendiri *(Benda tidak hilang sendiri.)*
+
+Alasan:
+
+- ✔ Remah dan kesempatan mengarah ke adik, tetapi tetap perlu dicek.
+- Kucing selalu pelakunya. *(Tidak ada bukti kucing.)*
+
+**Petunjuk:** Petunjuk mana pada siapa?
+
+### lt50 · HOTS [perlu diperiksa guru]
+
+> Toko A ramai sebelum jam sekolah. Setelah jam masuk, sepi. Toko itu dekat sekolah dan menjual alat tulis.
+
+**Soal:** Mengapa ramai pagi?
+
+Jawaban:
+
+- ✔ Siswa membeli alat tulis sebelum masuk
+- Toko sedang tutup sehingga orang menunggu di luar *(Toko justru ramai.)*
+- Semua guru libur *(Tidak disebut.)*
+
+Alasan:
+
+- ✔ Waktu, letak, dan barang cocok dengan kebutuhan siswa.
+- Ramai selalu karena diskon. *(Diskon tidak disebut.)*
+
+**Petunjuk:** Siapa yang lewat pagi?
+
+### lt51 · MOTS [perlu diperiksa guru]
+
+> Tiga kotak: merah, biru, hijau. Hadiah tidak di merah. Catatan di biru menyebut kotak ini kosong, dan catatan itu benar.
+
+**Soal:** Di mana hadiah?
+
+Jawaban:
+
+- ✔ Kotak hijau
+- Kotak merah *(Hadiah tidak di merah.)*
+- Kotak biru *(Catatan benar bahwa biru kosong.)*
+
+Alasan:
+
+- ✔ Dua kotak tersingkir.
+- Hijau dipilih karena namanya. *(Nama tidak menentukan.)*
+
+**Petunjuk:** Coret kotak yang mustahil.
+
+### lt52 · HOTS [perlu diperiksa guru]
+
+> Petani memanen padi lebih sedikit tahun ini. Curah hujan turun tajam dan saluran air kering.
+
+**Soal:** Apa kemungkinan penyebab utama?
+
+Jawaban:
+
+- ✔ Sawah kekurangan air
+- Petani menanam terlalu banyak *(Tidak ada data.)*
+- Harga beras naik *(Harga bukan penyebab panen sedikit.)*
+
+Alasan:
+
+- ✔ Dua petunjuk menunjuk pada kurang air.
+- Panen sedikit selalu karena hama. *(Hama tidak disebut.)*
+
+**Petunjuk:** Apa yang berubah?
+
+### lt53 · HOTS [perlu diperiksa guru]
+
+> Semua siswa yang ikut lomba membawa kartu. Dina tidak membawa kartu.
+
+**Soal:** Kesimpulan yang tepat?
+
+Jawaban:
+
+- ✔ Dina tidak ikut lomba
+- Dina ikut lomba *(Peserta pasti membawa kartu.)*
+- Dina kehilangan kartunya *(Tidak diketahui.)*
+
+Alasan:
+
+- ✔ Jika ikut lomba, ia pasti membawa kartu.
+- Tanpa kartu berarti kartunya hilang. *(Tidak ada keterangan hilang.)*
+
+**Petunjuk:** Bandingkan dengan aturan.
+
+### lt54 · HOTS [perlu diperiksa guru]
+
+> Setiap malam, lampu rumah Pak Sam selalu padam mulai pukul 22.00 sampai pagi. Malam ini pukul 23.00 lampunya menyala.
+
+**Soal:** Kesimpulan paling tepat?
+
+Jawaban:
+
+- ✔ Ada sesuatu yang berbeda malam ini
+- Pak Sam pasti sakit *(Belum tentu sakit.)*
+- Rumahnya terbakar *(Lampu menyala tidak berarti terbakar.)*
+
+Alasan:
+
+- ✔ Kebiasaan berbeda, tetapi sebabnya belum diketahui.
+- Lampu menyala pasti ada pencuri. *(Terlalu jauh.)*
+
+**Petunjuk:** Apa yang bisa dipastikan?
+
+### lt55 · MOTS [perlu diperiksa guru]
+
+> Lima buku dikembalikan ke rak. Rak sejarah bertambah 2, rak sains bertambah 1, sisanya cerita.
+
+**Soal:** Berapa buku cerita dikembalikan?
+
+Jawaban:
+
+- ✔ 2 buku
+- 5 buku *(Kurangi yang ke rak lain.)*
+- 3 buku *(2 + 1 = 3 sudah ke rak lain.)*
+
+Alasan:
+
+- ✔ 5 dikurangi 2 dan 1.
+- Rak cerita selalu paling banyak. *(Dihitung dari sisanya.)*
+
+**Petunjuk:** Jumlahkan dulu.
+
+### lt56 · HOTS [perlu diperiksa guru]
+
+> Semua burung di kebun itu berbulu. Beberapa burung berwarna biru. Ada hewan biru di kebun.
+
+**Soal:** Pernyataan mana yang tepat?
+
+Jawaban:
+
+- ✔ Belum pasti hewan biru itu burung
+- Hewan biru itu pasti burung *(Bisa serangga atau lainnya.)*
+- Semua burung biru *(Hanya beberapa.)*
+
+Alasan:
+
+- ✔ Hewan biru tidak harus burung.
+- Semua yang biru berbulu dan burung. *(Warna tidak menentukan jenis.)*
+
+**Petunjuk:** Bisakah hewan lain biru?
+
+### lt57 · HOTS [perlu diperiksa guru]
+
+> Laporan: jumlah pengunjung taman turun tiap Senin dan naik tiap Minggu selama sebulan.
+
+**Soal:** Rencana mana paling masuk akal untuk penjual es?
+
+Jawaban:
+
+- ✔ Siapkan lebih banyak es pada hari Minggu
+- Siapkan paling banyak es pada hari Senin setiap minggu *(Senin justru sepi.)*
+- Tutup setiap Minggu *(Minggu ramai.)*
+
+Alasan:
+
+- ✔ Data menunjukkan Minggu paling ramai.
+- Penjual mengikuti perasaan saja. *(Data sebulan memberi pola.)*
+
+**Petunjuk:** Lihat polanya.
+
+### lt58 · HOTS [perlu diperiksa guru]
+
+> Di dapur: kompor menyala, panci berisi air mendidih, jendela berembun.
+
+**Soal:** Mengapa jendela berembun?
+
+Jawaban:
+
+- ✔ Uap air dari panci mengembun di jendela
+- Air hujan masuk ke dapur lewat celah jendela *(Tidak ada hujan.)*
+- Kompor membuat es *(Tidak masuk akal.)*
+
+Alasan:
+
+- ✔ Uap naik lalu menyentuh kaca yang lebih dingin.
+- Jendela mengeluarkan air sendiri. *(Air berasal dari uap.)*
+
+**Petunjuk:** Dari mana uap?
+
+### lt59 · HOTS [perlu diperiksa guru]
+
+> Seorang anak datang ke sekolah memakai perban di kaki dan berjalan pelan. Ia tidak ikut olahraga.
+
+**Soal:** Kesimpulan yang paling hati-hati?
+
+Jawaban:
+
+- ✔ Ia mungkin sedang cedera kaki
+- Ia pasti malas olahraga *(Perban memberi petunjuk lain.)*
+- Ia pura-pura sakit *(Tidak ada bukti pura-pura.)*
+
+Alasan:
+
+- ✔ Perban dan jalan pelan mendukung cedera, tetapi belum pasti.
+- Tidak ikut olahraga berarti malas. *(Ada petunjuk lain.)*
+
+**Petunjuk:** Apa yang bisa dilihat?
+
+### lt71 · MOTS [perlu diperiksa guru]
+
+> Di sawah, petani memakai jas hujan dan berteduh di saung.
+
+**Soal:** Apa yang mungkin terjadi?
+
+Jawaban:
+
+- ✔ Sedang hujan
+- Terjadi gerhana *(Tidak ada tanda gerhana.)*
+- Sawah sedang kering panas *(Jas hujan tidak cocok.)*
+
+Alasan:
+
+- ✔ Jas hujan dan berteduh menandakan hujan.
+- Petani selalu berteduh siang hari. *(Jas hujan penting sebagai petunjuk.)*
+
+**Petunjuk:** Untuk apa jas hujan?
+
+### lt72 · MOTS [perlu diperiksa guru]
+
+> Riko tersenyum lebar sambil memegang piala.
+
+**Soal:** Kesimpulan yang wajar?
+
+Jawaban:
+
+- ✔ Riko baru meraih sesuatu dan senang
+- Riko sedang sedih *(Senyum lebar bertentangan.)*
+- Riko kehilangan piala *(Ia memegang piala.)*
+
+Alasan:
+
+- ✔ Piala dan senyum menandakan keberhasilan.
+- Semua yang tersenyum juara. *(Senyum saja belum cukup.)*
+
+**Petunjuk:** Gabungkan dua petunjuk.
+
+### lt73 · HOTS [perlu diperiksa guru]
+
+> Lima anak antre. Fitri di depan Gilang. Hana di depan Fitri. Ivan di belakang Gilang, Joko di belakang Ivan.
+
+**Soal:** Siapa paling depan?
+
+Jawaban:
+
+- ✔ Hana
+- Fitri *(Hana di depan Fitri.)*
+- Gilang *(Fitri di depan Gilang.)*
+
+Alasan:
+
+- ✔ Urutannya Hana, Fitri, Gilang, Ivan, Joko.
+- Yang disebut pertama selalu paling depan. *(Fitri disebut pertama tetapi bukan terdepan.)*
+
+**Petunjuk:** Susun satu per satu.
+
+## Pasar: Timbang Banding (perbandingan, skala, persen, FPB dan KPK)
+
+### r7 · HOTS [perlu diperiksa guru]
+
+> Toko A menjual 4 pensil seharga Rp10.000. Toko B menjual 6 pensil seharga Rp13.800. Rani akan membeli 12 pensil di toko yang lebih murah.
+
+**Soal:** Berapa uang yang dihemat Rani?
+
+Jawaban:
+
+- ✔ Rp2.400
+- Rp3.800 *(Itu selisih harga paket, padahal isi kedua paket berbeda.)*
+- Rp200 *(Itu selisih harga satu pensil. Rani membeli 12.)*
+
+Alasan:
+
+- ✔ 12 pensil di A Rp30.000, di B Rp27.600.
+- Toko B lebih murah Rp200 karena paketnya lebih besar. *(Besar paket belum membuktikan apa pun. Hitung harga untuk jumlah yang sama.)*
+
+**Petunjuk:** Hitung harga 12 pensil di tiap toko.
+
+### r8 · HOTS [perlu diperiksa guru]
+
+> 6 pekerja dapat menata pasar dalam 8 hari. Setelah bekerja 2 hari, datang 3 pekerja tambahan. Semua bekerja sama cepat.
+
+**Soal:** Berapa hari lagi pekerjaan selesai?
+
+Jawaban:
+
+- ✔ 4 hari
+- 6 hari *(Itu jika tidak ada pekerja tambahan.)*
+- 3 hari *(Tambahan 3 pekerja tidak berarti mengurangi 3 hari.)*
+
+Alasan:
+
+- ✔ Sisa kerja 6 × 6 = 36, dibagi 9 pekerja.
+- Sisa 6 hari dikurangi 3 pekerja tambahan. *(Pekerja dan hari tidak bisa dikurangkan langsung.)*
+
+**Petunjuk:** Berapa sisa pekerjaan, dalam hari kerja satu orang?
+
+### r9 · HOTS [perlu diperiksa guru]
+
+> Skala peta 1 : 50.000. Di peta, jalan memutar ke pasar 6 cm dan jalan pintas 4 cm.
+
+**Soal:** Berapa jarak yang dihemat jika pergi dan pulang lewat jalan pintas?
+
+Jawaban:
+
+- ✔ 2 km
+- 1 km *(Itu baru untuk sekali jalan.)*
+- 20 km *(Periksa satuannya: 100.000 cm sama dengan 1 km.)*
+
+Alasan:
+
+- ✔ Selisih 2 cm berarti 1 km, dan ditempuh dua kali.
+- Selisih 2 cm di peta sama dengan 2 km. *(Gunakan skalanya: 1 cm mewakili 50.000 cm.)*
+
+**Petunjuk:** Cari selisih di peta dulu, lalu ubah ke jarak sebenarnya.
+
+### r4 · MOTS [perlu diperiksa guru]
+
+> Uang Ani, Beni, dan Cici berbanding 2 : 3 : 5. Jumlah uang mereka Rp50.000.
+
+**Soal:** Berapa uang Cici?
+
+Jawaban:
+
+- ✔ Rp25.000
+- Rp10.000 *(Itu bagian Ani, yaitu 2 bagian.)*
+- Rp5.000 *(5 adalah jumlah bagian Cici. Satu bagian bernilai berapa?)*
+
+Alasan:
+
+- ✔ Ada 10 bagian, satu bagian Rp5.000, Cici punya 5 bagian.
+- Cici disebut terakhir, jadi uangnya setengah. *(Urutan nama tidak menentukan. Hitung jumlah bagiannya.)*
+
+**Petunjuk:** Jumlahkan semua bagian dulu.
+
+### r10 · HOTS [perlu diperiksa guru]
+
+> Spanduk 2 m × 1 m memerlukan 1 kaleng cat. Spanduk baru berukuran 6 m × 3 m dicat sama tebal.
+
+**Soal:** Berapa kaleng cat yang diperlukan?
+
+Jawaban:
+
+- ✔ 9 kaleng
+- 3 kaleng *(Panjangnya memang 3 kali, tetapi lebarnya juga 3 kali.)*
+- 6 kaleng *(3 kali dan 3 kali tidak dijumlahkan.)*
+
+Alasan:
+
+- ✔ Kedua sisi 3 kali, jadi luasnya 9 kali.
+- Spanduk 3 kali lebih panjang, jadi catnya 3 kali. *(Cat menutupi luas, bukan panjang saja.)*
+
+**Petunjuk:** Bandingkan luas kedua spanduk.
+
+### r11 · HOTS [perlu diperiksa guru]
+
+> Jeruk Rp30.000 per 2 kg, apel Rp20.000 per kg. Sita punya Rp100.000. Ia membeli 2 kg apel, sisanya untuk jeruk.
+
+**Soal:** Berapa kg jeruk yang bisa ia beli?
+
+Jawaban:
+
+- ✔ 4 kg
+- 6 kg *(Uang untuk apel belum dikurangkan.)*
+- 5 kg *(Apelnya 2 kg, bukan 1 kg.)*
+
+Alasan:
+
+- ✔ Sisa Rp60.000, dan 1 kg jeruk Rp15.000.
+- Rp100.000 dibagi dua sama rata untuk kedua buah. *(Soal tidak meminta dibagi rata. Apelnya sudah ditentukan 2 kg.)*
+
+**Petunjuk:** Berapa uang yang tersisa setelah membeli apel?
+
+### s1 · HOTS [perlu diperiksa guru]
+
+> Resep jamu untuk 6 gelas memakai 9 sendok gula. Bu Sari ingin membuat 10 gelas, dan di toplesnya ada 12 sendok gula.
+
+**Soal:** Apakah gulanya cukup?
+
+Jawaban:
+
+- ✔ Tidak, kurang 3 sendok.
+- Ya, masih sisa 3 sendok. *(10 gelas butuh lebih dari 9 sendok.)*
+- Tidak, kurang 1 sendok. *(Gelas bertambah 4, tetapi gulanya tidak bertambah 4.)*
+
+Alasan:
+
+- ✔ Tiap gelas 1,5 sendok, jadi 10 gelas butuh 15.
+- Gelas bertambah 4, jadi gula menjadi 13. *(Tambahan gula mengikuti perbandingan, bukan selisih.)*
+
+**Petunjuk:** Berapa gula untuk satu gelas?
+
+### mt01 · MOTS [perlu diperiksa guru]
+
+> Harga sepatu Rp200.000 didiskon 25%.
+
+**Soal:** Berapa harga setelah diskon?
+
+Jawaban:
+
+- ✔ Rp150.000
+- Rp175.000 *(25% dari 200.000 adalah 50.000, bukan 25.000.)*
+- Rp50.000 *(Itu besar diskonnya, bukan harga akhir.)*
+
+Alasan:
+
+- ✔ Diskon 25% dari Rp200.000 adalah Rp50.000.
+- Diskon 25% berarti dikurangi Rp25.000. *(Persen dihitung dari harga, bukan rupiah tetap.)*
+
+**Petunjuk:** Hitung seperempat dari harga.
+
+### mt02 · MOTS [perlu diperiksa guru]
+
+> Dari 40 mangga, 15% busuk.
+
+**Soal:** Berapa mangga yang busuk?
+
+Jawaban:
+
+- ✔ 6 mangga
+- 15 mangga *(15% berarti 15 dari 100, bukan 15 dari 40.)*
+- 34 mangga *(Itu jumlah mangga yang tidak busuk.)*
+
+Alasan:
+
+- ✔ 10% dari 40 adalah 4 dan 5% adalah 2.
+- Angka persen selalu sama dengan jumlah benda. *(Persen tergantung jumlah keseluruhan.)*
+
+**Petunjuk:** Cari 10% dulu.
+
+### mt03 · MOTS [perlu diperiksa guru]
+
+> Perbandingan anak laki-laki dan perempuan di klub dagang 3 : 4. Ada 12 anak laki-laki.
+
+**Soal:** Berapa anak perempuan?
+
+Jawaban:
+
+- ✔ 16 anak
+- 13 anak *(Selisih bagian tidak sama dengan selisih anak.)*
+- 9 anak *(9 adalah jika perempuan lebih sedikit.)*
+
+Alasan:
+
+- ✔ Satu bagian 4 anak, jadi 4 bagian 16 anak.
+- Perempuan selalu satu anak lebih banyak. *(Perbandingan bukan selisih tetap.)*
+
+**Petunjuk:** Satu bagian bernilai berapa?
+
+### mt04 · MOTS [perlu diperiksa guru]
+
+> Harga 5 kg beras Rp60.000.
+
+**Soal:** Berapa harga 8 kg beras yang sama?
+
+Jawaban:
+
+- ✔ Rp96.000
+- Rp63.000 *(Tambah 3 kg tidak berarti tambah Rp3.000.)*
+- Rp480.000 *(Itu 60.000 dikali 8, bukan harga 8 kg.)*
+
+Alasan:
+
+- ✔ Satu kg Rp12.000, lalu dikali 8.
+- Harga naik sebesar tambahan beratnya. *(Tiap kg punya harga sendiri.)*
+
+**Petunjuk:** Cari harga 1 kg.
+
+### mt05 · MOTS [perlu diperiksa guru]
+
+> Di peta, 1 cm mewakili 2 km.
+
+**Soal:** Jarak 7,5 cm di peta sama dengan berapa km?
+
+Jawaban:
+
+- ✔ 15 km
+- 9,5 km *(Skala dikalikan, bukan ditambahkan.)*
+- 3,75 km *(3,75 adalah 7,5 dibagi 2. Tiap cm mewakili 2 km, jadi harus dikalikan.)*
+
+Alasan:
+
+- ✔ 7,5 dikali 2 km.
+- 7,5 ditambah 2 km. *(Setiap cm mewakili 2 km.)*
+
+**Petunjuk:** Berapa km untuk tiap cm?
+
+### mt06 · MOTS [perlu diperiksa guru]
+
+> Bilangan 0,75 dan 3/4 ada di label dua toples.
+
+**Soal:** Bagaimana nilai kedua bilangan itu?
+
+Jawaban:
+
+- ✔ Sama besar
+- 0,75 lebih besar *(3/4 sama dengan 75 per 100.)*
+- 3/4 lebih besar *(0,75 sama dengan 3 bagian dari 4.)*
+
+Alasan:
+
+- ✔ Keduanya sama dengan 75 per 100.
+- Desimal selalu lebih besar dari pecahan. *(Bentuk tulisan tidak menentukan nilai.)*
+
+**Petunjuk:** Ubah keduanya menjadi per seratus.
+
+### mt07 · MOTS [perlu diperiksa guru]
+
+> Bu Sari punya untung 20% dari modal Rp50.000.
+
+**Soal:** Berapa uang keseluruhan yang ia terima?
+
+Jawaban:
+
+- ✔ Rp60.000
+- Rp70.000 *(20% dari 50.000 adalah 10.000, bukan 20.000.)*
+- Rp10.000 *(Itu hanya untungnya.)*
+
+Alasan:
+
+- ✔ Modal Rp50.000 ditambah untung Rp10.000.
+- Untung 20% berarti tambah Rp20.000. *(Persen dihitung dari modal.)*
+
+**Petunjuk:** Hitung 20% dari modal.
+
+### mt08 · MOTS [perlu diperiksa guru]
+
+> Lampu toko A menyala tiap 4 menit dan lampu toko B tiap 6 menit. Sekarang keduanya menyala bersamaan.
+
+**Soal:** Setelah berapa menit menyala bersamaan lagi?
+
+Jawaban:
+
+- ✔ 12 menit
+- 10 menit *(10 bukan kelipatan 4 dan bukan kelipatan 6.)*
+- 24 menit *(24 kelipatan bersama, tetapi bukan yang pertama.)*
+
+Alasan:
+
+- ✔ 12 adalah kelipatan persekutuan terkecil 4 dan 6.
+- Waktu bersama selalu hasil kali keduanya. *(Hasil kali belum tentu yang terkecil.)*
+
+**Petunjuk:** Tulis kelipatan 4 dan 6.
+
+### mt09 · MOTS [perlu diperiksa guru]
+
+> Sita punya 24 permen cokelat dan 36 permen susu. Ia ingin membuat bungkusan yang isinya sama, masing-masing berisi kedua jenis permen, tanpa sisa.
+
+**Soal:** Berapa bungkus terbanyak?
+
+Jawaban:
+
+- ✔ 12 bungkus
+- 6 bungkus *(6 bisa, tetapi masih ada yang lebih besar.)*
+- 60 bungkus *(60 adalah jumlah permen, bukan bungkus.)*
+
+Alasan:
+
+- ✔ 12 adalah faktor persekutuan terbesar 24 dan 36.
+- Selisih 36 dan 24 selalu menjadi jawaban terbesar tanpa dicek. *(Selisih perlu dicek apakah membagi keduanya.)*
+
+**Petunjuk:** Cari faktor yang sama.
+
+### mt10 · HOTS [perlu diperiksa guru]
+
+> Toko A memberi diskon 20% untuk tas seharga Rp100.000. Toko B memberi potongan Rp15.000 untuk tas yang sama seharga Rp95.000.
+
+**Soal:** Bagaimana harga akhir di kedua toko?
+
+Jawaban:
+
+- ✔ Sama, Rp80.000
+- Toko A lebih murah Rp5.000 *(Harga B adalah 95.000 dikurangi 15.000.)*
+- Toko B lebih murah Rp5.000 *(Harga A adalah 100.000 dikurangi 20.000.)*
+
+Alasan:
+
+- ✔ Harga A 100.000 − 20.000 dan B 95.000 − 15.000.
+- Diskon persen selalu lebih besar daripada potongan rupiah. *(Besarnya harus dihitung.)*
+
+**Petunjuk:** Hitung harga akhir masing-masing.
+
+### mt11 · HOTS [perlu diperiksa guru]
+
+> Harga baju Rp80.000 naik 25%, lalu turun 20%.
+
+**Soal:** Berapa harga akhirnya?
+
+Jawaban:
+
+- ✔ Rp80.000
+- Rp84.000 *(Turun 20% dihitung dari harga yang sudah naik.)*
+- Rp76.000 *(Naik dan turun tidak dijumlah begitu.)*
+
+Alasan:
+
+- ✔ Naik menjadi Rp100.000 lalu turun Rp20.000.
+- Naik 25 lalu turun 20 berarti naik 5%. *(Persen kedua dihitung dari harga baru.)*
+
+**Petunjuk:** Hitung bertahap.
+
+### mt12 · MOTS [perlu diperiksa guru]
+
+> Resep kue untuk 8 orang memakai 2 kg tepung. Tersedia 5 kg tepung.
+
+**Soal:** Paling banyak untuk berapa orang?
+
+Jawaban:
+
+- ✔ 20 orang
+- 11 orang *(Tambah 3 kg tidak berarti tambah 3 orang.)*
+- 16 orang *(16 orang hanya memakai 4 kg.)*
+
+Alasan:
+
+- ✔ 5 kg adalah 2,5 kali resep, jadi 2,5 × 8.
+- Setiap kg tambahan berarti satu orang. *(Satu kg cukup untuk 4 orang.)*
+
+**Petunjuk:** Satu kg untuk berapa orang?
+
+### mt13 · HOTS [perlu diperiksa guru]
+
+> 12 ekor kambing menghabiskan pakan dalam 15 hari. Lalu 3 kambing dijual sebelum pakan dipakai.
+
+**Soal:** Berapa hari pakan itu cukup?
+
+Jawaban:
+
+- ✔ 20 hari
+- 12 hari *(Kambing berkurang, jadi pakan lebih lama.)*
+- 18 hari *(Tambah 3 hari tidak sama dengan kurang 3 kambing.)*
+
+Alasan:
+
+- ✔ Persediaan 180 porsi dibagi 9 kambing.
+- Kurang 3 kambing berarti tambah 3 hari. *(Hubungannya berbalik, bukan selisih.)*
+
+**Petunjuk:** Berapa porsi pakan seluruhnya?
+
+### mt14 · HOTS [perlu diperiksa guru]
+
+> Skala denah kios 1 : 100. Lantai di denah 5 cm × 4 cm.
+
+**Soal:** Berapa luas sebenarnya?
+
+Jawaban:
+
+- ✔ 20 m²
+- 20 cm² *(Itu luas di denah.)*
+- 2.000 m² *(Skala dipakai untuk tiap sisi, bukan luas dikali 100.)*
+
+Alasan:
+
+- ✔ Sisi sebenarnya 5 m dan 4 m.
+- Luas denah dikali 100 saja. *(Luas membesar 100 kali 100.)*
+
+**Petunjuk:** Ubah tiap sisi dulu.
+
+### mt15 · HOTS [perlu diperiksa guru]
+
+> Rani menabung 40% uang sakunya. Sisanya Rp9.000 dipakai jajan.
+
+**Soal:** Berapa uang saku Rani?
+
+Jawaban:
+
+- ✔ Rp15.000
+- Rp22.500 *(9.000 adalah 60%, bukan 40%.)*
+- Rp12.600 *(40% tidak ditambahkan pada 9.000.)*
+
+Alasan:
+
+- ✔ 9.000 adalah 60% dari uang saku.
+- Uang saku adalah sisa ditambah 40 rupiah. *(40% adalah bagian, bukan rupiah.)*
+
+**Petunjuk:** Berapa persen yang dipakai jajan?
+
+### mt16 · HOTS [perlu diperiksa guru]
+
+> Uang dibagi untuk Ali, Budi, dan Cici dengan perbandingan 2 : 3 : 4. Cici menerima Rp8.000 lebih banyak daripada Ali.
+
+**Soal:** Berapa jumlah uang seluruhnya?
+
+Jawaban:
+
+- ✔ Rp36.000
+- Rp72.000 *(Selisih 2 bagian bernilai 8.000, bukan 1 bagian.)*
+- Rp17.000 *(Perbandingan bukan jumlah rupiah.)*
+
+Alasan:
+
+- ✔ Satu bagian Rp4.000, totalnya 9 bagian.
+- Selisih Rp8.000 adalah nilai satu bagian. *(Selisih Cici dan Ali adalah 2 bagian.)*
+
+**Petunjuk:** Berapa bagian selisih Cici dan Ali?
+
+### mt17 · HOTS [perlu diperiksa guru]
+
+> Toko mengemas 48 apel dan 72 jeruk ke kantong yang isinya sama, tanpa sisa, sebanyak mungkin kantong.
+
+**Soal:** Berapa buah jeruk tiap kantong?
+
+Jawaban:
+
+- ✔ 3 jeruk
+- 24 jeruk *(24 adalah jumlah kantong, bukan isi jeruk.)*
+- 2 jeruk *(2 adalah isi apel tiap kantong.)*
+
+Alasan:
+
+- ✔ Kantong 24, dan 72 : 24 = 3.
+- Tiap kantong berisi 72 dibagi 48. *(Pembaginya adalah jumlah kantong terbanyak, bukan jumlah apel.)*
+
+**Petunjuk:** Cari jumlah kantong dulu.
+
+### mt18 · HOTS [perlu diperiksa guru]
+
+> Harga 1 lusin pensil Rp24.000. Dani membayar Rp50.000 untuk 15 pensil.
+
+**Soal:** Berapa kembalian Dani?
+
+Jawaban:
+
+- ✔ Rp20.000
+- Rp26.000 *(Itu kembalian untuk 12 pensil saja.)*
+- Rp14.000 *(Harga 15 pensil bukan 36.000.)*
+
+Alasan:
+
+- ✔ Satu pensil Rp2.000, jadi 15 pensil Rp30.000.
+- 15 pensil seharga Rp24.000 tambah Rp3.000. *(Tiap pensil berharga Rp2.000.)*
+
+**Petunjuk:** Cari harga satu pensil.
+
+## Pasar: Ukur Lahan (keliling, luas, volume, sudut)
+
+### u7 · HOTS [perlu diperiksa guru]
+
+> Keliling lapak persegi panjang 26 m. Panjangnya 3 m lebih dari lebarnya.
+
+**Soal:** Berapa luas lapak itu?
+
+Jawaban:
+
+- ✔ 40 m²
+- 26 m² *(26 adalah keliling, bukan luas.)*
+- 130 m² *(Panjang dan lebar belum ditemukan. 13 adalah jumlah keduanya.)*
+
+Alasan:
+
+- ✔ Panjang + lebar 13 m dan selisih 3 m, yaitu 8 m dan 5 m.
+- Luas didapat dari keliling dikali selisih sisi. *(Luas adalah panjang dikali lebar.)*
+
+**Petunjuk:** Berapa jumlah satu panjang dan satu lebar?
+
+### u2 · MOTS [perlu diperiksa guru]
+
+> Lantai kios berukuran 4 m × 3 m akan dipasang ubin 50 cm × 50 cm.
+
+**Soal:** Berapa ubin yang dibutuhkan?
+
+Jawaban:
+
+- ✔ 48 ubin
+- 24 ubin *(Satu meter persegi memuat 4 ubin, bukan 2.)*
+- 12 ubin *(12 adalah luas lantai dalam meter persegi, bukan jumlah ubin.)*
+
+Alasan:
+
+- ✔ Ada 8 ubin sepanjang 4 m dan 6 ubin sepanjang 3 m.
+- Ubinnya setengah meter, jadi jumlahnya dua kali luas. *(Setengah meter di dua arah membuat jumlahnya empat kali luas.)*
+
+**Petunjuk:** Berapa ubin yang muat di satu baris?
+
+### u3 · MOTS [perlu diperiksa guru]
+
+> Tenda pedagang berupa persegi 6 m × 6 m, ditambah teras persegi panjang 6 m × 2 m yang menempel di satu sisi.
+
+**Soal:** Berapa luas gabungannya?
+
+Jawaban:
+
+- ✔ 48 m²
+- 36 m² *(Itu baru perseginya. Terasnya belum dihitung.)*
+- 28 m² *(28 adalah keliling gabungan dalam meter.)*
+
+Alasan:
+
+- ✔ Luas persegi 36 ditambah luas teras 12.
+- Semua angka dijumlahkan. *(Luas didapat dari perkalian tiap bagian, lalu dijumlahkan.)*
+
+**Petunjuk:** Hitung tiap bagian sendiri-sendiri.
+
+### u8 · HOTS [perlu diperiksa guru]
+
+> Bak balok 5 dm × 4 dm × 3 dm sudah terisi setengah. Pedagang menuang lagi 3 ember, masing-masing 8 liter.
+
+**Soal:** Apa yang terjadi?
+
+Jawaban:
+
+- ✔ Belum penuh, masih muat 6 liter.
+- Bak meluap 24 liter. *(24 liter adalah air yang dituang, bukan yang tumpah.)*
+- Bak tepat penuh. *(Hitung isi setelah dituang, lalu bandingkan dengan daya tampung.)*
+
+Alasan:
+
+- ✔ Daya tampung 60 liter, isinya 30 + 24 = 54 liter.
+- 24 liter kurang dari 60, jadi tidak perlu dihitung lagi. *(Bak itu tidak kosong. Air yang sudah ada ikut dihitung.)*
+
+**Petunjuk:** Berapa liter muatan bak, dan berapa yang sudah ada?
+
+### u9 · MOTS [perlu diperiksa guru]
+
+> Atap kios berbentuk segitiga sama kaki. Sudut puncaknya 80°.
+
+**Soal:** Berapa besar tiap sudut di kakinya?
+
+Jawaban:
+
+- ✔ 50°
+- 100° *(100° adalah jumlah kedua sudut kaki.)*
+- 80° *(Yang sama besar adalah dua sudut kaki, bukan dengan puncak.)*
+
+Alasan:
+
+- ✔ Sisa 100° dibagi dua sudut yang sama besar.
+- Sudut kaki selalu sama dengan sudut puncak. *(Itu hanya terjadi pada segitiga sama sisi.)*
+
+**Petunjuk:** Berapa sisa sudut selain puncak?
+
+### u6 · HOTS [perlu diperiksa guru]
+
+> Kebun A berukuran 6 m × 2 m. Kebun B berukuran 4 m × 4 m.
+
+**Soal:** Pernyataan mana yang benar?
+
+Jawaban:
+
+- ✔ Kelilingnya sama, luas B lebih besar.
+- Kelilingnya sama, jadi luasnya sama. *(Hitung luas keduanya: 12 dan 16.)*
+- A lebih luas karena lebih panjang. *(Panjang satu sisi tidak menentukan luas.)*
+
+Alasan:
+
+- ✔ Keduanya berkeliling 16 m; luasnya 12 m² dan 16 m².
+- Bentuk persegi selalu punya keliling lebih besar. *(Di sini kelilingnya justru sama.)*
+
+**Petunjuk:** Hitung keliling dan luas masing-masing.
+
+### s2 · HOTS [perlu diperiksa guru]
+
+> Halaman pasar berbentuk persegi panjang 20 m × 15 m. Pagar dipasang di sekelilingnya, kecuali pintu selebar 4 m. Harga pagar Rp10.000 per meter.
+
+**Soal:** Berapa biaya pagar?
+
+Jawaban:
+
+- ✔ Rp660.000
+- Rp700.000 *(Pintu 4 m tidak dipagari.)*
+- Rp3.000.000 *(300 adalah luas, sedangkan pagar mengikuti keliling.)*
+
+Alasan:
+
+- ✔ Keliling 70 m dikurangi pintu 4 m.
+- Luas 300 m² dikali harga. *(Pagar berada di tepi, bukan menutupi seluruh halaman.)*
+
+**Petunjuk:** Pagar mengikuti tepi. Lalu apa yang tidak dipagari?
+
+### mt19 · MOTS [perlu diperiksa guru]
+
+> Persegi panjang 9 cm × 4 cm.
+
+**Soal:** Berapa luasnya?
+
+Jawaban:
+
+- ✔ 36 cm²
+- 26 cm *(26 adalah keliling.)*
+- 13 cm² *(13 adalah jumlah dua sisi.)*
+
+Alasan:
+
+- ✔ Luas adalah panjang kali lebar.
+- Luas adalah panjang tambah lebar. *(Penjumlahan dipakai pada keliling.)*
+
+**Petunjuk:** Hitung kotak satuan.
+
+### mt20 · MOTS [perlu diperiksa guru]
+
+> Persegi bersisi 7 m.
+
+**Soal:** Berapa kelilingnya?
+
+Jawaban:
+
+- ✔ 28 m
+- 49 m *(49 m² adalah luas.)*
+- 14 m *(Ada empat sisi, bukan dua.)*
+
+Alasan:
+
+- ✔ Empat sisi sama panjang, 4 × 7.
+- Keliling adalah sisi kali sisi. *(Itu rumus luas.)*
+
+**Petunjuk:** Berapa sisi persegi?
+
+### mt21 · MOTS [perlu diperiksa guru]
+
+> Segitiga alas 10 cm dan tinggi 6 cm.
+
+**Soal:** Berapa luasnya?
+
+Jawaban:
+
+- ✔ 30 cm²
+- 60 cm² *(Segitiga setengah dari persegi panjang.)*
+- 16 cm² *(Alas dan tinggi tidak dijumlahkan.)*
+
+Alasan:
+
+- ✔ Setengah dari alas kali tinggi.
+- Luas segitiga sama dengan persegi panjang. *(Segitiga hanya setengahnya.)*
+
+**Petunjuk:** Bandingkan dengan persegi panjang.
+
+### mt22 · MOTS [perlu diperiksa guru]
+
+> Kubus dengan rusuk 4 cm.
+
+**Soal:** Berapa volumenya?
+
+Jawaban:
+
+- ✔ 64 cm³
+- 16 cm³ *(16 hanya luas satu sisi.)*
+- 12 cm³ *(12 adalah jumlah tiga rusuk.)*
+
+Alasan:
+
+- ✔ Rusuk × rusuk × rusuk, yaitu 4 × 4 × 4.
+- Rusuk × 3, yaitu 4 × 3. *(Itu menjumlahkan tiga rusuk, hasilnya 12. Volume memakai perkalian panjang, lebar, dan tinggi.)*
+
+**Petunjuk:** Alas lalu tinggi.
+
+### mt23 · MOTS [perlu diperiksa guru]
+
+> Sudut siku-siku dibagi dua sama besar.
+
+**Soal:** Berapa besar tiap sudut?
+
+Jawaban:
+
+- ✔ 45°
+- 90° *(90° adalah sudut siku-sikunya.)*
+- 30° *(30° muncul jika dibagi tiga.)*
+
+Alasan:
+
+- ✔ 90° dibagi 2.
+- Setengah siku selalu 60°. *(Siku-siku hanya 90°.)*
+
+**Petunjuk:** Berapa besar sudut siku?
+
+### mt24 · MOTS [perlu diperiksa guru]
+
+> Persegi panjang kelilingnya 30 cm dan panjangnya 9 cm.
+
+**Soal:** Berapa lebarnya?
+
+Jawaban:
+
+- ✔ 6 cm
+- 21 cm *(Dikurangi dua kali panjang, lalu dibagi dua.)*
+- 12 cm *(12 adalah dua lebar.)*
+
+Alasan:
+
+- ✔ Panjang + lebar = 15, jadi lebar 6.
+- Lebar = keliling dikurangi panjang. *(Keliling memuat dua panjang dan dua lebar.)*
+
+**Petunjuk:** Berapa panjang + lebar?
+
+### mt25 · MOTS [perlu diperiksa guru]
+
+> Lingkaran kolam berjari-jari 7 m. Pakai π = 22/7.
+
+**Soal:** Berapa keliling kolam?
+
+Jawaban:
+
+- ✔ 44 m
+- 154 m *(154 adalah luas dalam m².)*
+- 22 m *(Itu hanya setengah keliling.)*
+
+Alasan:
+
+- ✔ Keliling 2 × π × r.
+- Keliling adalah π × r × r. *(Itu rumus luas.)*
+
+**Petunjuk:** Gunakan dua kali jari-jari.
+
+### mt26 · MOTS [perlu diperiksa guru]
+
+> Sebuah jajargenjang beralas 8 m, tinggi 5 m.
+
+**Soal:** Berapa luasnya?
+
+Jawaban:
+
+- ✔ 40 m²
+- 26 m *(26 adalah 2 × (8 + 5). Itu bukan luas.)*
+- 20 m² *(Tidak perlu dibagi dua.)*
+
+Alasan:
+
+- ✔ Alas dikali tinggi.
+- Luasnya setengah alas kali tinggi. *(Setengah dipakai pada segitiga.)*
+
+**Petunjuk:** Apa rumus jajargenjang?
+
+### mt27 · HOTS [perlu diperiksa guru]
+
+> Lantai 6 m × 5 m dipasang ubin 50 cm × 50 cm. Satu dus berisi 10 ubin.
+
+**Soal:** Berapa dus harus dibeli?
+
+Jawaban:
+
+- ✔ 12 dus
+- 3 dus *(30 adalah luas lantai, bukan jumlah ubin.)*
+- 120 dus *(120 adalah jumlah ubin.)*
+
+Alasan:
+
+- ✔ 120 ubin dibagi 10.
+- Luas 30 m² dibagi 10. *(Satu ubin bukan 1 m².)*
+
+**Petunjuk:** Hitung jumlah ubin dulu.
+
+### mt28 · HOTS [perlu diperiksa guru]
+
+> Halaman berbentuk persegi dengan sisi 12 m. Di tengahnya ada kolam persegi dengan sisi 4 m. Bagian lainnya ditanami rumput.
+
+**Soal:** Berapa luas yang ditanami rumput?
+
+Jawaban:
+
+- ✔ 128 m²
+- 144 m² *(Kolam belum dikurangi.)*
+- 32 m² *(32 bukan selisih luas.)*
+
+Alasan:
+
+- ✔ Luas halaman 144 dikurangi luas kolam 16.
+- Sisi 12 dikurangi 4 lalu dikuadratkan. *(Itu bukan luas daerah di sekeliling kolam.)*
+
+**Petunjuk:** Kurangi luas, bukan sisi.
+
+### mt29 · HOTS [perlu diperiksa guru]
+
+> Taman 20 m × 10 m dipagari dua putaran kawat.
+
+**Soal:** Berapa panjang kawat?
+
+Jawaban:
+
+- ✔ 120 m
+- 60 m *(60 baru satu putaran.)*
+- 400 m *(400 adalah dua kali luas.)*
+
+Alasan:
+
+- ✔ Keliling 60 m dikali 2.
+- Luas 200 m² dikali 2. *(Kawat mengikuti tepi, bukan mengisi.)*
+
+**Petunjuk:** Keliling dulu.
+
+### mt30 · HOTS [perlu diperiksa guru]
+
+> Bak 1 m × 1 m × 1 m diisi dengan ember 10 liter. Air sudah ada 250 liter.
+
+**Soal:** Berapa ember lagi sampai penuh?
+
+Jawaban:
+
+- ✔ 75 ember
+- 100 ember *(Air yang sudah ada belum dikurangi.)*
+- 25 ember *(25 adalah air yang sudah ada dalam ember.)*
+
+Alasan:
+
+- ✔ 750 liter dibagi 10 liter.
+- 1 m³ sama dengan 100 liter. *(1 m³ sama dengan 1.000 liter.)*
+
+**Petunjuk:** Ubah ke liter.
+
+### mt31 · HOTS [perlu diperiksa guru]
+
+> Persegi panjang panjangnya diperbesar dua kali, lebarnya tetap.
+
+**Soal:** Bagaimana luas dan kelilingnya?
+
+Jawaban:
+
+- ✔ Luas dua kali, keliling bertambah kurang dari dua kali
+- Keduanya dua kali *(Lebar tidak berubah, jadi keliling tidak dua kali.)*
+- Luas tetap, keliling dua kali *(Luas jelas berubah.)*
+
+Alasan:
+
+- ✔ Luas = p × l, sedangkan keliling masih memuat lebar lama.
+- Semua ukuran selalu berubah sama. *(Coba dengan angka 3 × 2.)*
+
+**Petunjuk:** Coba dengan angka kecil.
+
+### mt32 · HOTS [perlu diperiksa guru]
+
+> Atap berbentuk trapesium, sisi sejajar 6 m dan 10 m, tinggi 4 m. Satu kaleng cat untuk 8 m².
+
+**Soal:** Berapa kaleng cat dibutuhkan?
+
+Jawaban:
+
+- ✔ 4 kaleng
+- 8 kaleng *(Luasnya setengah jumlah sisi sejajar dikali tinggi.)*
+- 5 kaleng *(Hitung luas dengan kedua sisi sejajar.)*
+
+Alasan:
+
+- ✔ Luas 32 m² dibagi 8.
+- Luas 64 m² dibagi 8. *(Trapesium memakai setengahnya.)*
+
+**Petunjuk:** Hitung luas dulu.
+
+### mt33 · HOTS [perlu diperiksa guru]
+
+> Tiga sudut di satu garis lurus: 30°, x, dan 2x.
+
+**Soal:** Berapa nilai x?
+
+Jawaban:
+
+- ✔ 50°
+- 75° *(75° adalah 150 dibagi 2, bukan 3.)*
+- 30° *(Coba jumlahkan: 30 + 30 + 60 bukan 180.)*
+
+Alasan:
+
+- ✔ 3x = 150°, jadi x = 150 : 3.
+- Sudut garis lurus 360°. *(Garis lurus 180°.)*
+
+**Petunjuk:** Berapa jumlah sudut garis lurus?
+
+### mt34 · HOTS [perlu diperiksa guru]
+
+> Kotak kue berbentuk balok 30 × 20 × 5 cm. Dus besar 60 × 40 × 10 cm.
+
+**Soal:** Berapa kotak kue muat tepat dalam dus besar?
+
+Jawaban:
+
+- ✔ 8 kotak
+- 2 kotak *(Setiap sisi dus dua kali.)*
+- 4 kotak *(Dua sisi dikali, sisi ketiga terlupa.)*
+
+Alasan:
+
+- ✔ 2 × 2 × 2 kotak.
+- Dus dua kali ukuran jadi muat dua. *(Dua kali di tiap sisi.)*
+
+**Petunjuk:** Bandingkan tiap sisi.
+
+### mt35 · HOTS [perlu diperiksa guru]
+
+> Kertas 20 cm × 12 cm dipotong menjadi persegi sisi 4 cm.
+
+**Soal:** Berapa persegi diperoleh?
+
+Jawaban:
+
+- ✔ 15 persegi
+- 8 persegi *(8 bukan hasil bagi kedua sisi.)*
+- 60 persegi *(60 adalah luas dibagi 4, bukan 16.)*
+
+Alasan:
+
+- ✔ 5 di panjang dan 3 di lebar.
+- Luas kertas dibagi 4. *(Luas persegi adalah 16.)*
+
+**Petunjuk:** Berapa muat tiap sisi?
+
+### mt72 · MOTS [perlu diperiksa guru]
+
+> Balok kardus 10 cm × 5 cm × 2 cm.
+
+**Soal:** Berapa volumenya?
+
+Jawaban:
+
+- ✔ 100 cm³
+- 17 cm³ *(17 adalah jumlah ketiga ukuran.)*
+- 50 cm³ *(50 baru luas alas dalam cm².)*
+
+Alasan:
+
+- ✔ Panjang × lebar × tinggi.
+- Panjang + lebar + tinggi. *(Volume memakai perkalian.)*
+
+**Petunjuk:** Alas lalu tinggi.
+
+## Pasar: Langkah Kilat (jarak, waktu, kecepatan)
+
+### k7 · HOTS [perlu diperiksa guru]
+
+> Pak Wira berangkat pukul 06.00 ke pasar sejauh 18 km dengan laju 12 km/jam. Di jalan ia berhenti 15 menit.
+
+**Soal:** Pukul berapa ia tiba?
+
+Jawaban:
+
+- ✔ 07.45
+- 07.30 *(Waktu berhenti belum dihitung.)*
+- 07.15 *(18 km lebih jauh daripada jarak satu jam.)*
+
+Alasan:
+
+- ✔ Perjalanan 1 jam 30 menit, ditambah berhenti 15 menit.
+- 18 − 12 = 6, jadi perjalanannya 1 jam lebih 6 menit. *(Sisa 6 km perlu setengah jam, bukan 6 menit.)*
+
+**Petunjuk:** Cari lama perjalanannya dulu, tanpa waktu berhenti.
+
+### k8 · HOTS [perlu diperiksa guru]
+
+> Gerobak berjalan 4 km/jam. Satu jam kemudian, sepeda menyusul dari tempat yang sama dengan 6 km/jam.
+
+**Soal:** Berapa jam setelah sepeda berangkat, gerobak tersusul?
+
+Jawaban:
+
+- ✔ 2 jam
+- 1 jam *(Setelah 1 jam, sepeda di 6 km sedangkan gerobak di 8 km.)*
+- 4 jam *(4 adalah jarak awal dalam km, bukan waktunya.)*
+
+Alasan:
+
+- ✔ Gerobak unggul 4 km, dan tiap jam jaraknya berkurang 2 km.
+- Sepeda lebih cepat, jadi pasti menyusul dalam 1 jam. *(Lebih cepat belum tentu cukup dalam 1 jam.)*
+
+**Petunjuk:** Saat sepeda berangkat, sejauh apa gerobak sudah berjalan?
+
+### k3 · MOTS [perlu diperiksa guru]
+
+> Jarak ke pasar 10 km. Tika mengendarai sepeda 20 km/jam dan berangkat pukul 07.00.
+
+**Soal:** Pukul berapa Tika tiba?
+
+Jawaban:
+
+- ✔ 07.30
+- 09.00 *(2 adalah hasil 20 : 10. Waktu adalah jarak dibagi kecepatan.)*
+- 07.50 *(0,5 jam adalah 30 menit, bukan 50 menit.)*
+
+Alasan:
+
+- ✔ 10 : 20 = 0,5 jam, yaitu 30 menit.
+- Kecepatan 20 berarti butuh 20 menit. *(20 km/jam menyatakan jarak per jam, bukan lama perjalanan.)*
+
+**Petunjuk:** Apakah 10 km lebih atau kurang dari jarak satu jam?
+
+### k4 · MOTS [perlu diperiksa guru]
+
+> Ani berjalan 100 meter per menit. Budi berjalan 5 km per jam.
+
+**Soal:** Siapa yang lebih cepat?
+
+Jawaban:
+
+- ✔ Ani
+- Budi *(100 m per menit sama dengan 6 km per jam.)*
+- Sama cepat *(Samakan satuannya dulu.)*
+
+Alasan:
+
+- ✔ Dalam satu jam Ani menempuh 6 km.
+- 100 lebih besar dari 5. *(Satuannya berbeda, jadi angkanya belum bisa dibandingkan.)*
+
+**Petunjuk:** Berapa meter yang ditempuh Ani dalam 60 menit?
+
+### k5 · MOTS [perlu diperiksa guru]
+
+> Dua anak berjarak 12 km. Mereka berangkat bersamaan dan saling mendekat, masing-masing 3 km/jam.
+
+**Soal:** Setelah berapa jam mereka bertemu?
+
+Jawaban:
+
+- ✔ 2 jam
+- 4 jam *(4 jam itu jika hanya satu anak yang berjalan.)*
+- 6 jam *(Jumlahkan kecepatan keduanya, bukan dikurangkan dari jarak.)*
+
+Alasan:
+
+- ✔ Tiap jam jarak mereka berkurang 6 km.
+- Ada dua anak, jadi waktunya 2 jam. *(Jumlah anak bukan ukuran waktu.)*
+
+**Petunjuk:** Setelah 1 jam, berapa jarak yang tersisa?
+
+### k9 · HOTS [perlu diperiksa guru]
+
+> Truk menempuh 30 km dalam 45 menit. Pasar berjarak 60 km dan truk punya waktu 1 jam 20 menit.
+
+**Soal:** Apakah truk tiba tepat waktu dengan laju yang sama?
+
+Jawaban:
+
+- ✔ Tidak, truk butuh 1 jam 30 menit.
+- Ya, truk butuh 1 jam 15 menit. *(Tambahan 30 km tidak sama dengan tambahan 30 menit.)*
+- Ya, truk butuh 1 jam. *(30 km ditempuh 45 menit, bukan 30 menit.)*
+
+Alasan:
+
+- ✔ Jaraknya dua kali 30 km, jadi waktunya 2 × 45 menit.
+- Angka 60 km sama dengan 60 menit. *(Kilometer dan menit adalah hal yang berbeda.)*
+
+**Petunjuk:** Ada berapa bagian 30 km dalam 60 km?
+
+### s3 · HOTS [perlu diperiksa guru]
+
+> Gerobak beras harus menempuh 15 km. Selama 1 jam pertama lajunya 5 km/jam. Sisanya ditempuh dengan 10 km/jam.
+
+**Soal:** Berapa lama seluruh perjalanan?
+
+Jawaban:
+
+- ✔ 2 jam
+- 1,5 jam *(Seluruh jarak tidak ditempuh dengan 10 km/jam.)*
+- 3 jam *(Setelah 1 jam, lajunya berubah.)*
+
+Alasan:
+
+- ✔ 1 jam untuk 5 km, lalu 10 km selama 1 jam.
+- Seluruh 15 km dibagi laju tercepat, 10 km/jam. *(Itu menghasilkan 1,5 jam. Pada jam pertama lajunya hanya 5 km/jam.)*
+
+**Petunjuk:** Hitung tiap bagian perjalanan sendiri.
+
+### mt36 · MOTS [perlu diperiksa guru]
+
+> Mobil melaju 60 km/jam selama 2 jam.
+
+**Soal:** Berapa jarak ditempuh?
+
+Jawaban:
+
+- ✔ 120 km
+- 30 km *(30 adalah 60 dibagi 2.)*
+- 62 km *(Dijumlah tidak benar.)*
+
+Alasan:
+
+- ✔ Jarak = kecepatan × waktu.
+- Jarak = kecepatan : waktu. *(Dalam 2 jam jaraknya harus lebih jauh daripada 1 jam, jadi bukan dibagi.)*
+
+**Petunjuk:** Tiap jam 60 km.
+
+### mt37 · MOTS [perlu diperiksa guru]
+
+> Sepeda menempuh 24 km dalam 2 jam.
+
+**Soal:** Berapa kecepatannya?
+
+Jawaban:
+
+- ✔ 12 km/jam
+- 48 km/jam *(48 adalah dikali, bukan dibagi.)*
+- 22 km/jam *(Dikurangi tidak memberi kecepatan.)*
+
+Alasan:
+
+- ✔ Jarak dibagi waktu.
+- Jarak ditambah waktu. *(Satuannya km per jam.)*
+
+**Petunjuk:** Berapa km tiap jam?
+
+### mt38 · MOTS [perlu diperiksa guru]
+
+> Jarak 150 km ditempuh dengan 50 km/jam.
+
+**Soal:** Berapa lama perjalanan?
+
+Jawaban:
+
+- ✔ 3 jam
+- 200 jam *(Jarak tidak dijumlahkan.)*
+- 100 jam *(Dikurangi tidak memberi waktu.)*
+
+Alasan:
+
+- ✔ 150 : 50 = 3.
+- 150 × 50. *(Waktu adalah jarak dibagi kecepatan.)*
+
+**Petunjuk:** Berapa kali 50 dalam 150?
+
+### mt39 · MOTS [perlu diperiksa guru]
+
+> Satu jam setengah ditulis dalam menit.
+
+**Soal:** Berapa menit?
+
+Jawaban:
+
+- ✔ 90 menit
+- 150 menit *(1,5 jam bukan 150 menit.)*
+- 30 menit *(30 menit baru setengah jam.)*
+
+Alasan:
+
+- ✔ 60 + 30 menit.
+- Satu jam 100 menit. *(Satu jam 60 menit.)*
+
+**Petunjuk:** Berapa menit satu jam?
+
+### mt40 · MOTS [perlu diperiksa guru]
+
+> Kecepatan 36 km/jam.
+
+**Soal:** Sama dengan berapa meter per detik?
+
+Jawaban:
+
+- ✔ 10 m/detik
+- 36 m/detik *(Satuan harus diubah.)*
+- 100 m/detik *(36.000 m dibagi 3.600 detik, bukan 360.)*
+
+Alasan:
+
+- ✔ 36.000 m : 3.600 detik.
+- 36 km sama dengan 36 m. *(Ubah km ke meter.)*
+
+**Petunjuk:** Satu jam 3.600 detik.
+
+### mt41 · MOTS [perlu diperiksa guru]
+
+> Kereta berangkat 08.15 dan tiba 10.45.
+
+**Soal:** Berapa lama perjalanan?
+
+Jawaban:
+
+- ✔ 2 jam 30 menit
+- 2 jam 15 menit *(Periksa menitnya: 45 − 15.)*
+- 3 jam *(08.15 ke 11.15 baru tiga jam.)*
+
+Alasan:
+
+- ✔ Selisih 2 jam dan 30 menit.
+- Jam dikurangi saja. *(Menit ikut dihitung.)*
+
+**Petunjuk:** Hitung dari 08.15 ke 10.15 dulu.
+
+### mt42 · MOTS [perlu diperiksa guru]
+
+> Seorang anak berlari 200 m dalam 40 detik.
+
+**Soal:** Berapa meter per detik?
+
+Jawaban:
+
+- ✔ 5 m/detik
+- 8 m/detik *(Periksa: 8 × 40 = 320, bukan 200.)*
+- 240 m/detik *(Tidak dijumlahkan.)*
+
+Alasan:
+
+- ✔ 200 dibagi 40.
+- 200 dikurangi 40. *(Yang dicari jarak tiap detik.)*
+
+**Petunjuk:** Bagi jarak dengan waktu.
+
+### mt43 · MOTS [perlu diperiksa guru]
+
+> Pesawat terbang 900 km dalam 1,5 jam.
+
+**Soal:** Berapa kecepatannya?
+
+Jawaban:
+
+- ✔ 600 km/jam
+- 900 km/jam *(900 ditempuh lebih dari 1 jam.)*
+- 1.350 km/jam *(Dikali, seharusnya dibagi.)*
+
+Alasan:
+
+- ✔ 900 : 1,5 = 600.
+- 900 × 1,5. *(Kecepatan jarak per jam.)*
+
+**Petunjuk:** Bagi dengan waktu.
+
+### mt44 · HOTS [perlu diperiksa guru]
+
+> Mobil A 60 km/jam dan mobil B 40 km/jam berangkat bersamaan dari kota yang sama ke arah berlawanan.
+
+**Soal:** Setelah 2 jam, berapa jarak keduanya?
+
+Jawaban:
+
+- ✔ 200 km
+- 40 km *(40 km adalah jika searah.)*
+- 100 km *(100 km baru jarak setelah 1 jam.)*
+
+Alasan:
+
+- ✔ Jarak bertambah 100 km tiap jam.
+- Ambil selisih kecepatan lalu dikali 2. *(Berlawanan arah berarti dijumlahkan.)*
+
+**Petunjuk:** Gambar dua arah.
+
+### mt45 · HOTS [perlu diperiksa guru]
+
+> Andi berjalan 4 km/jam, dua jam kemudian kakaknya menyusul dengan motor 20 km/jam dari tempat yang sama.
+
+**Soal:** Berapa jam kakak menyusul sejak ia berangkat?
+
+Jawaban:
+
+- ✔ 0,5 jam
+- 2 jam *(Dalam 2 jam motor menempuh 40 km, jauh melampaui.)*
+- 0,4 jam *(Pakai selisih kecepatan, bukan 20 saja.)*
+
+Alasan:
+
+- ✔ Jarak awal 8 km, tiap jam mendekat 16 km.
+- Jarak awal 8 km dibagi 20 km/jam. *(Andi terus berjalan saat dikejar.)*
+
+**Petunjuk:** Pakai selisih kecepatan.
+
+### mt46 · HOTS [perlu diperiksa guru]
+
+> Perjalanan 180 km: setengah jarak ditempuh 45 km/jam dan setengahnya 90 km/jam.
+
+**Soal:** Berapa waktu seluruhnya?
+
+Jawaban:
+
+- ✔ 3 jam
+- 2,7 jam *(Rata-rata kecepatan 67,5 tidak berlaku.)*
+- 4 jam *(Hitung tiap separuh 90 km.)*
+
+Alasan:
+
+- ✔ 2 jam tambah 1 jam.
+- Rata-rata dua kecepatan lalu bagi 180. *(Waktu di kecepatan rendah lebih lama.)*
+
+**Petunjuk:** Bagi jarak per bagian.
+
+### mt47 · HOTS [perlu diperiksa guru]
+
+> Truk berangkat pukul 07.00, melaju 40 km/jam sejauh 100 km, lalu istirahat 45 menit.
+
+**Soal:** Pukul berapa selesai istirahat?
+
+Jawaban:
+
+- ✔ 10.15
+- 09.30 *(Itu baru waktu tiba sebelum istirahat.)*
+- 10.45 *(Perjalanan 2,5 jam, bukan 3 jam.)*
+
+Alasan:
+
+- ✔ 07.00 + 2 jam 30 menit + 45 menit.
+- 07.00 + 100 : 40 jam tanpa istirahat. *(Istirahat dihitung.)*
+
+**Petunjuk:** Hitung waktu tempuh dulu.
+
+### mt48 · HOTS [perlu diperiksa guru]
+
+> Dua kota berjarak 240 km. Bus A 50 km/jam dan bus B 70 km/jam berangkat bersamaan dan saling mendekat.
+
+**Soal:** Setelah berapa jam bertemu?
+
+Jawaban:
+
+- ✔ 2 jam
+- 4,8 jam *(Itu jika hanya A yang berjalan.)*
+- 12 jam *(Selisih tidak dipakai bila mendekat.)*
+
+Alasan:
+
+- ✔ 240 : (50 + 70).
+- 240 : (70 − 50). *(Saling mendekat berarti kecepatan dijumlahkan.)*
+
+**Petunjuk:** Jarak berkurang berapa tiap jam?
+
+### mt49 · HOTS [perlu diperiksa guru]
+
+> Keran A mengisi bak 10 liter per menit, keran B 15 liter per menit. Bak 200 liter masih kosong.
+
+**Soal:** Berapa menit penuh jika keduanya dibuka?
+
+Jawaban:
+
+- ✔ 8 menit
+- 20 menit *(Itu hanya keran A.)*
+- 13 menit *(Itu kira-kira keran B saja.)*
+
+Alasan:
+
+- ✔ 200 : (10 + 15).
+- 200 : (15 − 10). *(Keduanya mengisi, jadi dijumlah.)*
+
+**Petunjuk:** Berapa liter tiap menit?
+
+### mt50 · HOTS [perlu diperiksa guru]
+
+> Dani menempuh rumah ke sekolah 15 menit dengan 12 km/jam. Suatu hari ia ingin tiba dalam 10 menit.
+
+**Soal:** Berapa kecepatannya?
+
+Jawaban:
+
+- ✔ 18 km/jam
+- 8 km/jam *(Waktu lebih singkat, jadi harus lebih cepat.)*
+- 17 km/jam *(Selisih 5 menit tidak ditambahkan ke km/jam.)*
+
+Alasan:
+
+- ✔ Jarak 3 km dalam 10 menit.
+- Kecepatan naik sebesar 5 km/jam karena selisih 5 menit. *(Hubungan waktu dan kecepatan berbalik.)*
+
+**Petunjuk:** Cari jarak dulu.
+
+### mt51 · HOTS [perlu diperiksa guru]
+
+> Seekor siput naik 3 m di siang hari dan turun 1 m di malam hari pada tiang 7 m.
+
+**Soal:** Pada hari keberapa ia mencapai puncak?
+
+Jawaban:
+
+- ✔ Hari ke-3
+- Hari ke-4 *(Di hari ketiga ia sampai 7 m sebelum turun.)*
+- Hari ke-2 *(Dua hari hanya 5 m.)*
+
+Alasan:
+
+- ✔ Setelah 2 malam posisinya 4 m, lalu naik 3 m.
+- 7 dibagi 2 lalu dibulatkan ke atas. *(Setelah sampai puncak ia tidak turun lagi.)*
+
+**Petunjuk:** Hitung tiap hari.
+
+### mt52 · HOTS [perlu diperiksa guru]
+
+> Arloji Rina 5 menit cepat. Perjalanan ke stasiun 25 menit. Kereta berangkat 09.00 waktu benar.
+
+**Soal:** Pukul berapa Rina harus berangkat menurut arlojinya agar tepat?
+
+Jawaban:
+
+- ✔ 08.40
+- 08.35 *(08.35 itu waktu benar.)*
+- 08.30 *(Arloji cepat menunjukkan waktu lebih besar, jadi 5 menit ditambahkan, bukan dikurangkan.)*
+
+Alasan:
+
+- ✔ Waktu benar 08.35, arlojinya menunjukkan 5 menit lebih.
+- 08.35 dikurangi 5 menit. *(Arloji cepat menunjukkan waktu lebih besar.)*
+
+**Petunjuk:** Cari waktu benar dulu.
+
+### mt53 · HOTS [perlu diperiksa guru]
+
+> Mobil butuh 4 jam dengan 60 km/jam. Pada hari macet waktunya 6 jam.
+
+**Soal:** Berapa kecepatan rata-rata hari macet?
+
+Jawaban:
+
+- ✔ 40 km/jam
+- 90 km/jam *(Waktu lebih lama berarti lebih lambat.)*
+- 50 km/jam *(Kurangi 10 km tidak cocok dengan hitungan jarak.)*
+
+Alasan:
+
+- ✔ Jarak 240 km dibagi 6 jam.
+- Tambah 2 jam berarti tambah 30 km/jam. *(Jarak tetap 240 km.)*
+
+**Petunjuk:** Cari jaraknya.
+
+## Pasar: Baca Pola (data, pola, peluang, bilangan)
+
+### v7 · HOTS [perlu diperiksa guru]
+
+> Apel terjual 12, 18, dan 15 buah pada tiga hari. Angka hari keempat terhapus. Rata-rata empat hari itu 16.
+
+**Soal:** Berapa apel terjual pada hari keempat?
+
+Jawaban:
+
+- ✔ 19
+- 15 *(15 adalah rata-rata tiga hari pertama.)*
+- 16 *(Hari keempat tidak harus sama dengan rata-rata.)*
+
+Alasan:
+
+- ✔ Total harus 64, sedangkan tiga hari baru 45.
+- Angka yang hilang selalu sama dengan rata-rata. *(Itu hanya benar jika rata-rata hari lain juga 16.)*
+
+**Petunjuk:** Berapa jumlah empat hari jika rata-ratanya 16?
+
+### v8 · HOTS [perlu diperiksa guru]
+
+> Harga satu kue: minggu 1 Rp2.000, minggu 2 Rp2.500, minggu 3 Rp3.000. Kenaikannya tetap.
+
+**Soal:** Dengan Rp20.000, berapa kue bisa dibeli pada minggu ke-5?
+
+Jawaban:
+
+- ✔ 5 kue
+- 6 kue *(Rp3.000 adalah harga minggu ke-3, belum minggu ke-5.)*
+- 10 kue *(Itu memakai harga minggu pertama.)*
+
+Alasan:
+
+- ✔ Harga minggu ke-5 Rp4.000, dan 20.000 : 4.000 = 5.
+- Uangnya tetap, jadi jumlah kuenya juga tetap. *(Jika harga naik, uang yang sama mendapat lebih sedikit.)*
+
+**Petunjuk:** Lanjutkan pola harganya sampai minggu ke-5.
+
+### v9 · MOTS [perlu diperiksa guru]
+
+> Kantong berisi 3 kelereng merah dan 7 kelereng biru.
+
+**Soal:** Berapa kelereng merah harus ditambah agar peluang merah dan biru sama?
+
+Jawaban:
+
+- ✔ 4
+- 3 *(6 merah masih lebih sedikit daripada 7 biru.)*
+- 7 *(Dengan tambah 7, merah menjadi 10.)*
+
+Alasan:
+
+- ✔ Peluang sama jika merah juga berjumlah 7.
+- Merah cukup digandakan supaya seimbang. *(Yang penting jumlahnya sama dengan biru.)*
+
+**Petunjuk:** Kapan dua warna punya peluang yang sama?
+
+### v10 · MOTS [perlu diperiksa guru]
+
+> Pada diagram, satu kotak mewakili 5 pembeli. Kios A punya 8 kotak, kios B 5 kotak, dan kios C 7 kotak.
+
+**Soal:** Pernyataan mana yang benar?
+
+Jawaban:
+
+- ✔ A melayani 15 pembeli lebih banyak dari B.
+- A melayani 3 pembeli lebih banyak dari B. *(3 adalah selisih kotak, dan tiap kotak 5 pembeli.)*
+- Gabungan B dan C lebih sedikit daripada A. *(B dan C punya 12 kotak, sedangkan A hanya 8.)*
+
+Alasan:
+
+- ✔ A 40 pembeli dan B 25 pembeli.
+- Selisih kotak sama dengan selisih pembeli. *(Itu hanya jika satu kotak mewakili satu pembeli.)*
+
+**Petunjuk:** Ubah tiap kotak menjadi jumlah pembeli.
+
+### v5 · MOTS [perlu diperiksa guru]
+
+> Nomor kios berurutan menurut pola: 2, 5, 10, 17, ...
+
+**Soal:** Nomor berikutnya adalah?
+
+Jawaban:
+
+- ✔ 26
+- 24 *(Selisihnya bertambah: 3, 5, 7, lalu berapa?)*
+- 34 *(Angkanya tidak dikali dua.)*
+
+Alasan:
+
+- ✔ Selisihnya bilangan ganjil: 3, 5, 7, 9.
+- Selisihnya selalu 7. *(Periksa selisih dari awal, bukan hanya yang terakhir.)*
+
+**Petunjuk:** Tulis selisih antarangka.
+
+### v6 · MOTS [perlu diperiksa guru]
+
+> Sebuah bilangan dikali 3, lalu ditambah 4, hasilnya 19.
+
+**Soal:** Bilangan berapa itu?
+
+Jawaban:
+
+- ✔ 5
+- 23 *(Untuk membalik tambah 4, kurangi 4.)*
+- 7 *(Periksa: 7 × 3 + 4 = 25.)*
+
+Alasan:
+
+- ✔ Kurangi 4 dari 19, lalu bagi 3.
+- Bagi 19 dengan 3, lalu tambah 4. *(Urutan membaliknya dari langkah terakhir.)*
+
+**Petunjuk:** Balik langkahnya satu per satu.
+
+### mt54 · MOTS [perlu diperiksa guru]
+
+> Data nilai: 7, 8, 8, 9, 10, 8.
+
+**Soal:** Berapa modusnya?
+
+Jawaban:
+
+- ✔ 8
+- 9 *(9 hanya muncul sekali.)*
+- 10 *(10 adalah nilai tertinggi.)*
+
+Alasan:
+
+- ✔ 8 paling sering muncul.
+- Modus adalah nilai terbesar. *(Modus berarti paling sering.)*
+
+**Petunjuk:** Hitung kemunculan.
+
+### mt55 · MOTS [perlu diperiksa guru]
+
+> Data: 5, 9, 3, 7, 6.
+
+**Soal:** Berapa mediannya?
+
+Jawaban:
+
+- ✔ 6
+- 3 *(3 hanya data terkecil.)*
+- 7 *(Urutkan dulu, baru ambil tengah.)*
+
+Alasan:
+
+- ✔ Urutan 3,5,6,7,9 dan tengahnya 6.
+- Median angka di posisi ketiga tanpa diurutkan. *(Data harus diurutkan.)*
+
+**Petunjuk:** Urutkan dulu.
+
+### mt56 · MOTS [perlu diperiksa guru]
+
+> Suhu pagi −3°C, siang naik 10°C.
+
+**Soal:** Berapa suhu siang?
+
+Jawaban:
+
+- ✔ 7°C
+- 13°C *(Mulai dari −3, bukan 3.)*
+- −13°C *(Naik berarti ditambah.)*
+
+Alasan:
+
+- ✔ −3 + 10 = 7.
+- 3 + 10 = 13. *(Tanda negatif tidak boleh hilang.)*
+
+**Petunjuk:** Pakai garis bilangan.
+
+### mt57 · MOTS [perlu diperiksa guru]
+
+> Hasil dari 15 − 22.
+
+**Soal:** Berapa hasilnya?
+
+Jawaban:
+
+- ✔ −7
+- 7 *(Dikurangi lebih besar menghasilkan negatif.)*
+- −37 *(22 tidak ditambahkan.)*
+
+Alasan:
+
+- ✔ 15 lebih kecil dari 22.
+- Urutan pengurangan boleh dibalik. *(Pengurangan tidak komutatif.)*
+
+**Petunjuk:** Mana lebih besar?
+
+### mt58 · MOTS [perlu diperiksa guru]
+
+> Sebuah dadu bersisi enam dilempar sekali.
+
+**Soal:** Peluang muncul bilangan genap?
+
+Jawaban:
+
+- ✔ 1/2
+- 1/6 *(1/6 hanya satu sisi.)*
+- 2/6 *(Ada tiga sisi genap.)*
+
+Alasan:
+
+- ✔ 2, 4, 6 yaitu 3 dari 6.
+- Ada dua hasil, jadi 2/6. *(Yang genap tiga angka.)*
+
+**Petunjuk:** Daftar sisi genap.
+
+### mt59 · MOTS [perlu diperiksa guru]
+
+> Barisan bilangan 5, 10, 15, 20, ...
+
+**Soal:** Suku ke-10 adalah?
+
+Jawaban:
+
+- ✔ 50
+- 25 *(25 adalah suku ke-5.)*
+- 55 *(55 adalah suku ke-11.)*
+
+Alasan:
+
+- ✔ Suku ke-n = 5 × n.
+- Setiap suku tambah 10. *(Tambahnya 5.)*
+
+**Petunjuk:** Bandingkan suku dan nomornya.
+
+### mt60 · MOTS [perlu diperiksa guru]
+
+> Jika x + 7 = 20,
+
+**Soal:** Berapa x?
+
+Jawaban:
+
+- ✔ 13
+- 27 *(Tambah 7 dibalik menjadi kurang 7.)*
+- 140 *(Bukan dikali.)*
+
+Alasan:
+
+- ✔ 20 − 7.
+- 20 + 7. *(Kebalikan tambah adalah kurang.)*
+
+**Petunjuk:** Balik operasinya.
+
+### mt61 · MOTS [perlu diperiksa guru]
+
+> Diagram batang: Januari 30, Februari 45, Maret 40.
+
+**Soal:** Bulan mana penjualan tertinggi?
+
+Jawaban:
+
+- ✔ Februari
+- Januari *(30 paling rendah.)*
+- Maret *(40 di bawah 45.)*
+
+Alasan:
+
+- ✔ 45 paling besar.
+- Bulan terakhir selalu tertinggi. *(Lihat tinggi batang.)*
+
+**Petunjuk:** Bandingkan angka.
+
+### mt62 · MOTS [perlu diperiksa guru]
+
+> Persediaan toko: 0,5 kg, 0,45 kg, 0,6 kg gula.
+
+**Soal:** Mana paling berat?
+
+Jawaban:
+
+- ✔ 0,6 kg
+- 0,45 kg *(0,45 bukan lebih besar dari 0,6.)*
+- 0,5 kg *(0,5 masih di bawah 0,6.)*
+
+Alasan:
+
+- ✔ 0,60 lebih besar dari 0,50 dan 0,45.
+- Angka desimal lebih panjang lebih besar. *(Banyaknya angka tidak menentukan.)*
+
+**Petunjuk:** Samakan jumlah angka.
+
+### mt63 · HOTS [perlu diperiksa guru]
+
+> Rata-rata nilai 4 ulangan Dara 80. Ia ingin rata-rata 82 setelah ulangan ke-5.
+
+**Soal:** Berapa nilai ulangan ke-5?
+
+Jawaban:
+
+- ✔ 90
+- 82 *(82 tidak menaikkan rata-rata sebanyak itu.)*
+- 86 *(Jumlahnya harus 410.)*
+
+Alasan:
+
+- ✔ 5 × 82 − 4 × 80 = 90.
+- Selisih 2 ditambahkan ke 80. *(Rata-rata dihitung dari jumlah.)*
+
+**Petunjuk:** Cari total nilai.
+
+### mt64 · HOTS [perlu diperiksa guru]
+
+> Rata-rata berat 3 anak 30 kg. Satu anak baru masuk sehingga rata-rata 32 kg.
+
+**Soal:** Berapa berat anak baru?
+
+Jawaban:
+
+- ✔ 38 kg
+- 34 kg *(Total baru 128, bukan 124.)*
+- 32 kg *(Kalau 32, rata-rata naik tidak sampai 32.)*
+
+Alasan:
+
+- ✔ 4 × 32 − 3 × 30 = 38.
+- Anak baru sama dengan rata-rata baru. *(Anak baru harus menutupi selisih semua.)*
+
+**Petunjuk:** Cari total berat.
+
+### mt65 · HOTS [perlu diperiksa guru]
+
+> Barisan bilangan: 2, 6, 12, 20, ...
+
+**Soal:** Suku ke-6 adalah?
+
+Jawaban:
+
+- ✔ 42
+- 30 *(30 adalah suku ke-5.)*
+- 40 *(Selisihnya 4, 6, 8, 10, 12.)*
+
+Alasan:
+
+- ✔ 2, 6, 12, 20, 30, 42.
+- Selisih selalu 8. *(Selisih bertambah 2.)*
+
+**Petunjuk:** Tulis selisihnya.
+
+### mt66 · HOTS [perlu diperiksa guru]
+
+> Korek api membentuk persegi berjajar: 1 persegi 4 batang, 2 persegi 7, 3 persegi 10.
+
+**Soal:** Berapa batang untuk 10 persegi?
+
+Jawaban:
+
+- ✔ 31
+- 40 *(Persegi berbagi sisi.)*
+- 30 *(Tambah 3 per persegi, ditambah 1.)*
+
+Alasan:
+
+- ✔ 3 × 10 + 1.
+- 4 × 10 karena tiap persegi 4. *(Sisi bersama dihitung sekali.)*
+
+**Petunjuk:** Apa yang ditambahkan tiap persegi?
+
+### mt67 · HOTS [perlu diperiksa guru]
+
+> Kantong berisi 5 merah, 3 biru, 2 hijau. Satu merah diambil dan tidak dikembalikan.
+
+**Soal:** Peluang berikutnya merah?
+
+Jawaban:
+
+- ✔ 4/9
+- 5/10 *(Jumlah sudah berubah.)*
+- 4/10 *(Total juga berkurang satu.)*
+
+Alasan:
+
+- ✔ Tersisa 4 merah dari 9.
+- Peluang tidak berubah setelah diambil. *(Isi kantong berubah.)*
+
+**Petunjuk:** Hitung sisa kelereng.
+
+### mt68 · HOTS [perlu diperiksa guru]
+
+> Diagram lingkaran: sepak bola 90°, basket 120°, sisanya renang. Total 72 anak.
+
+**Soal:** Berapa anak memilih renang?
+
+Jawaban:
+
+- ✔ 30 anak
+- 150 anak *(150° adalah sudut renang, bukan jumlah anak.)*
+- 42 anak *(Hitung bagian dari 72.)*
+
+Alasan:
+
+- ✔ Sudut renang 150°, jadi 150/360 × 72.
+- 72 − 90 − 120. *(Sudut bukan jumlah anak.)*
+
+**Petunjuk:** Cari sudut renang dulu.
+
+### mt69 · HOTS [perlu diperiksa guru]
+
+> Dua bilangan jumlahnya 50 dan selisihnya 14.
+
+**Soal:** Bilangan yang lebih besar?
+
+Jawaban:
+
+- ✔ 32
+- 36 *(36 + 14 = 50, berarti selisih 22.)*
+- 18 *(18 adalah yang lebih kecil.)*
+
+Alasan:
+
+- ✔ (50 + 14) : 2.
+- 50 dibagi 2 tambah 14. *(Selisih dibagi dua.)*
+
+**Petunjuk:** Bagaimana jika dibuat sama besar?
+
+### mt70 · HOTS [perlu diperiksa guru]
+
+> Umur Ayah 4 kali umur Rudi. 6 tahun lagi jumlah umur mereka 62.
+
+**Soal:** Umur Rudi sekarang?
+
+Jawaban:
+
+- ✔ 10 tahun
+- 12 tahun *(Hitung: 5r + 12 = 62.)*
+- 8 tahun *(Periksa: 8 + 32 = 40, lalu ditambah 12 menjadi 52, bukan 62.)*
+
+Alasan:
+
+- ✔ 5 kali umur Rudi adalah 62 − 12.
+- 62 dibagi 5. *(Kedua orang bertambah 6 tahun.)*
+
+**Petunjuk:** Tulis umur 6 tahun lagi.
+
+### mt71 · MOTS [perlu diperiksa guru]
+
+> Rumus pola: suku ke-n = n × n + 1.
+
+**Soal:** Manakah yang bukan suku pola itu?
+
+Jawaban:
+
+- ✔ 30
+- 26 *(26 = 5 × 5 + 1.)*
+- 50 *(50 = 7 × 7 + 1.)*
+
+Alasan:
+
+- ✔ 29 bukan kuadrat, jadi 30 tidak muncul.
+- Bilangan genap selalu ada dalam pola. *(Periksa apakah angka minus 1 adalah kuadrat.)*
+
+**Petunjuk:** Kurangi 1, lalu cari akarnya.
+
+### mt73 · MOTS [perlu diperiksa guru]
+
+> Data tinggi (cm): 130, 142, 135, 150, 128.
+
+**Soal:** Berapa selisih tertinggi dan terendah?
+
+Jawaban:
+
+- ✔ 22 cm
+- 20 cm *(150 dikurangi 128, bukan 130.)*
+- 15 cm *(150 dikurangi 135 bukan jangkauan.)*
+
+Alasan:
+
+- ✔ 150 − 128.
+- Angka pertama dikurangi angka terakhir. *(Yang dicari nilai tertinggi dan terendah.)*
+
+**Petunjuk:** Cari yang terbesar dan terkecil.
+
+## Laboratorium: Jaring Kehidupan (makhluk hidup)
+
+### h1 · HOTS [perlu diperiksa guru]
+
+> Di sebuah sawah, rantai makanannya: padi, tikus, ular, elang. Petani memburu hampir semua ular.
+
+**Soal:** Apa yang paling mungkin terjadi lebih dulu?
+
+Jawaban:
+
+- ✔ Jumlah tikus bertambah dan padi berkurang.
+- Padi bertambah banyak karena tikus kehilangan pemangsa. *(Pemangsa tikus berkurang, jadi tikus lebih banyak memakan padi.)*
+- Tikus ikut berkurang. *(Ular memakan tikus. Tanpa ular, tikus lebih aman.)*
+
+Alasan:
+
+- ✔ Pemangsa tikus berkurang, sehingga tikus leluasa berkembang.
+- Semua hewan akan berkurang jika satu hewan berkurang. *(Pengaruhnya berbeda bagi mangsa dan pemangsa.)*
+
+**Petunjuk:** Siapa yang dimakan ular?
+
+### h2 · MOTS [perlu diperiksa guru]
+
+> Setelah berlari, Dara bernapas lebih cepat dan jantungnya berdetak lebih kencang.
+
+**Soal:** Mengapa hal itu terjadi?
+
+Jawaban:
+
+- ✔ Otot memerlukan lebih banyak oksigen.
+- Paru-paru mengecil saat berlari. *(Paru-paru tidak mengecil karena berlari.)*
+- Darah berhenti membawa oksigen. *(Jika darah berhenti membawa oksigen, Dara tidak bisa berlari.)*
+
+Alasan:
+
+- ✔ Otot bekerja lebih keras, dan darah mengantarkan oksigen lebih cepat.
+- Jantung berdetak kencang hanya karena Dara merasa senang. *(Rasa senang bisa berpengaruh, tetapi di sini penyebabnya gerak tubuh.)*
+
+**Petunjuk:** Apa yang dibutuhkan otot untuk bekerja?
+
+### h3 · MOTS [perlu diperiksa guru]
+
+> Kupu-kupu mengisap nektar bunga. Serbuk sari menempel di kakinya lalu terbawa ke bunga lain.
+
+**Soal:** Hubungan kupu-kupu dan bunga ini disebut apa?
+
+Jawaban:
+
+- ✔ Saling menguntungkan
+- Satu untung, satu rugi *(Bunga tidak dirugikan. Ia terbantu dalam penyerbukan.)*
+- Satu untung, satu tidak terpengaruh *(Bunga juga mendapat sesuatu dari kunjungan itu.)*
+
+Alasan:
+
+- ✔ Kupu-kupu mendapat makanan, bunga terbantu menyerbuk.
+- Keduanya hidup di kebun yang sama. *(Tinggal di tempat yang sama belum berarti saling menguntungkan.)*
+
+**Petunjuk:** Apa yang didapat masing-masing?
+
+### h4 · MOTS [perlu diperiksa guru]
+
+> Kaktus di daerah kering berdaun kecil seperti duri dan berbatang tebal.
+
+**Soal:** Apa guna daun seperti duri itu?
+
+Jawaban:
+
+- ✔ Mengurangi penguapan air
+- Menangkap lebih banyak sinar matahari *(Daun lebar lebih banyak menangkap sinar, bukan duri.)*
+- Menyimpan air paling banyak *(Air disimpan di batang yang tebal.)*
+
+Alasan:
+
+- ✔ Permukaan daun yang kecil membuat air yang menguap sedikit.
+- Semua tumbuhan berduri hidup di air. *(Kaktus justru hidup di tempat kering.)*
+
+**Petunjuk:** Apa yang terjadi pada air di permukaan yang luas?
+
+### h5 · MOTS [perlu diperiksa guru]
+
+> Nasi yang dikunyah lama di mulut lama-lama terasa manis.
+
+**Soal:** Apa yang terjadi?
+
+Jawaban:
+
+- ✔ Zat dalam air liur mulai mengurai zat tepung.
+- Gigi menambahkan gula ke nasi selama dikunyah lama. *(Gigi hanya menghaluskan makanan.)*
+- Nasi sudah dicerna seluruhnya di mulut. *(Pencernaan masih berlanjut di lambung dan usus.)*
+
+Alasan:
+
+- ✔ Zat tepung diurai menjadi gula yang rasanya manis.
+- Makanan selalu manis jika dikunyah. *(Tidak semua makanan mengandung zat tepung.)*
+
+**Petunjuk:** Nasi banyak mengandung apa?
+
+### h6 · HOTS [perlu diperiksa guru]
+
+> Dua pot tanaman sama jenis dan sama disiram. Pot A di dekat jendela, pot B di dalam lemari tertutup. Seminggu kemudian daun B menguning.
+
+**Soal:** Apa penyebab yang paling mungkin?
+
+Jawaban:
+
+- ✔ Pot B kekurangan cahaya.
+- Pot B kekurangan air. *(Keduanya disiram sama banyak.)*
+- Pot B terlalu banyak cahaya. *(Lemari tertutup membuatnya gelap.)*
+
+Alasan:
+
+- ✔ Yang berbeda hanya cahaya, padahal daun memerlukannya untuk membuat makanan.
+- Tanaman di lemari selalu mati karena sempit. *(Yang diuji di sini bukan luas tempatnya.)*
+
+**Petunjuk:** Apa satu-satunya perbedaan kedua pot?
+
+### t3 · HOTS [perlu diperiksa guru]
+
+> Biji kacang di kapas basah tumbuh, biji di kapas kering tidak. Keduanya di tempat yang sama.
+
+**Soal:** Kesimpulan mana yang didukung?
+
+Jawaban:
+
+- ✔ Biji kacang memerlukan air untuk berkecambah.
+- Biji kacang bisa berkecambah tanpa udara sama sekali. *(Udara tidak diuji karena keduanya mendapat udara.)*
+- Semua tumbuhan hanya memerlukan air. *(Percobaan hanya menguji kacang dan air saat berkecambah.)*
+
+Alasan:
+
+- ✔ Hanya air yang berbeda, dan hanya yang basah tumbuh.
+- Kapas basah lebih empuk. *(Yang dibandingkan adalah ada atau tidaknya air.)*
+
+**Petunjuk:** Apa satu-satunya perbedaan?
+
+### ip01 · MOTS [perlu diperiksa guru]
+
+> Ikan mas hidup di kolam.
+
+**Soal:** Alat apa yang dipakai ikan untuk bernapas?
+
+Jawaban:
+
+- ✔ Insang
+- Paru-paru *(Paru-paru dipakai hewan seperti kucing dan paus.)*
+- Kulit saja *(Ikan tidak hanya mengandalkan kulit.)*
+
+Alasan:
+
+- ✔ Insang mengambil oksigen yang terlarut di air.
+- Ikan tidak memerlukan oksigen. *(Ikan juga memerlukan oksigen untuk menghasilkan tenaga.)*
+
+**Petunjuk:** Dari mana ikan mendapat oksigen?
+
+### ip02 · MOTS [perlu diperiksa guru]
+
+> Rina menekuk sikunya untuk mengangkat tas.
+
+**Soal:** Apa yang menggerakkan tulang lengannya?
+
+Jawaban:
+
+- ✔ Otot yang berkontraksi
+- Sendi yang mendorong sendiri *(Sendi hanya menjadi tempat gerak.)*
+- Kulit yang menegang *(Kulit tidak menggerakkan tulang.)*
+
+Alasan:
+
+- ✔ Otot menarik tulang saat memendek.
+- Tulang bisa bergerak tanpa bantuan. *(Tulang adalah alat gerak pasif.)*
+
+**Petunjuk:** Mana alat gerak aktif?
+
+### ip03 · MOTS [perlu diperiksa guru]
+
+> Katak bertelur di air, lalu telurnya menetas menjadi berudu.
+
+**Soal:** Apa tahap setelah berudu sebelum menjadi katak dewasa?
+
+Jawaban:
+
+- ✔ Katak muda berekor
+- Kepompong *(Kepompong ada pada serangga seperti kupu-kupu.)*
+- Telur lagi *(Berudu tidak kembali menjadi telur.)*
+
+Alasan:
+
+- ✔ Kaki tumbuh lebih dulu sementara ekor belum hilang.
+- Semua hewan melewati tahap kepompong. *(Katak tidak membentuk kepompong.)*
+
+**Petunjuk:** Bagian apa yang tumbuh pada berudu?
+
+### ip04 · MOTS [perlu diperiksa guru]
+
+> Belalang daun memiliki tubuh yang bentuk dan warnanya mirip daun tempat ia hinggap.
+
+**Soal:** Apa gunanya?
+
+Jawaban:
+
+- ✔ Menyamarkan diri
+- Bernapas lebih cepat *(Bentuk dan warna tubuh tidak membantu bernapas.)*
+- Mencerna makanan *(Pencernaan terjadi di dalam tubuh.)*
+
+Alasan:
+
+- ✔ Pemangsa sulit membedakannya dari daun.
+- Belalang itu ingin terlihat jelas. *(Justru tubuh yang mirip daun membuatnya sulit terlihat.)*
+
+**Petunjuk:** Apa yang terjadi jika tubuhnya tampak sama dengan daun?
+
+### ip05 · MOTS [perlu diperiksa guru]
+
+> Dalam rantai makanan: rumput, belalang, katak, ular.
+
+**Soal:** Makhluk mana yang menjadi produsen?
+
+Jawaban:
+
+- ✔ Rumput
+- Belalang *(Belalang memakan rumput, jadi ia konsumen.)*
+- Ular *(Ular berada di ujung sebagai konsumen.)*
+
+Alasan:
+
+- ✔ Rumput membuat makanannya sendiri.
+- Rumput berada di urutan pertama karena paling kecil. *(Urutan ditentukan oleh siapa makan siapa, bukan ukuran.)*
+
+**Petunjuk:** Siapa yang tidak memakan makhluk lain?
+
+### ip06 · MOTS [perlu diperiksa guru]
+
+> Darah mengalir dari jantung ke seluruh tubuh.
+
+**Soal:** Apa yang dibawa darah ke otot?
+
+Jawaban:
+
+- ✔ Oksigen dan zat makanan
+- Hanya karbon dioksida *(Karbon dioksida justru dibawa darah dari otot ke paru-paru.)*
+- Tulang *(Tulang tidak mengalir dalam darah.)*
+
+Alasan:
+
+- ✔ Otot memerlukan keduanya untuk menghasilkan tenaga.
+- Darah hanya berfungsi memberi warna. *(Darah mengangkut banyak zat penting.)*
+
+**Petunjuk:** Apa yang dibutuhkan sel untuk bertenaga?
+
+### ip07 · MOTS [perlu diperiksa guru]
+
+> Anggrek menempel di batang pohon tanpa mengambil makanan dari pohon itu.
+
+**Soal:** Bagaimana hubungan keduanya?
+
+Jawaban:
+
+- ✔ Anggrek untung, pohon tidak terpengaruh
+- Anggrek untung, tetapi pohonnya selalu dirugikan *(Pohon tidak diambil makanannya.)*
+- Keduanya rugi *(Tidak ada kerugian yang disebutkan.)*
+
+Alasan:
+
+- ✔ Anggrek hanya menumpang untuk mendapat cahaya.
+- Semua tumbuhan yang menempel pasti parasit. *(Parasit mengambil makanan dari inangnya.)*
+
+**Petunjuk:** Apakah pohon kehilangan sesuatu?
+
+### ip08 · MOTS [perlu diperiksa guru]
+
+> Lambung mengaduk makanan dengan getah lambung.
+
+**Soal:** Apa yang terjadi pada makanan di lambung?
+
+Jawaban:
+
+- ✔ Dihaluskan dan dicerna sebagian
+- Diserap seluruhnya *(Penyerapan terutama di usus halus.)*
+- Dikeluarkan dari tubuh *(Sisa makanan dikeluarkan jauh setelah lambung.)*
+
+Alasan:
+
+- ✔ Lambung mencerna sebelum makanan masuk usus.
+- Lambung hanya tempat menyimpan. *(Lambung juga mengaduk dan mencerna.)*
+
+**Petunjuk:** Ke mana makanan setelah lambung?
+
+### ip09 · HOTS [perlu diperiksa guru]
+
+> Kolam sekolah dipenuhi eceng gondok sampai permukaannya tertutup. Beberapa hari kemudian banyak ikan mati.
+
+**Soal:** Urutan sebab yang paling masuk akal adalah?
+
+Jawaban:
+
+- ✔ Cahaya terhalang, tumbuhan air di bawah tidak membuat oksigen, ikan kekurangan oksigen.
+- Eceng gondok memakan ikan kecil, sehingga ikan besar ikut mati karena tidak punya makanan. *(Eceng gondok tidak memakan hewan.)*
+- Air menjadi terlalu terang sehingga ikan kepanasan. *(Permukaan yang tertutup membuat air makin gelap.)*
+
+Alasan:
+
+- ✔ Fotosintesis di dalam air memerlukan cahaya.
+- Ikan selalu mati jika ada tumbuhan. *(Tumbuhan air yang cukup justru membantu ikan.)*
+
+**Petunjuk:** Apa yang terjadi pada cahaya di bawah permukaan?
+
+### ip10 · HOTS [perlu diperiksa guru]
+
+> Di sebuah kebun ada tanaman, ulat, burung pemakan ulat, dan elang. Petani menyemprot racun yang membunuh hampir semua ulat.
+
+**Soal:** Apa akibat yang paling mungkin bagi elang setelah beberapa waktu?
+
+Jawaban:
+
+- ✔ Jumlahnya berkurang.
+- Jumlahnya bertambah. *(Makanan burung berkurang, sehingga mangsa elang juga berkurang.)*
+- Tidak mungkin terpengaruh. *(Elang terhubung lewat burung yang memakan ulat.)*
+
+Alasan:
+
+- ✔ Ulat berkurang, burung berkurang, lalu mangsa elang berkurang.
+- Racun hanya ditujukan ke ulat, jadi hewan lain aman. *(Pengaruh bisa merambat lewat rantai makanan.)*
+
+**Petunjuk:** Ikuti rantainya satu per satu.
+
+### ip11 · HOTS [perlu diperiksa guru]
+
+> Dua kelompok tikus diberi makan berbeda. Kelompok A makan cukup protein, kelompok B kurang protein. Semua hal lain sama. Setelah sebulan, berat A lebih besar.
+
+**Soal:** Kesimpulan mana yang paling didukung?
+
+Jawaban:
+
+- ✔ Protein cukup membantu pertumbuhan tikus dalam percobaan ini.
+- Protein adalah satu-satunya zat yang dibutuhkan tikus untuk tumbuh. *(Percobaan tidak menguji zat lain.)*
+- Semua hewan akan tumbuh sama cepat jika diberi protein. *(Hanya tikus yang diuji.)*
+
+Alasan:
+
+- ✔ Hanya protein yang dibedakan, jadi selisih berat terkait dengannya.
+- Kelompok A tikusnya pasti lebih pintar. *(Kepintaran tidak diuji dan tidak terkait berat.)*
+
+**Petunjuk:** Apa satu-satunya perbedaan?
+
+### ip12 · HOTS [perlu diperiksa guru]
+
+> Saat memakai masker kain yang sangat tebal sambil berlari, Bimo cepat lelah.
+
+**Soal:** Penjelasan mana yang paling masuk akal?
+
+Jawaban:
+
+- ✔ Udara lebih sulit masuk, sementara otot butuh lebih banyak oksigen.
+- Kain masker menekan dada sehingga jantung berhenti memompa darah ke otot. *(Jantung tidak berhenti karena masker.)*
+- Berlari membuat paru-paru berhenti bekerja. *(Saat berlari paru-paru justru bekerja lebih keras.)*
+
+Alasan:
+
+- ✔ Kebutuhan naik, tetapi pasokan udara terhambat.
+- Kain tebal menambah oksigen. *(Kain tidak menghasilkan oksigen.)*
+
+**Petunjuk:** Bandingkan kebutuhan dan pasokan.
+
+### ip13 · HOTS [perlu diperiksa guru]
+
+> Pak Tani menanam kacang di lahan bekas padi. Akar kacang punya bintil berisi bakteri yang mengikat nitrogen. Musim berikutnya padi tumbuh lebih subur.
+
+**Soal:** Mengapa?
+
+Jawaban:
+
+- ✔ Tanah mendapat tambahan nitrogen yang berguna bagi padi.
+- Bakteri di akar kacang memakan semua hama yang menyerang padi. *(Soal tidak menyebut bakteri memakan hama.)*
+- Akar kacang mengusir air dari tanah. *(Padi justru memerlukan air.)*
+
+Alasan:
+
+- ✔ Bakteri di akar kacang menambah persediaan nitrogen tanah.
+- Tanaman apa pun selalu membuat tanah subur. *(Tidak semua tanaman menambah nitrogen.)*
+
+**Petunjuk:** Apa yang diikat bakteri itu?
+
+### ip14 · HOTS [perlu diperiksa guru]
+
+> Rumah kaca tertutup rapat berisi tanaman. Pada malam hari kadar karbon dioksida naik, dan siang hari turun.
+
+**Soal:** Mengapa?
+
+Jawaban:
+
+- ✔ Siang tanaman menyerap karbon dioksida untuk fotosintesis, malam hanya bernapas.
+- Tanaman hanya hidup di siang hari, lalu di malam hari berhenti bernapas sama sekali. *(Tanaman tetap hidup dan bernapas di malam hari.)*
+- Gas itu keluar lewat kaca di siang hari. *(Rumah kaca tertutup rapat.)*
+
+Alasan:
+
+- ✔ Fotosintesis butuh cahaya, sedangkan pernapasan berlangsung terus.
+- Suhu malam menciptakan karbon dioksida. *(Suhu tidak membuat gas baru sendiri.)*
+
+**Petunjuk:** Apa yang hanya berlangsung saat ada cahaya?
+
+### ip15 · HOTS [perlu diperiksa guru]
+
+> Ayu makan banyak gorengan dan jarang makan sayur. Ia sering sembelit.
+
+**Soal:** Saran mana yang paling tepat beserta alasannya?
+
+Jawaban:
+
+- ✔ Tambah sayur dan minum cukup agar sisa makanan mudah bergerak di usus.
+- Kurangi minum agar usus kering dan sisa makanan lebih padat sehingga mudah keluar. *(Usus butuh air agar sisa makanan lunak.)*
+- Tambah gorengan agar usus licin. *(Lemak tambahan tidak menggantikan serat.)*
+
+Alasan:
+
+- ✔ Serat dan air membantu melancarkan buang air besar.
+- Sayur mengenyangkan sehingga usus berhenti bekerja. *(Sayur tidak menghentikan kerja usus.)*
+
+**Petunjuk:** Apa yang kurang dari makanan Ayu?
+
+### ip16 · HOTS [perlu diperiksa guru]
+
+> Populasi rusa di sebuah pulau tanpa pemangsa bertambah cepat, lalu rumput habis.
+
+**Soal:** Apa yang kemungkinan terjadi pada rusa selanjutnya?
+
+Jawaban:
+
+- ✔ Jumlahnya turun karena kekurangan makanan.
+- Terus bertambah tanpa batas. *(Makanan yang habis membatasi jumlah.)*
+- Rusa berubah menjadi pemakan daging. *(Perubahan jenis makanan tidak terjadi secepat itu.)*
+
+Alasan:
+
+- ✔ Lingkungan hanya mampu menampung sejumlah hewan.
+- Tanpa pemangsa, hewan tidak bisa mati. *(Hewan juga bisa mati karena lapar dan sakit.)*
+
+**Petunjuk:** Apa yang dibutuhkan rusa agar bertambah?
+
+### ip17 · HOTS [perlu diperiksa guru]
+
+> Ikan air tawar dipindahkan ke air laut dan segera lemas.
+
+**Soal:** Apa pelajaran yang paling tepat?
+
+Jawaban:
+
+- ✔ Tubuhnya teradaptasi untuk air tawar sehingga sulit menjaga cairan di air asin.
+- Semua ikan bisa hidup di air apa saja asalkan suhunya sama dengan tempat asal. *(Kejadian itu justru membantahnya.)*
+- Air laut tidak mengandung oksigen sama sekali. *(Banyak ikan hidup di laut.)*
+
+Alasan:
+
+- ✔ Adaptasi membuat makhluk hidup cocok dengan lingkungan tertentu.
+- Ikan itu hanya malu di tempat baru. *(Perasaan bukan penjelasan yang didukung.)*
+
+**Petunjuk:** Apa bedanya air tawar dan air laut?
+
+### ip18 · HOTS [perlu diperiksa guru]
+
+> Dua daun dari satu tanaman dibandingkan. Daun A dibungkus kertas hitam, daun B dibiarkan terbuka. Setelah beberapa hari, hanya daun B yang mengandung tepung.
+
+**Soal:** Apa yang dibuktikan?
+
+Jawaban:
+
+- ✔ Daun memerlukan cahaya untuk membentuk tepung.
+- Daun A tidak punya air. *(Keduanya dari tanaman yang sama.)*
+- Kertas hitam memberi racun pada daun. *(Tidak ada keterangan bahwa kertas beracun.)*
+
+Alasan:
+
+- ✔ Yang berbeda hanya terkena cahaya atau tidak.
+- Daun A lebih tua sehingga tidak bisa. *(Umur daun tidak disebut berbeda.)*
+
+**Petunjuk:** Apa yang dihalangi kertas hitam?
+
+## Laboratorium: Nyala Kalor (zat dan kalor)
+
+### z1 · MOTS [perlu diperiksa guru]
+
+> Ujung sendok logam dicelupkan ke air panas. Tak lama kemudian gagangnya ikut hangat.
+
+**Soal:** Perpindahan kalor apa yang terjadi di sendok?
+
+Jawaban:
+
+- ✔ Konduksi
+- Konveksi *(Konveksi membawa panas lewat aliran zat cair atau gas.)*
+- Radiasi *(Radiasi tidak memerlukan perantara. Di sini panas lewat logam.)*
+
+Alasan:
+
+- ✔ Panas merambat lewat logam tanpa logamnya ikut berpindah.
+- Gagang hangat karena air naik ke atas. *(Air tidak mengalir ke dalam gagang sendok.)*
+
+**Petunjuk:** Apakah bagian logam berpindah tempat?
+
+### z2 · MOTS [perlu diperiksa guru]
+
+> Air yang dipanaskan di panci bergerak naik turun.
+
+**Soal:** Mengapa air di dasar naik?
+
+Jawaban:
+
+- ✔ Air panas menjadi lebih ringan daripada air sekitarnya.
+- Api mendorong air di dasar panci langsung ke permukaan. *(Api tidak menyentuh air.)*
+- Air dingin lebih ringan daripada air panas. *(Justru air dingin turun menggantikan air panas.)*
+
+Alasan:
+
+- ✔ Air panas memuai sehingga massa jenisnya berkurang.
+- Semua benda panas selalu bergerak ke atas. *(Benda padat panas tidak naik sendiri.)*
+
+**Petunjuk:** Apa yang terjadi pada air saat memuai?
+
+### z3 · MOTS [perlu diperiksa guru]
+
+> Lilin menyala: lilin padat meleleh, dan sumbunya terbakar menghasilkan asap.
+
+**Soal:** Mana yang merupakan perubahan kimia?
+
+Jawaban:
+
+- ✔ Terbakarnya sumbu
+- Melelehnya lilin *(Lelehan lilin bisa membeku lagi menjadi lilin.)*
+- Membekunya lelehan lilin *(Membeku hanya mengubah wujud.)*
+
+Alasan:
+
+- ✔ Terbentuk zat baru yang sulit dikembalikan.
+- Ada api, jadi semua yang berubah adalah kimia. *(Lilin yang meleleh dekat api tetap zat yang sama.)*
+
+**Petunjuk:** Perubahan mana yang menghasilkan zat baru?
+
+### z4 · HOTS [perlu diperiksa guru]
+
+> Sita mendapat campuran pasir, garam, dan air.
+
+**Soal:** Urutan mana yang tepat untuk mendapatkan garamnya kembali?
+
+Jawaban:
+
+- ✔ Saring pasirnya, lalu uapkan airnya.
+- Uapkan airnya, lalu saring garamnya. *(Setelah air habis, pasir dan garam tercampur dan tidak bisa disaring begitu.)*
+- Saring saja, garam akan tertinggal di kertas. *(Garam yang larut ikut lolos bersama air.)*
+
+Alasan:
+
+- ✔ Pasir tidak larut, sedangkan garam larut dalam air.
+- Garam lebih berat daripada pasir. *(Pemisahan ini bergantung pada bisa larut atau tidak.)*
+
+**Petunjuk:** Mana yang larut?
+
+### z5 · HOTS [perlu diperiksa guru]
+
+> Segelas es teh berembun di bagian luarnya, padahal gelasnya tidak bocor.
+
+**Soal:** Dari mana air di luar gelas?
+
+Jawaban:
+
+- ✔ Uap air di udara yang mengembun
+- Es teh yang merembes lewat kaca *(Kaca tidak ditembus air, dan gelas tidak bocor.)*
+- Es yang menguap lalu keluar *(Uap dari dalam gelas tidak menembus dinding.)*
+
+Alasan:
+
+- ✔ Udara yang menyentuh gelas dingin melepas kalor sehingga uapnya mengembun.
+- Benda dingin mengeluarkan air sendiri. *(Gelas tidak membuat air. Air berasal dari udara.)*
+
+**Petunjuk:** Apa yang ada di udara sekitar gelas?
+
+### z6 · MOTS [perlu diperiksa guru]
+
+> Di siang hari yang panas, Bima memilih antara baju hitam dan baju putih.
+
+**Soal:** Baju mana yang membuatnya tidak cepat kepanasan?
+
+Jawaban:
+
+- ✔ Putih
+- Hitam *(Warna gelap lebih banyak menyerap panas matahari.)*
+- Sama saja *(Warna memengaruhi banyaknya panas yang diserap.)*
+
+Alasan:
+
+- ✔ Warna terang memantulkan lebih banyak radiasi matahari.
+- Baju putih lebih tipis daripada baju hitam. *(Ketebalan tidak ditentukan warna.)*
+
+**Petunjuk:** Warna apa yang lebih banyak memantulkan cahaya?
+
+### t1 · HOTS [perlu diperiksa guru]
+
+> Rani ingin tahu apakah gula lebih cepat larut dalam air panas. Ia menyiapkan dua gelas air.
+
+**Soal:** Hal apa saja yang harus dibuat sama?
+
+Jawaban:
+
+- ✔ Banyak air, banyak gula, dan cara mengaduk
+- Suhu air *(Suhu justru yang sedang diuji, jadi dibuat berbeda.)*
+- Tidak perlu ada yang sama *(Tanpa kesamaan, penyebab perbedaannya tidak bisa diketahui.)*
+
+Alasan:
+
+- ✔ Supaya satu-satunya perbedaan adalah suhu.
+- Supaya percobaannya cepat selesai. *(Tujuannya agar perbandingannya adil.)*
+
+**Petunjuk:** Apa yang sedang diuji?
+
+### ip19 · MOTS [perlu diperiksa guru]
+
+> Es batu dibiarkan di meja.
+
+**Soal:** Perubahan wujud apa yang terjadi?
+
+Jawaban:
+
+- ✔ Mencair
+- Menguap *(Menguap adalah cair menjadi gas.)*
+- Membeku *(Membeku adalah cair menjadi padat.)*
+
+Alasan:
+
+- ✔ Es padat menerima kalor lalu menjadi cair.
+- Es menghilang tanpa berubah wujud. *(Zatnya tetap ada sebagai air.)*
+
+**Petunjuk:** Dari padat menjadi apa?
+
+### ip20 · MOTS [perlu diperiksa guru]
+
+> Kapur barus di lemari lama-lama mengecil.
+
+**Soal:** Peristiwa apa ini?
+
+Jawaban:
+
+- ✔ Menyublim
+- Mencair *(Tidak ada cairan yang terbentuk.)*
+- Mengembun *(Mengembun mengubah gas menjadi cair.)*
+
+Alasan:
+
+- ✔ Padatan berubah langsung menjadi gas.
+- Kapur barus dimakan debu. *(Debu tidak membuat zat padat mengecil.)*
+
+**Petunjuk:** Apakah ada cairan di lemari?
+
+### ip21 · MOTS [perlu diperiksa guru]
+
+> Rel kereta api diberi celah di sambungannya.
+
+**Soal:** Apa tujuannya?
+
+Jawaban:
+
+- ✔ Memberi ruang saat rel memuai
+- Menghemat besi saja *(Alasan utamanya bukan penghematan.)*
+- Agar kereta berbunyi *(Bunyi hanya akibat sampingan.)*
+
+Alasan:
+
+- ✔ Logam memanjang saat panas.
+- Logam menyusut saat panas. *(Saat panas, logam memuai.)*
+
+**Petunjuk:** Apa yang terjadi pada logam di siang terik?
+
+### ip22 · MOTS [perlu diperiksa guru]
+
+> Panas matahari sampai ke bumi melewati ruang hampa.
+
+**Soal:** Perpindahan kalor apa ini?
+
+Jawaban:
+
+- ✔ Radiasi
+- Konduksi *(Konduksi butuh benda perantara.)*
+- Konveksi *(Konveksi butuh zat yang mengalir.)*
+
+Alasan:
+
+- ✔ Radiasi tidak memerlukan zat perantara.
+- Ruang hampa penuh udara panas. *(Ruang hampa tidak berisi udara.)*
+
+**Petunjuk:** Adakah perantara di ruang hampa?
+
+### ip23 · MOTS [perlu diperiksa guru]
+
+> Gagang panci dibuat dari plastik keras.
+
+**Soal:** Mengapa?
+
+Jawaban:
+
+- ✔ Plastik sulit menghantarkan panas
+- Plastik menghantarkan panas dengan cepat *(Gagang akan panas dan melukai tangan.)*
+- Plastik membuat masakan matang *(Gagang tidak memasak makanan.)*
+
+Alasan:
+
+- ✔ Bahan isolator menahan aliran kalor ke tangan.
+- Plastik lebih berat daripada logam. *(Bukan berat yang menjadi alasan.)*
+
+**Petunjuk:** Apa yang dirasakan tangan?
+
+### ip24 · MOTS [perlu diperiksa guru]
+
+> Garam dapur dibuat dari air laut di tambak.
+
+**Soal:** Cara pemisahan apa yang dipakai?
+
+Jawaban:
+
+- ✔ Penguapan
+- Penyaringan *(Garam yang larut lolos dari saringan.)*
+- Magnet *(Garam tidak ditarik magnet.)*
+
+Alasan:
+
+- ✔ Air menguap dan garam tertinggal.
+- Garam ikut menguap bersama air. *(Garam tetap tertinggal di tambak.)*
+
+**Petunjuk:** Apa yang hilang dari tambak?
+
+### ip25 · MOTS [perlu diperiksa guru]
+
+> Kayu dibakar menjadi arang dan abu.
+
+**Soal:** Perubahan apa ini?
+
+Jawaban:
+
+- ✔ Perubahan kimia
+- Perubahan fisika *(Perubahan fisika tidak menghasilkan zat baru.)*
+- Perubahan wujud cair *(Tidak ada cairan yang menjadi inti perubahan.)*
+
+Alasan:
+
+- ✔ Terbentuk zat baru yang tidak bisa kembali menjadi kayu.
+- Bentuknya berubah, jadi pasti fisika. *(Bentuk berubah bisa terjadi pada keduanya.)*
+
+**Petunjuk:** Bisakah abu menjadi kayu lagi?
+
+### ip26 · MOTS [perlu diperiksa guru]
+
+> Balon yang ditaruh di bawah terik matahari mengembang.
+
+**Soal:** Mengapa?
+
+Jawaban:
+
+- ✔ Udara di dalamnya memuai
+- Karetnya menambah udara *(Karet tidak menghasilkan udara.)*
+- Udara dari luar menembus masuk *(Balon yang terikat tertutup.)*
+
+Alasan:
+
+- ✔ Gas bertambah volume saat dipanaskan.
+- Udara menjadi lebih sedikit tetapi lebih besar. *(Jumlah udaranya tetap; ruang yang diisinya bertambah.)*
+
+**Petunjuk:** Apa pengaruh panas pada gas?
+
+### ip27 · HOTS [perlu diperiksa guru]
+
+> Dua gelas berisi air panas sama banyak. Gelas A ditutup, gelas B terbuka. Setelah 10 menit, air A lebih hangat.
+
+**Soal:** Penjelasan mana yang paling tepat?
+
+Jawaban:
+
+- ✔ Tutup mengurangi penguapan dan aliran udara yang membawa panas keluar.
+- Tutup gelas menghasilkan panas baru sehingga air di dalamnya terus dipanaskan. *(Tutup tidak menjadi sumber kalor.)*
+- Air B membeku sebagian. *(Suhu ruangan tidak membekukan air.)*
+
+Alasan:
+
+- ✔ Panas lebih sedikit keluar dari gelas yang tertutup.
+- Gelas A diisi lebih banyak. *(Soal menyebut sama banyak.)*
+
+**Petunjuk:** Lewat mana panas bisa keluar?
+
+### ip28 · HOTS [perlu diperiksa guru]
+
+> Termos memiliki dua dinding dengan ruang hampa di antaranya dan permukaan mengilap.
+
+**Soal:** Bagaimana termos menjaga minuman tetap panas?
+
+Jawaban:
+
+- ✔ Ruang hampa menghambat konduksi dan konveksi, permukaan mengilap memantulkan radiasi.
+- Termos memanaskan minuman terus-menerus dengan panas yang disimpan di dinding luarnya. *(Termos biasa tidak punya pemanas.)*
+- Permukaan mengilap menyerap panas dari luar. *(Permukaan mengilap memantulkan, bukan menyerap.)*
+
+Alasan:
+
+- ✔ Tiga jalur perpindahan kalor sama-sama dihambat.
+- Ruang hampa berisi udara yang memberi panas. *(Hampa berarti hampir tidak ada udara.)*
+
+**Petunjuk:** Ada tiga cara kalor berpindah.
+
+### ip29 · HOTS [perlu diperiksa guru]
+
+> Ibu mencuci baju. Baju yang direntangkan di tempat berangin kering lebih cepat daripada yang dilipat di ruang tertutup.
+
+**Soal:** Faktor apa yang berperan?
+
+Jawaban:
+
+- ✔ Luas permukaan dan aliran udara mempercepat penguapan.
+- Warna baju saja. *(Soal membedakan cara jemur, bukan warna.)*
+- Baju yang dilipat menyerap lebih banyak angin. *(Lipatan justru menghalangi udara.)*
+
+Alasan:
+
+- ✔ Air lebih mudah menguap jika permukaan luas dan udara berganti.
+- Angin menambah air pada baju. *(Angin membawa uap air pergi.)*
+
+**Petunjuk:** Bandingkan dua keadaan itu.
+
+### ip30 · HOTS [perlu diperiksa guru]
+
+> Campuran serbuk besi, pasir, dan garam akan dipisahkan.
+
+**Soal:** Urutan mana yang paling tepat?
+
+Jawaban:
+
+- ✔ Ambil besi dengan magnet, larutkan garam, saring pasir, uapkan air.
+- Uapkan dulu seluruh campuran, lalu saring sisanya dan pisahkan garam dengan magnet. *(Campuran kering tidak punya air untuk diuapkan.)*
+- Saring campuran kering, lalu pakai magnet pada garam. *(Garam tidak ditarik magnet.)*
+
+Alasan:
+
+- ✔ Setiap langkah memakai sifat yang berbeda: kemagnetan, kelarutan, ukuran, dan penguapan.
+- Urutan apa pun selalu memberi hasil sama. *(Beberapa urutan tidak memisahkan apa-apa.)*
+
+**Petunjuk:** Sifat apa yang hanya dimiliki besi?
+
+### ip31 · MOTS [perlu diperiksa guru]
+
+> Satu sendok logam dan satu sendok kayu diletakkan di sup panas selama lima menit.
+
+**Soal:** Mana yang gagangnya lebih panas dan mengapa?
+
+Jawaban:
+
+- ✔ Logam, karena logam menghantarkan kalor lebih baik.
+- Kayu, karena bahan dari alam menyimpan panas lebih lama. *(Asal bahan tidak menentukan daya hantar.)*
+- Sama, karena ada di sup yang sama. *(Bahan yang berbeda menghantarkan berbeda.)*
+
+Alasan:
+
+- ✔ Konduktor mengalirkan kalor dari ujung ke gagang lebih cepat.
+- Logam lebih mengilap sehingga panas. *(Kilap bukan penyebab hantaran di sini.)*
+
+**Petunjuk:** Bahan mana yang disebut konduktor?
+
+### ip32 · HOTS [perlu diperiksa guru]
+
+> Rani membandingkan larutnya dua gula: gula halus di air dingin dan gula batu di air panas. Gula halus belum tentu menang.
+
+**Soal:** Mengapa percobaan itu tidak adil?
+
+Jawaban:
+
+- ✔ Dua hal dibuat berbeda sekaligus: ukuran gula dan suhu air.
+- Gula batu tidak bisa larut di air, baik air panas maupun dingin. *(Gula jelas bisa larut di air.)*
+- Airnya harus selalu dingin. *(Suhu boleh apa saja asal hanya itu yang diuji.)*
+
+Alasan:
+
+- ✔ Penyebab perbedaan tidak bisa dipisahkan.
+- Rani tidak memakai sendok emas. *(Jenis sendok tidak relevan di sini.)*
+
+**Petunjuk:** Berapa banyak hal yang berbeda?
+
+### ip33 · HOTS [perlu diperiksa guru]
+
+> Di pagi dingin, rumput basah oleh embun walau semalam tidak hujan.
+
+**Soal:** Urutan peristiwanya?
+
+Jawaban:
+
+- ✔ Udara mendingin, uap air melepas kalor, lalu mengembun di rumput.
+- Rumput mengeluarkan air hujan hari sebelumnya yang disimpan di dalam daunnya. *(Daun tidak menyimpan air hujan lalu mengeluarkannya sebagai embun. Cari sumber air di udara.)*
+- Es mencair dari dalam tanah. *(Tidak ada es yang disebutkan.)*
+
+Alasan:
+
+- ✔ Uap di udara berubah menjadi cair saat bersentuhan dengan permukaan dingin.
+- Embun turun dari bintang. *(Air di embun berasal dari udara.)*
+
+**Petunjuk:** Dari mana air bisa datang tanpa hujan?
+
+### ip34 · HOTS [perlu diperiksa guru]
+
+> Sepotong besi dibiarkan di luar dan berkarat, sedangkan besi yang dicat tetap mulus.
+
+**Soal:** Apa penjelasan paling tepat?
+
+Jawaban:
+
+- ✔ Cat menghalangi air dan udara menyentuh besi.
+- Cat mengubah besi menjadi plastik. *(Besi tetap besi di bawah cat.)*
+- Karat terjadi hanya karena cahaya. *(Karat memerlukan air dan oksigen.)*
+
+Alasan:
+
+- ✔ Karat adalah zat baru dari reaksi besi dengan air dan oksigen.
+- Besi berkarat karena tua saja. *(Umur bukan satu-satunya sebab; kontak dengan air penting.)*
+
+**Petunjuk:** Apa yang ditahan cat?
+
+### ip35 · HOTS [perlu diperiksa guru]
+
+> Satu botol plastik berisi penuh air dimasukkan ke pembeku, lalu botolnya menggembung.
+
+**Soal:** Mengapa?
+
+Jawaban:
+
+- ✔ Air menjadi es dengan volume lebih besar.
+- Udara dari pembeku masuk ke botol. *(Botol tertutup.)*
+- Plastik menyusut menjadi lebih besar. *(Menyusut berarti mengecil.)*
+
+Alasan:
+
+- ✔ Air memuai saat membeku, berbeda dari kebanyakan zat.
+- Semua benda mengecil saat dingin, jadi botol mengecil. *(Faktanya botol menggembung.)*
+
+**Petunjuk:** Bandingkan volume air dan es.
+
+## Laboratorium: Hentak Gaya (gaya, pesawat sederhana)
+
+### g1 · MOTS [perlu diperiksa guru]
+
+> Kotak yang sama ditarik di lantai keramik dan di karpet.
+
+**Soal:** Di mana diperlukan tarikan lebih kuat?
+
+Jawaban:
+
+- ✔ Di karpet
+- Di keramik *(Keramik licin, jadi gesekannya kecil.)*
+- Sama saja *(Permukaan yang berbeda memberi gesekan berbeda.)*
+
+Alasan:
+
+- ✔ Permukaan kasar menimbulkan gaya gesek lebih besar.
+- Karpet membuat kotak menjadi lebih berat. *(Berat kotak tidak berubah.)*
+
+**Petunjuk:** Mana yang lebih kasar?
+
+### g2 · HOTS [perlu diperiksa guru]
+
+> Dara mengungkit batu dengan kayu panjang. Titik tumpunya bisa digeser.
+
+**Soal:** Agar lebih ringan, ke mana titik tumpu digeser?
+
+Jawaban:
+
+- ✔ Mendekati batu
+- Mendekati tangan Dara *(Lengan kuasa menjadi pendek, sehingga terasa lebih berat.)*
+- Posisinya tidak berpengaruh *(Panjang lengan ungkit sangat berpengaruh.)*
+
+Alasan:
+
+- ✔ Jarak tangan ke tumpuan menjadi lebih panjang.
+- Batu menjadi lebih ringan jika didekati. *(Berat batu tetap. Yang berubah adalah lengan ungkitnya.)*
+
+**Petunjuk:** Bandingkan jarak tangan ke tumpuan.
+
+### g3 · MOTS [perlu diperiksa guru]
+
+> Sebuah paku, penghapus karet, dan sendok plastik didekatkan ke magnet.
+
+**Soal:** Benda mana yang tertarik?
+
+Jawaban:
+
+- ✔ Paku besi
+- Sendok plastik *(Plastik tidak ditarik magnet.)*
+- Semua benda kecil *(Ukuran tidak menentukan. Bahannya yang menentukan.)*
+
+Alasan:
+
+- ✔ Magnet menarik bahan tertentu seperti besi.
+- Benda yang mengilap pasti tertarik. *(Banyak benda mengilap tidak ditarik magnet.)*
+
+**Petunjuk:** Apa bahan tiap benda?
+
+### g4 · MOTS [perlu diperiksa guru]
+
+> Untuk menaikkan drum ke bak truk, pekerja memakai papan miring. Ada papan 2 m dan papan 4 m.
+
+**Soal:** Papan mana yang membuat dorongan lebih ringan?
+
+Jawaban:
+
+- ✔ Papan 4 m
+- Papan 2 m *(Papan pendek lebih curam, jadi dorongannya lebih berat.)*
+- Keduanya sama *(Kemiringannya berbeda.)*
+
+Alasan:
+
+- ✔ Papan panjang lebih landai, walau jaraknya lebih jauh.
+- Jarak yang lebih pendek selalu lebih ringan. *(Lebih dekat, tetapi lebih curam.)*
+
+**Petunjuk:** Papan mana yang lebih landai?
+
+### g5 · MOTS [perlu diperiksa guru]
+
+> Bola dilempar ke atas, melambat, berhenti sesaat, lalu jatuh.
+
+**Soal:** Gaya apa yang terus menariknya ke bawah?
+
+Jawaban:
+
+- ✔ Gravitasi
+- Gaya magnet *(Bola tidak harus terbuat dari besi untuk jatuh.)*
+- Tidak ada gaya saat bola di puncak *(Di puncak pun bumi tetap menarik bola.)*
+
+Alasan:
+
+- ✔ Bumi menarik benda ke arah pusatnya sepanjang waktu.
+- Bola jatuh karena tenaganya habis saja. *(Tanpa tarikan bumi, bola tidak akan berbalik turun.)*
+
+**Petunjuk:** Apa yang menarik benda ke tanah?
+
+### g6 · MOTS [perlu diperiksa guru]
+
+> Rantai sepeda diberi pelumas.
+
+**Soal:** Apa tujuannya?
+
+Jawaban:
+
+- ✔ Mengurangi gesekan antarbagian
+- Menambah gesekan agar tidak lepas *(Pelumas membuat permukaan licin.)*
+- Membuat sepeda lebih berat *(Itu bukan tujuan pelumasan.)*
+
+Alasan:
+
+- ✔ Pelumas melapisi permukaan sehingga tidak saling menggesek kuat.
+- Pelumas menghilangkan gravitasi. *(Gravitasi tidak bisa dihilangkan dengan minyak.)*
+
+**Petunjuk:** Bagaimana rasanya permukaan berminyak?
+
+### t2 · MOTS [perlu diperiksa guru]
+
+> Dara meluncurkan mobil mainan dari bidang miring ke lantai yang berbeda: kayu, kain, dan pasir. Ia mengukur jarak luncurnya di lantai.
+
+**Soal:** Apa yang sengaja diubah Dara?
+
+Jawaban:
+
+- ✔ Jenis lantai
+- Jarak luncur *(Jarak adalah hasil yang diukur.)*
+- Mobil mainannya *(Mobil harus sama agar adil.)*
+
+Alasan:
+
+- ✔ Lantai diganti-ganti untuk melihat pengaruhnya pada jarak.
+- Yang diukur selalu yang diubah. *(Yang diukur adalah akibat dari perubahan.)*
+
+**Petunjuk:** Bedakan yang diubah dan yang diukur.
+
+### ip36 · MOTS [perlu diperiksa guru]
+
+> Dara mendorong meja hingga bergeser.
+
+**Soal:** Dorongan termasuk apa?
+
+Jawaban:
+
+- ✔ Gaya
+- Massa *(Massa adalah banyaknya zat.)*
+- Suhu *(Suhu tidak menggeser meja.)*
+
+Alasan:
+
+- ✔ Dorongan dapat mengubah gerak benda.
+- Semua gaya tidak mengubah apa pun. *(Gaya dapat menggerakkan atau mengubah bentuk.)*
+
+**Petunjuk:** Apa yang mengubah keadaan diam?
+
+### ip37 · MOTS [perlu diperiksa guru]
+
+> Anak-anak bermain ketapel dengan karet.
+
+**Soal:** Gaya apa yang dipakai melontarkan batu?
+
+Jawaban:
+
+- ✔ Gaya pegas
+- Gaya magnet *(Karet tidak menarik dengan magnet.)*
+- Gaya listrik *(Tidak ada sumber listrik.)*
+
+Alasan:
+
+- ✔ Karet yang ditarik berusaha kembali ke bentuk semula.
+- Batu melontar karena karetnya berat. *(Yang berperan adalah kelenturan karet.)*
+
+**Petunjuk:** Apa sifat karet saat ditarik?
+
+### ip38 · MOTS [perlu diperiksa guru]
+
+> Gunting dipakai memotong kertas.
+
+**Soal:** Gunting termasuk pesawat sederhana apa?
+
+Jawaban:
+
+- ✔ Tuas
+- Katrol *(Katrol memakai roda dan tali.)*
+- Bidang miring *(Bidang miring berupa permukaan miring.)*
+
+Alasan:
+
+- ✔ Ada titik tumpu di sekrup tengahnya.
+- Gunting hanya sekadar dua pisau tanpa tumpuan. *(Sekrup menjadi titik tumpu.)*
+
+**Petunjuk:** Di mana bilahnya berputar?
+
+### ip39 · MOTS [perlu diperiksa guru]
+
+> Timba sumur memakai roda beralur dan tali.
+
+**Soal:** Alat itu disebut?
+
+Jawaban:
+
+- ✔ Katrol
+- Tuas *(Tidak ada batang yang bertumpu.)*
+- Baji *(Baji dipakai membelah benda.)*
+
+Alasan:
+
+- ✔ Roda beralur mengubah arah tarikan.
+- Tali membuat air lebih ringan. *(Massa air tidak berubah.)*
+
+**Petunjuk:** Bagian apa yang berputar?
+
+### ip40 · MOTS [perlu diperiksa guru]
+
+> Ban sepeda diberi alur agar aman di jalan basah.
+
+**Soal:** Bagaimana alur membuat ban lebih aman?
+
+Jawaban:
+
+- ✔ Memperbesar gesekan sehingga ban tidak mudah selip
+- Memperkecil gesekan *(Gesekan kecil membuat mudah tergelincir.)*
+- Membuat sepeda lebih ringan *(Alur tidak bertujuan mengurangi berat.)*
+
+Alasan:
+
+- ✔ Alur mengalirkan air keluar sehingga ban tetap mencengkeram jalan.
+- Alur membuat ban bisa terbang. *(Sepeda tetap menempel di jalan.)*
+
+**Petunjuk:** Apa yang terjadi di jalan basah jika ban licin?
+
+### ip41 · MOTS [perlu diperiksa guru]
+
+> Apel jatuh dari pohon ke tanah.
+
+**Soal:** Gaya apa penyebabnya?
+
+Jawaban:
+
+- ✔ Gravitasi
+- Gesek *(Gesekan melawan gerak, bukan menjatuhkan.)*
+- Pegas *(Tidak ada pegas.)*
+
+Alasan:
+
+- ✔ Bumi menarik benda ke pusatnya.
+- Apel jatuh karena ingin ke tanah. *(Benda tidak punya keinginan.)*
+
+**Petunjuk:** Siapa yang menarik apel?
+
+### ip42 · MOTS [perlu diperiksa guru]
+
+> Kompas menunjuk arah utara-selatan.
+
+**Soal:** Mengapa?
+
+Jawaban:
+
+- ✔ Jarumnya magnet dan bumi bersifat seperti magnet besar
+- Jarumnya selalu didorong angin yang bertiup dari selatan *(Kompas bekerja juga di ruang tertutup.)*
+- Jarumnya mengikuti matahari *(Kompas bekerja pada malam hari.)*
+
+Alasan:
+
+- ✔ Magnet dapat saling memengaruhi.
+- Utara selalu berada di atas meja. *(Arah utara ditentukan oleh bumi.)*
+
+**Petunjuk:** Apa sifat jarum kompas?
+
+### ip43 · MOTS [perlu diperiksa guru]
+
+> Pisau tajam lebih mudah memotong.
+
+**Soal:** Pisau bekerja sebagai pesawat sederhana apa?
+
+Jawaban:
+
+- ✔ Baji
+- Katrol *(Tidak ada roda.)*
+- Roda berporos *(Bilah tidak berputar.)*
+
+Alasan:
+
+- ✔ Ujung tipis membelah benda dengan gaya terpusat.
+- Pisau tajam menambah berat makanan. *(Berat makanan tidak berubah.)*
+
+**Petunjuk:** Bagaimana bentuk ujungnya?
+
+### ip44 · HOTS [perlu diperiksa guru]
+
+> Untuk memindahkan peti 40 kg ke teras setinggi 1 m, ada papan 1 m, 2 m, dan 3 m.
+
+**Soal:** Papan mana yang paling ringan dorongannya, dan apa konsekuensinya?
+
+Jawaban:
+
+- ✔ 3 m, dorongan paling ringan tetapi jarak paling jauh.
+- 1 m, paling ringan karena jarak dorongnya paling dekat. *(Papan 1 m untuk naik 1 m sama dengan tegak, paling berat.)*
+- 3 m, dorongan paling berat. *(Makin landai, makin ringan.)*
+
+Alasan:
+
+- ✔ Bidang miring menukar gaya dengan jarak.
+- Semua papan sama karena tingginya sama. *(Kemiringan memengaruhi besar dorongan.)*
+
+**Petunjuk:** Mana paling landai?
+
+### ip45 · HOTS [perlu diperiksa guru]
+
+> Pada jungkat-jungkit, Ali yang ringan ingin mengimbangi Budi yang berat.
+
+**Soal:** Apa yang sebaiknya dilakukan?
+
+Jawaban:
+
+- ✔ Ali duduk lebih jauh dari tumpuan daripada Budi.
+- Ali duduk lebih dekat ke tumpuan. *(Itu membuat pengaruh Ali makin kecil.)*
+- Keduanya harus duduk di tumpuan. *(Jungkat-jungkit tidak bisa bermain jika keduanya di tengah.)*
+
+Alasan:
+
+- ✔ Lengan yang panjang mengimbangi berat yang kecil.
+- Anak ringan harus menahan napas. *(Napas tidak memengaruhi keseimbangan.)*
+
+**Petunjuk:** Apa yang bisa diubah selain berat?
+
+### ip46 · HOTS [perlu diperiksa guru]
+
+> Kelereng digelindingkan di lantai keramik lalu di karpet dengan dorongan sama. Di karpet berhenti lebih cepat.
+
+**Soal:** Apa yang dapat disimpulkan?
+
+Jawaban:
+
+- ✔ Karpet memberi gesekan lebih besar sehingga gerak melambat lebih cepat.
+- Karpet memiliki gravitasi lebih kuat sehingga kelereng tertahan di sana. *(Gravitasi di kedua tempat sama.)*
+- Kelereng lebih berat di karpet. *(Massa kelereng tidak berubah.)*
+
+Alasan:
+
+- ✔ Hanya permukaan yang berbeda, dan gesekan melawan gerak.
+- Kelereng lelah di karpet. *(Benda mati tidak bisa lelah.)*
+
+**Petunjuk:** Apa yang berbeda dari dua percobaan?
+
+### ip47 · HOTS [perlu diperiksa guru]
+
+> Di bulan, gravitasi lebih kecil daripada di bumi. Astronaut membawa batu dari bumi ke bulan.
+
+**Soal:** Apa yang berubah?
+
+Jawaban:
+
+- ✔ Beratnya berkurang, massanya tetap.
+- Massanya berkurang, beratnya tetap. *(Banyaknya zat dalam batu tidak berubah.)*
+- Keduanya hilang. *(Batu tetap ada zatnya.)*
+
+Alasan:
+
+- ✔ Berat bergantung tarikan gravitasi, massa tidak.
+- Batu menyusut di bulan. *(Ukuran batu tidak berubah karena gravitasi.)*
+
+**Petunjuk:** Bedakan berat dan massa.
+
+### ip48 · HOTS [perlu diperiksa guru]
+
+> Rina ingin menguji apakah kekuatan magnet berkurang jika jaraknya bertambah. Ia mencatat jumlah klip yang tertarik.
+
+**Soal:** Rancangan mana yang adil?
+
+Jawaban:
+
+- ✔ Magnet dan klip sama, hanya jaraknya diubah.
+- Tiap jarak memakai magnet berbeda. *(Perbedaan bisa berasal dari magnetnya.)*
+- Klip diganti tiap jarak dengan ukuran beda. *(Ukuran klip ikut memengaruhi hasil.)*
+
+Alasan:
+
+- ✔ Hanya satu hal yang diubah agar akibatnya jelas.
+- Jumlah klip yang tertarik harus sama pada setiap jarak. *(Jumlah klip yang tertarik justru hasil yang diukur, jadi boleh berbeda.)*
+
+**Petunjuk:** Apa yang diubah dan diukur?
+
+### ip49 · HOTS [perlu diperiksa guru]
+
+> Seorang tukang memindahkan batu besar memakai linggis dengan batu kecil sebagai tumpuan. Batu itu masih terasa terlalu berat untuk diungkit.
+
+**Soal:** Dua perubahan mana yang membantu?
+
+Jawaban:
+
+- ✔ Pakai linggis lebih panjang dan dekatkan tumpuan ke batu besar.
+- Pakai linggis yang lebih pendek dan jauhkan tumpuan dari batu besar itu. *(Itu memperpendek lengan kuasa.)*
+- Tumpuan dipindah ke bawah tangan. *(Lengan kuasa menjadi hampir nol.)*
+
+Alasan:
+
+- ✔ Lengan kuasa yang panjang membuat gaya yang diperlukan lebih kecil.
+- Linggis panjang membuat batu lebih ringan. *(Berat batu tetap.)*
+
+**Petunjuk:** Bagaimana cara membuat jarak tangan ke tumpuan lebih jauh daripada jarak batu ke tumpuan?
+
+### ip50 · HOTS [perlu diperiksa guru]
+
+> Parasut terjun membuat penerjun turun lebih pelan.
+
+**Soal:** Mengapa?
+
+Jawaban:
+
+- ✔ Permukaan lebar memperbesar hambatan udara yang melawan gravitasi.
+- Parasut menghilangkan gravitasi sehingga penerjun melayang turun perlahan. *(Gravitasi tetap bekerja.)*
+- Parasut membuat penerjun lebih berat. *(Berat yang bertambah tidak memperlambat jatuh seperti ini.)*
+
+Alasan:
+
+- ✔ Udara menahan permukaan yang luas.
+- Parasut mengeluarkan tenaga magnet. *(Tidak ada magnet yang terlibat.)*
+
+**Petunjuk:** Apa yang ditabrak permukaan parasut?
+
+### ip51 · HOTS [perlu diperiksa guru]
+
+> Mobil mainan A dan B didorong sama kuat. A kosong, B diberi banyak beban. B bergerak lebih lambat.
+
+**Soal:** Penjelasan mana yang paling tepat?
+
+Jawaban:
+
+- ✔ Dengan gaya sama, benda bermassa lebih besar lebih sulit dipercepat.
+- Beban membuat gaya dorong pada mobil B hilang sebagian sebelum sampai ke roda. *(Gayanya tetap ada.)*
+- Mobil B tidak mendapat gravitasi. *(Semua benda di bumi ditarik gravitasi.)*
+
+Alasan:
+
+- ✔ Massa memengaruhi seberapa cepat gerak berubah.
+- Warna mobil B lebih gelap. *(Warna tidak disebut dan tidak relevan.)*
+
+**Petunjuk:** Apa bedanya A dan B?
+
+### ip52 · MOTS [perlu diperiksa guru]
+
+> Lantai kamar mandi basah membuat orang mudah terpeleset.
+
+**Soal:** Cara mana yang paling tepat mencegah, beserta alasannya?
+
+Jawaban:
+
+- ✔ Memakai alas kasar agar gesekan bertambah.
+- Menuang minyak agar lantai licin. *(Lantai licin menambah bahaya.)*
+- Menambah air agar kaki terasa ringan. *(Air memperkecil gesekan.)*
+
+Alasan:
+
+- ✔ Permukaan kasar mencengkeram telapak kaki.
+- Gravitasi harus dikurangi di kamar mandi. *(Gravitasi tidak bisa diubah.)*
+
+**Petunjuk:** Apa yang membuat licin?
+
+### ip53 · HOTS [perlu diperiksa guru]
+
+> Katrol tetap di tiang bendera tidak mengurangi besar gaya tarik.
+
+**Soal:** Lalu apa gunanya?
+
+Jawaban:
+
+- ✔ Mengubah arah tarikan sehingga bisa menarik dari bawah.
+- Membuat bendera menjadi lebih ringan saat ditarik ke atas tiang. *(Massa bendera tidak berubah.)*
+- Tidak ada gunanya sama sekali. *(Tanpa katrol, orang harus memanjat.)*
+
+Alasan:
+
+- ✔ Menarik ke bawah lebih mudah dan aman daripada mengangkat ke atas.
+- Katrol menghasilkan angin untuk bendera. *(Katrol tidak membuat angin.)*
+
+**Petunjuk:** Dari mana orang menarik talinya?
+
+## Laboratorium: Kilat Cahaya (cahaya, listrik, bumi dan tata surya)
+
+### y1 · MOTS [perlu diperiksa guru]
+
+> Pensil di dalam gelas berisi air tampak patah.
+
+**Soal:** Mengapa tampak demikian?
+
+Jawaban:
+
+- ✔ Cahaya dibiaskan saat berpindah dari air ke udara.
+- Pensil menjadi lunak dan membengkok selama berada di air. *(Pensil tetap lurus saat diangkat.)*
+- Cahaya dipantulkan seluruhnya oleh gelas. *(Jika dipantulkan seluruhnya, pensil di dalam tidak terlihat.)*
+
+Alasan:
+
+- ✔ Arah rambat cahaya berbelok di batas dua zat.
+- Air memperbesar semua benda sehingga patah. *(Perbesaran saja tidak membuat benda tampak bergeser.)*
+
+**Petunjuk:** Apa yang terjadi pada cahaya di permukaan air?
+
+### y2 · MOTS [perlu diperiksa guru]
+
+> Dua lampu dirangkai seri dengan satu baterai. Salah satu lampu putus.
+
+**Soal:** Apa yang terjadi pada lampu yang lain?
+
+Jawaban:
+
+- ✔ Ikut padam
+- Tetap menyala *(Pada rangkaian seri hanya ada satu jalan arus.)*
+- Menyala lebih terang *(Arusnya terputus sehingga tidak menyala.)*
+
+Alasan:
+
+- ✔ Jalan arus satu-satunya terputus.
+- Baterainya langsung habis. *(Baterai tidak habis karena satu lampu putus.)*
+
+**Petunjuk:** Ada berapa jalan untuk arus?
+
+### y3 · MOTS [perlu diperiksa guru]
+
+> Sebuah lampu tidak menyala. Baterainya baru dan lampunya baik, tetapi ada potongan plastik yang terselip di antara ujung kabel dan kutub baterai.
+
+**Soal:** Apa penyebabnya?
+
+Jawaban:
+
+- ✔ Plastik tidak menghantarkan listrik.
+- Baterainya terlalu baru. *(Baterai baru justru siap dipakai.)*
+- Kabelnya terlalu pendek. *(Kabel pendek tetap bisa menghantarkan listrik.)*
+
+Alasan:
+
+- ✔ Rangkaian tidak tertutup karena ada bahan isolator.
+- Plastik membuat arus berjalan terlalu cepat. *(Isolator menghalangi arus, bukan mempercepatnya.)*
+
+**Petunjuk:** Bahan apa yang memisahkan kabel dan baterai?
+
+### y4 · MOTS [perlu diperiksa guru]
+
+> Di satu kota matahari baru terbit, sedangkan di kota jauh di sebelah barat masih gelap.
+
+**Soal:** Apa penyebabnya?
+
+Jawaban:
+
+- ✔ Bumi berputar pada porosnya.
+- Bumi mengelilingi matahari sekali sehari. *(Mengelilingi matahari memerlukan sekitar satu tahun.)*
+- Matahari mengelilingi bumi. *(Yang berputar adalah bumi.)*
+
+Alasan:
+
+- ✔ Perputaran bumi membuat tiap tempat bergantian menghadap matahari.
+- Kota di barat lebih dingin. *(Suhu tidak menentukan siang dan malam.)*
+
+**Petunjuk:** Gerak bumi mana yang berlangsung 24 jam?
+
+### y5 · MOTS [perlu diperiksa guru]
+
+> Malam ini bulan tampak terang.
+
+**Soal:** Dari mana cahaya bulan berasal?
+
+Jawaban:
+
+- ✔ Pantulan cahaya matahari
+- Bulan menghasilkan cahaya sendiri *(Bulan bukan sumber cahaya.)*
+- Pantulan lampu dari bumi *(Lampu bumi terlalu lemah untuk itu.)*
+
+Alasan:
+
+- ✔ Bulan memantulkan sinar matahari yang mengenainya.
+- Semua benda di langit menyala sendiri. *(Planet dan bulan tidak menghasilkan cahaya.)*
+
+**Petunjuk:** Apakah bulan sumber cahaya?
+
+### y6 · MOTS [perlu diperiksa guru]
+
+> Bayangan tongkat di pagi hari panjang, dan menjelang tengah hari memendek.
+
+**Soal:** Mengapa panjang bayangan berubah?
+
+Jawaban:
+
+- ✔ Arah datang sinar matahari berubah.
+- Tongkatnya menyusut. *(Panjang tongkat tidak berubah.)*
+- Matahari makin jauh di siang hari. *(Perubahan jarak dalam sehari tidak memendekkan bayangan.)*
+
+Alasan:
+
+- ✔ Makin tinggi matahari, makin pendek bayangan.
+- Bayangan memendek karena udara panas. *(Suhu udara tidak menentukan panjang bayangan.)*
+
+**Petunjuk:** Di mana posisi matahari pada tengah hari?
+
+### ip54 · MOTS [perlu diperiksa guru]
+
+> Dara bercermin di cermin datar.
+
+**Soal:** Bagaimana bayangannya?
+
+Jawaban:
+
+- ✔ Tegak dan sama besar
+- Terbalik dan kecil *(Itu bukan sifat cermin datar.)*
+- Selalu lebih besar *(Cermin datar tidak memperbesar.)*
+
+Alasan:
+
+- ✔ Cermin datar memantulkan dengan bentuk yang sama.
+- Cermin membuat gambar baru yang acak. *(Bayangan mengikuti bentuk benda.)*
+
+**Petunjuk:** Bandingkan tinggimu dengan bayangan.
+
+### ip55 · MOTS [perlu diperiksa guru]
+
+> Sendok logam mengilap dipakai bercermin di bagian cembung.
+
+**Soal:** Bayangan wajah tampak bagaimana?
+
+Jawaban:
+
+- ✔ Lebih kecil dan tegak
+- Lebih besar dan terbalik *(Itu bisa terjadi pada sisi cekung tertentu.)*
+- Tidak ada bayangan *(Permukaan mengilap memantulkan.)*
+
+Alasan:
+
+- ✔ Permukaan cembung menyebarkan cahaya sehingga bayangan mengecil.
+- Sendok menyerap semua cahaya. *(Jika diserap semua, tidak terlihat apa-apa.)*
+
+**Petunjuk:** Bagaimana bentuk permukaannya?
+
+### ip56 · MOTS [perlu diperiksa guru]
+
+> Guntur terdengar setelah kilat terlihat.
+
+**Soal:** Mengapa?
+
+Jawaban:
+
+- ✔ Cahaya merambat jauh lebih cepat daripada bunyi
+- Bunyi lebih cepat daripada cahaya *(Jika begitu, guntur terdengar lebih dulu.)*
+- Guntur terjadi di tempat lain *(Keduanya berasal dari peristiwa yang sama.)*
+
+Alasan:
+
+- ✔ Cahaya sampai ke mata lebih dulu.
+- Telinga lebih lambat berpikir daripada mata. *(Perbedaan terutama pada kecepatan rambat.)*
+
+**Petunjuk:** Mana yang merambat lebih cepat?
+
+### ip57 · MOTS [perlu diperiksa guru]
+
+> Sakelar lampu dimatikan.
+
+**Soal:** Apa yang terjadi pada rangkaian?
+
+Jawaban:
+
+- ✔ Terbuka sehingga arus berhenti
+- Tertutup sehingga arus mengalir *(Lampu akan menyala jika tertutup.)*
+- Baterai hilang *(Sakelar tidak menghilangkan sumber.)*
+
+Alasan:
+
+- ✔ Jalan arus diputus.
+- Sakelar menyimpan arus. *(Sakelar hanya menyambung atau memutus.)*
+
+**Petunjuk:** Apa fungsi sakelar?
+
+### ip58 · MOTS [perlu diperiksa guru]
+
+> Dara mengamati model tata surya.
+
+**Soal:** Planet mana yang paling dekat dengan matahari?
+
+Jawaban:
+
+- ✔ Merkurius
+- Venus *(Venus berada di urutan kedua.)*
+- Mars *(Mars berada di urutan keempat.)*
+
+Alasan:
+
+- ✔ Merkurius menempati orbit pertama.
+- Merkurius paling besar sehingga paling dekat. *(Merkurius justru planet terkecil.)*
+
+**Petunjuk:** Ingat urutan planet dari matahari.
+
+### ip59 · MOTS [perlu diperiksa guru]
+
+> Bumi berputar pada porosnya.
+
+**Soal:** Apa nama gerak itu?
+
+Jawaban:
+
+- ✔ Rotasi
+- Revolusi *(Revolusi adalah gerak mengelilingi matahari.)*
+- Gravitasi *(Gravitasi adalah gaya tarik.)*
+
+Alasan:
+
+- ✔ Perputaran pada poros sendiri disebut rotasi.
+- Rotasi membuat bumi diam. *(Rotasi berarti bumi bergerak.)*
+
+**Petunjuk:** Bedakan berputar dan mengelilingi.
+
+### ip60 · MOTS [perlu diperiksa guru]
+
+> Pelangi muncul setelah hujan saat matahari bersinar.
+
+**Soal:** Peristiwa cahaya apa yang berperan?
+
+Jawaban:
+
+- ✔ Penguraian cahaya oleh tetes air
+- Pemuaian awan *(Pemuaian tidak membuat warna.)*
+- Perambatan bunyi *(Bunyi bukan cahaya.)*
+
+Alasan:
+
+- ✔ Cahaya putih terurai menjadi berbagai warna.
+- Air hujan dicat warna. *(Air hujan tidak berwarna.)*
+
+**Petunjuk:** Dari mana warna berasal?
+
+### ip61 · MOTS [perlu diperiksa guru]
+
+> Pada rangkaian paralel, satu lampu putus.
+
+**Soal:** Lampu lain bagaimana?
+
+Jawaban:
+
+- ✔ Tetap menyala
+- Ikut padam *(Itu ciri rangkaian seri.)*
+- Meledak *(Tidak ada dasar untuk itu.)*
+
+Alasan:
+
+- ✔ Tiap lampu punya jalan arus sendiri.
+- Lampu lain memakai arus lampu yang putus saja. *(Cabangnya terpisah.)*
+
+**Petunjuk:** Berapa jalan arus yang ada?
+
+### ip62 · MOTS [perlu diperiksa guru]
+
+> Benda gelap yang tidak tembus cahaya berdiri di depan lampu.
+
+**Soal:** Apa yang terbentuk di belakangnya?
+
+Jawaban:
+
+- ✔ Bayangan
+- Pelangi *(Pelangi butuh penguraian cahaya.)*
+- Gema *(Gema berhubungan dengan bunyi.)*
+
+Alasan:
+
+- ✔ Cahaya merambat lurus dan terhalang.
+- Cahaya berbelok menembus benda gelap. *(Benda itu tidak tembus cahaya.)*
+
+**Petunjuk:** Apa yang terjadi pada cahaya yang terhalang?
+
+### ip63 · HOTS [perlu diperiksa guru]
+
+> Gerhana matahari terjadi.
+
+**Soal:** Susunan mana yang benar dan mengapa matahari tertutup?
+
+Jawaban:
+
+- ✔ Matahari, bulan, bumi segaris; bulan menghalangi cahaya ke bumi.
+- Matahari, bumi, bulan segaris; bumi menghalangi cahaya matahari ke bulan. *(Susunan itu menghasilkan gerhana bulan.)*
+- Bulan, matahari, bumi; matahari menghalangi bulan. *(Bulan mengelilingi bumi, jadi bulan tidak pernah berada di balik matahari.)*
+
+Alasan:
+
+- ✔ Benda di tengah menghalangi cahaya ke benda berikutnya.
+- Matahari padam sebentar. *(Matahari tidak padam saat gerhana.)*
+
+**Petunjuk:** Siapa yang berada di tengah?
+
+### ip64 · HOTS [perlu diperiksa guru]
+
+> Rangkaian A berisi tiga lampu yang disusun seri. Rangkaian B berisi tiga lampu yang disusun paralel. Semua lampu dan baterainya sama.
+
+**Soal:** Rangkaian mana yang lampunya lebih terang?
+
+Jawaban:
+
+- ✔ Paralel, karena tiap lampu mendapat tegangan penuh baterai.
+- Seri, karena arus yang sama melewati semua lampu sekaligus. *(Pada seri tegangan terbagi, sehingga redup.)*
+- Sama saja, karena baterainya sama. *(Susunan kabel memengaruhi pembagian tegangan.)*
+
+Alasan:
+
+- ✔ Pada paralel tiap lampu terhubung langsung ke dua kutub baterai.
+- Lampu paralel tidak perlu baterai. *(Semua lampu tetap memerlukan sumber.)*
+
+**Petunjuk:** Bagaimana tegangan dibagi?
+
+### ip65 · HOTS [perlu diperiksa guru]
+
+> Rudi berada 680 meter dari dinding tebing dan berteriak. Bunyi merambat 340 m per detik.
+
+**Soal:** Setelah berapa detik gema terdengar?
+
+Jawaban:
+
+- ✔ 4 detik
+- 2 detik *(Itu waktu sampai ke dinding saja.)*
+- 1 detik *(Jarak 340 m belum sampai ke tebing.)*
+
+Alasan:
+
+- ✔ Bunyi pergi dan kembali, jadi menempuh 1.360 m.
+- Bunyi hanya perlu sampai ke dinding untuk terdengar gema. *(Gema terdengar setelah bunyi kembali.)*
+
+**Petunjuk:** Hitung jarak pergi dan pulang.
+
+### ip66 · HOTS [perlu diperiksa guru]
+
+> Dua tempat, A di khatulistiwa dan B dekat kutub. Sinar matahari tiba tegak di A dan miring di B.
+
+**Soal:** Mengapa B lebih dingin?
+
+Jawaban:
+
+- ✔ Energi yang sama tersebar di area lebih luas saat sinar miring.
+- B jauh lebih dekat ke es sehingga sinar matahari tidak bisa memanaskannya. *(Es bukan penghalang sinar. Perhatikan arah datang sinarnya: tegak atau miring?)*
+- Matahari hanya menyinari A. *(B tetap mendapat sinar, walau miring.)*
+
+Alasan:
+
+- ✔ Sinar miring memberi panas per luas yang lebih sedikit.
+- Es di kutub memantulkan bunyi. *(Bunyi tidak berkaitan dengan suhu.)*
+
+**Petunjuk:** Bandingkan senter tegak dan miring.
+
+### ip67 · HOTS [perlu diperiksa guru]
+
+> Fase bulan berubah dari sabit, setengah, hingga penuh.
+
+**Soal:** Apa penyebab utamanya?
+
+Jawaban:
+
+- ✔ Bagian bulan yang terkena matahari terlihat berbeda dari bumi saat bulan mengorbit.
+- Bayangan awan di bumi menutupi sebagian bulan secara bergiliran. *(Awan tidak membuat pola teratur.)*
+- Bulan menyala dan padam sendiri. *(Bulan bukan sumber cahaya.)*
+
+Alasan:
+
+- ✔ Posisi bulan terhadap bumi dan matahari berubah.
+- Bulan membesar lalu mengecil. *(Ukuran bulan tetap.)*
+
+**Petunjuk:** Apa yang berubah saat bulan mengelilingi bumi?
+
+### ip68 · HOTS [perlu diperiksa guru]
+
+> Lampu baterai di kamar Rudi tidak menyala. Baterainya dipindahkan ke senter, dan senter itu menyala. Lampunya dipasang di rangkaian lain, dan lampu itu juga menyala.
+
+**Soal:** Langkah pemeriksaan mana yang paling masuk akal berikutnya?
+
+Jawaban:
+
+- ✔ Periksa kabel dan sakelar, karena baterai dan lampunya terbukti baik.
+- Ganti baterainya berulang kali sampai lampu menyala. *(Baterai terbukti berfungsi di senter.)*
+- Ganti lampunya berkali-kali. *(Lampu terbukti menyala di rangkaian lain.)*
+
+Alasan:
+
+- ✔ Dengan menyingkirkan penyebab yang terbukti baik, sisanya diperiksa.
+- Rangkaian selalu rusak tanpa sebab. *(Setiap kerusakan punya sebab.)*
+
+**Petunjuk:** Apa yang belum diperiksa?
+
+### ip69 · HOTS [perlu diperiksa guru]
+
+> Seorang anak melihat dasar kolam tampak lebih dangkal daripada aslinya.
+
+**Soal:** Apa bahayanya dan penyebabnya?
+
+Jawaban:
+
+- ✔ Bisa salah menilai kedalaman, karena cahaya dibiaskan di permukaan air.
+- Aman, karena kolam memang sedangkal yang terlihat dari tepi. *(Kedalaman asli lebih besar daripada yang terlihat.)*
+- Mata menjadi rabun karena air. *(Pengaruhnya pada arah cahaya, bukan pada mata.)*
+
+Alasan:
+
+- ✔ Cahaya dari dasar berbelok saat keluar ke udara.
+- Dasar kolam naik sendiri. *(Dasar kolam tidak bergerak.)*
+
+**Petunjuk:** Apa yang terjadi pada cahaya di batas air?
+
+### ip70 · HOTS [perlu diperiksa guru]
+
+> Bumi mengorbit matahari dalam 1 tahun, porosnya miring. Saat belahan utara condong ke matahari, di sana musim panas.
+
+**Soal:** Apa yang terjadi di belahan selatan pada waktu itu?
+
+Jawaban:
+
+- ✔ Musim dingin, karena condong menjauhi matahari.
+- Musim panas juga, karena matahari sama. *(Kemiringan membuat sinar berbeda di dua belahan.)*
+- Tidak ada siang sama sekali di seluruh selatan. *(Hanya daerah kutub yang bisa gelap lama.)*
+
+Alasan:
+
+- ✔ Selatan menerima sinar lebih miring saat utara condong.
+- Jarak bumi ke matahari satu-satunya penyebab musim. *(Kemiringan poros adalah penyebab utamanya.)*
+
+**Petunjuk:** Jika belahan utara condong ke matahari, ke mana arah condong belahan selatan?
+
+### ip71 · MOTS [perlu diperiksa guru]
+
+> Alat A menghasilkan cahaya dan panas, alat B mengubah listrik menjadi gerak.
+
+**Soal:** Pasangan mana yang tepat?
+
+Jawaban:
+
+- ✔ A lampu pijar, B kipas angin.
+- A kipas angin, B lampu pijar. *(Terbalik: kipas menghasilkan gerak.)*
+- A setrika, B senter. *(Senter menghasilkan cahaya, bukan gerak.)*
+
+Alasan:
+
+- ✔ Perubahan energi tiap alat cocok dengan hasil kerjanya.
+- Semua alat listrik hanya menghasilkan panas. *(Alat listrik mengubah energi menjadi berbagai bentuk.)*
+
+**Petunjuk:** Apa hasil utama tiap alat?
+
+### ip72 · HOTS [perlu diperiksa guru]
+
+> Bayangan tongkat pukul 09.00 mengarah ke barat, dan pukul 15.00 mengarah ke timur.
+
+**Soal:** Apa penyebabnya?
+
+Jawaban:
+
+- ✔ Posisi matahari tampak berpindah dari timur ke barat karena rotasi bumi.
+- Tongkatnya berputar pelan sendiri mengikuti arah angin sepanjang hari. *(Tongkat tertancap diam.)*
+- Bumi berhenti berputar di siang hari. *(Bumi terus berputar.)*
+
+Alasan:
+
+- ✔ Bayangan selalu berada berlawanan dengan sumber cahaya.
+- Angin memindahkan bayangan. *(Bayangan tidak bisa didorong angin.)*
+
+**Petunjuk:** Di mana matahari pagi dan sore?
+
+### ip73 · HOTS [perlu diperiksa guru]
+
+> Dua planet: X dekat matahari dan berorbit 90 hari, Y jauh dan berorbit 12 tahun.
+
+**Soal:** Pola apa yang tampak?
+
+Jawaban:
+
+- ✔ Makin jauh dari matahari, makin lama satu kali orbit.
+- Makin besar planet, makin cepat orbitnya. *(Soal tidak memberi ukuran planet.)*
+- Orbit tidak terkait jarak. *(Data menunjukkan perbedaan mengikuti jarak.)*
+
+Alasan:
+
+- ✔ Lintasan yang jauh lebih panjang dan gerak lebih lambat.
+- Planet jauh selalu diam. *(Planet jauh tetap bergerak.)*
+
+**Petunjuk:** Bandingkan jarak dan waktu orbit.
