@@ -6,7 +6,7 @@ Isi dokumen ini sama dengan data `soal-singkat` di `prototipe/index.html`. Jika 
 
 Tanda ✔ adalah kunci. Teks dalam kurung adalah umpan balik yang dilihat pemain. Urutan pilihan diacak di dalam permainan. Level MOTS berarti menerapkan konsep, HOTS berarti menalar dua langkah atau lebih; label ini perkiraan Claude.
 
-## Hutan Angka: Belah Pecahan
+## Hutan Angka: Belah Pecahan (bilangan, pecahan, dan hitungan)
 
 ### a1 · MOTS [perlu diperiksa guru]
 
@@ -159,6 +159,1754 @@ Alasan:
 - Ada angka 5, jadi pecahannya memakai angka 5. *(Dengan cara itu kamu akan memilih 1/5, padahal 1/5 sama dengan 0,2.)*
 
 **Petunjuk:** Angka pertama di belakang koma berarti persepuluhan.
+
+### ha01 · MOTS [perlu diperiksa guru]
+
+> Pak Wira memotong satu roti menjadi 8 bagian sama besar. Dara makan 3 bagian.
+
+**Soal:** Bagian roti yang tersisa adalah …
+
+Jawaban:
+
+- ✔ 5/8
+- 3/8 *(Itu bagian yang sudah dimakan.)*
+- 5/3 *(Penyebutnya tetap banyak bagian seluruhnya, yaitu 8.)*
+
+Alasan:
+
+- ✔ Dari 8 bagian, 8 − 3 = 5 bagian masih ada.
+- Sisa dihitung dengan 8 + 3. *(Yang dimakan dikurangkan, bukan ditambahkan.)*
+
+**Petunjuk:** Berapa bagian seluruhnya?
+
+### ha02 · MOTS [perlu diperiksa guru]
+
+> Tika makan 2/6 kue. Dara makan 1/3 kue lain yang sama besar.
+
+**Soal:** Siapa yang makan lebih banyak?
+
+Jawaban:
+
+- ✔ sama banyak
+- Tika, karena angkanya 2 *(Bandingkan pecahan utuh, bukan pembilangnya saja.)*
+- Dara, karena penyebutnya lebih kecil *(Penyebut lebih kecil belum tentu lebih banyak bila pembilangnya berbeda.)*
+
+Alasan:
+
+- ✔ 2/6 disederhanakan menjadi 1/3.
+- Pecahan dengan angka lebih besar selalu lebih besar. *(2/6 dan 1/3 senilai.)*
+
+**Petunjuk:** Sederhanakan 2/6.
+
+### ha03 · MOTS [perlu diperiksa guru]
+
+> Di keranjang ada 12 apel. Seperempatnya merah.
+
+**Soal:** Banyak apel merah adalah …
+
+Jawaban:
+
+- ✔ 3
+- 4 *(4 adalah penyebut, bukan banyak apelnya.)*
+- 8 *(Itu 12 − 4, bukan seperempat dari 12.)*
+
+Alasan:
+
+- ✔ Seperempat dari 12 berarti 12 dibagi 4.
+- Seperempat berarti dikali 4. *(Seperempat berarti dibagi 4.)*
+
+**Petunjuk:** Bagi 12 menjadi 4 kelompok.
+
+### ha04 · HOTS [perlu diperiksa guru]
+
+> Sari membaca 1/2 buku pada hari Senin dan 1/4 buku pada hari Selasa.
+
+**Soal:** Bagian buku yang belum dibaca adalah …
+
+Jawaban:
+
+- ✔ 1/4
+- 3/4 *(Itu bagian yang sudah dibaca.)*
+- 2/6 *(Pecahan tidak dijumlahkan dengan menambah penyebut.)*
+
+Alasan:
+
+- ✔ 1/2 + 1/4 = 3/4, lalu 1 − 3/4 = 1/4.
+- Sisa buku selalu sama dengan bacaan hari Selasa. *(Harus dihitung dari seluruh buku.)*
+
+**Petunjuk:** Jumlahkan dulu yang sudah dibaca.
+
+### ha05 · MOTS [perlu diperiksa guru]
+
+> Dua potong pita masing-masing 2/5 meter dan 1/5 meter disambung tanpa tumpang tindih.
+
+**Soal:** Panjang pita sekarang adalah …
+
+Jawaban:
+
+- ✔ 3/5 meter
+- 3/10 meter *(Penyebut yang sama tidak ikut dijumlahkan.)*
+- 1/5 meter *(Itu selisihnya, padahal disambung.)*
+
+Alasan:
+
+- ✔ Penyebutnya sama, jadi pembilangnya saja dijumlahkan.
+- Penyebut dan pembilang selalu dijumlahkan. *(Penyebut menunjukkan ukuran bagian dan tetap.)*
+
+**Petunjuk:** Ukuran bagiannya sama.
+
+### ha06 · HOTS [perlu diperiksa guru]
+
+> Botol berisi 3/4 liter air. Dito menuang 2 gelas, masing-masing 1/8 liter.
+
+**Soal:** Air yang tersisa di botol adalah …
+
+Jawaban:
+
+- ✔ 1/2 liter
+- 5/8 liter *(Yang dituang dua gelas, bukan satu.)*
+- 1 liter *(Menuang mengurangi isi, bukan menambah.)*
+
+Alasan:
+
+- ✔ Dua gelas adalah 2/8 liter, dan 6/8 − 2/8 = 4/8.
+- Cukup kurangkan pembilangnya: 3 − 2 = 1, jadi sisanya 1/4. *(Penyebutnya harus disamakan dulu.)*
+
+**Petunjuk:** Ubah 3/4 menjadi perdelapanan.
+
+### ha07 · MOTS [perlu diperiksa guru]
+
+> Dara ingin menulis 0,5 sebagai pecahan.
+
+**Soal:** Pecahan yang senilai dengan 0,5 adalah …
+
+Jawaban:
+
+- ✔ 1/2
+- 1/5 *(1/5 sama dengan 0,2.)*
+- 5/1 *(5/1 sama dengan 5.)*
+
+Alasan:
+
+- ✔ 0,5 berarti 5/10, yang disederhanakan menjadi 1/2.
+- Angka di belakang koma menjadi penyebut. *(0,5 berarti lima persepuluh.)*
+
+**Petunjuk:** 0,5 dibaca lima persepuluh.
+
+### ha08 · HOTS [perlu diperiksa guru]
+
+> Tiga anak mengukur lompatan: Ana 1,4 m, Beni 1,35 m, Cici 1,08 m.
+
+**Soal:** Urutan dari yang terjauh adalah …
+
+Jawaban:
+
+- ✔ Ana, Beni, Cici
+- Beni, Ana, Cici *(1,4 sama dengan 1,40, lebih jauh daripada 1,35.)*
+- Cici, Beni, Ana *(Itu urutan dari yang terdekat.)*
+
+Alasan:
+
+- ✔ 1,40 lebih besar daripada 1,35, dan 1,35 lebih besar daripada 1,08.
+- Angka yang lebih panjang selalu lebih besar. *(1,35 lebih panjang tulisannya, tetapi lebih kecil daripada 1,4.)*
+
+**Petunjuk:** Tulis semuanya dengan dua angka di belakang koma.
+
+### ha09 · MOTS [perlu diperiksa guru]
+
+> Harga pensil Rp2.500 dan penghapus Rp1.500.
+
+**Soal:** Harga keduanya adalah …
+
+Jawaban:
+
+- ✔ Rp4.000
+- Rp1.000 *(Itu selisih harganya.)*
+- Rp3.000 *(Lima ratus dari tiap harga belum dihitung.)*
+
+Alasan:
+
+- ✔ Harga seluruhnya didapat dengan menjumlahkan.
+- Harga dua barang dicari dengan mengurangkan. *(Membeli dua barang berarti menjumlahkan.)*
+
+**Petunjuk:** Jumlahkan dua harga.
+
+### ha10 · HOTS [perlu diperiksa guru]
+
+> Ibu membawa Rp50.000 untuk membeli 3 telur asin seharga Rp4.000 per butir dan 1 kg beras Rp14.000.
+
+**Soal:** Uang kembaliannya adalah …
+
+Jawaban:
+
+- ✔ Rp24.000
+- Rp32.000 *(Telur asinnya tiga butir, bukan satu.)*
+- Rp26.000 *(Itu total belanja, bukan kembalian.)*
+
+Alasan:
+
+- ✔ Belanja 3 × 4.000 + 14.000 = 26.000, lalu dikurangkan dari 50.000.
+- Kembalian sama dengan total belanja. *(Kembalian adalah uang dikurangi belanja.)*
+
+**Petunjuk:** Hitung total belanja dulu.
+
+### ha11 · MOTS [perlu diperiksa guru]
+
+> Suhu pagi di puncak gunung 4°C. Malamnya turun 7°C.
+
+**Soal:** Suhu malam itu adalah …
+
+Jawaban:
+
+- ✔ −3°C
+- 3°C *(Turun 7 dari 4 melewati nol, jadi hasilnya negatif.)*
+- 11°C *(Suhu turun, bukan naik.)*
+
+Alasan:
+
+- ✔ Dari 4 turun 4 sampai nol, lalu turun 3 lagi.
+- Suhu tidak bisa di bawah nol. *(Suhu bisa negatif.)*
+
+**Petunjuk:** Bayangkan garis bilangan.
+
+### ha12 · HOTS [perlu diperiksa guru]
+
+> Lift berada di lantai 2, lalu turun 4 lantai, kemudian naik 7 lantai. Lantai bawah tanah ditulis negatif, dan ada lantai 0.
+
+**Soal:** Lift sekarang di lantai …
+
+Jawaban:
+
+- ✔ 5
+- 13 *(Gerakan turun harus dikurangkan.)*
+- −2 *(Itu posisi setelah turun, sebelum naik.)*
+
+Alasan:
+
+- ✔ 2 − 4 = −2, lalu −2 + 7 = 5.
+- Semua gerakan dijumlahkan tanpa melihat arah. *(Naik menambah, turun mengurangi.)*
+
+**Petunjuk:** Kerjakan satu gerakan setiap kali.
+
+### ha13 · MOTS [perlu diperiksa guru]
+
+> Hitung: 6 + 4 × 3.
+
+**Soal:** Hasilnya adalah …
+
+Jawaban:
+
+- ✔ 18
+- 30 *(Perkalian dikerjakan lebih dulu daripada penjumlahan.)*
+- 13 *(Itu 6 + 4 + 3, padahal ada perkalian.)*
+
+Alasan:
+
+- ✔ 4 × 3 = 12 dihitung dulu, lalu ditambah 6.
+- Operasi selalu dikerjakan dari kiri. *(Perkalian didahulukan.)*
+
+**Petunjuk:** Operasi mana yang didahulukan?
+
+### ha14 · HOTS [perlu diperiksa guru]
+
+> Dara punya 5 kantong, masing-masing berisi 6 kelereng. Ia memberikan 8 kelereng kepada Tika.
+
+**Soal:** Kalimat matematika yang tepat dan hasilnya adalah …
+
+Jawaban:
+
+- ✔ 5 × 6 − 8 = 22
+- 5 × (8 − 6) = 10 *(Yang diberikan dikurangkan dari seluruh kelereng, bukan dari isi kantong.)*
+- 5 + 6 − 8 = 3 *(Lima kantong berisi enam berarti perkalian.)*
+
+Alasan:
+
+- ✔ Cari seluruh kelereng dulu, baru kurangi yang diberikan.
+- Angka diurutkan saja sesuai cerita dan semuanya dijumlahkan. *(Arti ceritanya menentukan operasinya.)*
+
+**Petunjuk:** Berapa kelereng seluruhnya?
+
+### ha15 · MOTS [perlu diperiksa guru]
+
+> Pola: 3, 7, 11, 15, …
+
+**Soal:** Bilangan berikutnya adalah …
+
+Jawaban:
+
+- ✔ 19
+- 18 *(Selisihnya 4, bukan 3.)*
+- 30 *(Bilangan tidak dikali dua.)*
+
+Alasan:
+
+- ✔ Setiap bilangan bertambah 4.
+- Bilangan ganjil apa saja cocok. *(Harus mengikuti selisih yang tetap.)*
+
+**Petunjuk:** Hitung selisih dua bilangan berdekatan.
+
+### ha16 · HOTS [perlu diperiksa guru]
+
+> Batu di jalan diberi nomor 1, 4, 9, 16, 25, …
+
+**Soal:** Nomor batu berikutnya adalah …
+
+Jawaban:
+
+- ✔ 36
+- 34 *(Selisihnya bertambah: 3, 5, 7, 9, lalu 11.)*
+- 50 *(Nomornya tidak dikali dua.)*
+
+Alasan:
+
+- ✔ Itu bilangan kuadrat, dan berikutnya 6 × 6.
+- Selisihnya selalu 9. *(Selisihnya berubah tiap langkah.)*
+
+**Petunjuk:** 1 = 1 × 1, 4 = 2 × 2.
+
+### ha17 · MOTS [perlu diperiksa guru]
+
+> Panjang jembatan 247 meter.
+
+**Soal:** Jika dibulatkan ke puluhan terdekat menjadi …
+
+Jawaban:
+
+- ✔ 250 meter
+- 240 meter *(Satuannya 7, jadi dibulatkan ke atas.)*
+- 200 meter *(Itu pembulatan ke ratusan terdekat.)*
+
+Alasan:
+
+- ✔ Angka satuan 7 lebih dari 5, jadi puluhan naik.
+- Pembulatan selalu ke bawah. *(Satuan 5 atau lebih dibulatkan ke atas.)*
+
+**Petunjuk:** Lihat angka satuannya.
+
+### ha18 · HOTS [perlu diperiksa guru]
+
+> Dara membeli barang seharga Rp19.800, Rp30.200, dan Rp9.900.
+
+**Soal:** Taksiran total yang paling masuk akal adalah …
+
+Jawaban:
+
+- ✔ Rp60.000
+- Rp40.000 *(Dua harga pertama saja sudah sekitar Rp50.000.)*
+- Rp600.000 *(Itu sepuluh kali terlalu besar.)*
+
+Alasan:
+
+- ✔ Dibulatkan menjadi 20.000 + 30.000 + 10.000.
+- Taksiran berarti menebak angka bebas. *(Taksiran memakai pembulatan.)*
+
+**Petunjuk:** Bulatkan tiap harga ke puluhan ribu.
+
+### ha19 · MOTS [perlu diperiksa guru]
+
+> Pelajaran mulai pukul 07.15 dan selesai pukul 08.00.
+
+**Soal:** Lama pelajaran itu …
+
+Jawaban:
+
+- ✔ 45 menit
+- 85 menit *(Satu jam adalah 60 menit, bukan 100.)*
+- 15 menit *(Itu menit saat mulai.)*
+
+Alasan:
+
+- ✔ Dari 07.15 ke 08.00 ada 60 − 15 menit.
+- Jam dikurangi seperti bilangan biasa: 800 − 715. *(Satu jam hanya 60 menit.)*
+
+**Petunjuk:** Berapa menit lagi menuju pukul 08.00?
+
+### ha20 · HOTS [perlu diperiksa guru]
+
+> Dara berjalan 20 menit ke perpustakaan, membaca 1 jam 10 menit, lalu pulang 25 menit. Ia berangkat pukul 14.00.
+
+**Soal:** Pukul berapa ia tiba di rumah?
+
+Jawaban:
+
+- ✔ 15.55
+- 15.30 *(Perjalanan pulang belum ditambahkan.)*
+- 16.55 *(Seluruhnya 115 menit, kurang dari dua jam, jadi belum lewat pukul 16.00.)*
+
+Alasan:
+
+- ✔ 20 + 70 + 25 = 115 menit, yaitu 1 jam 55 menit.
+- 1 jam 10 menit sama dengan 110 menit. *(Satu jam adalah 60 menit.)*
+
+**Petunjuk:** Ubah semua menjadi menit.
+
+### ha21 · MOTS [perlu diperiksa guru]
+
+> Tali sepanjang 2 meter.
+
+**Soal:** Panjangnya dalam sentimeter adalah …
+
+Jawaban:
+
+- ✔ 200 cm
+- 20 cm *(1 meter sama dengan 100 cm.)*
+- 2.000 cm *(2.000 adalah milimeternya.)*
+
+Alasan:
+
+- ✔ 2 × 100 cm.
+- 1 meter sama dengan 10 cm. *(1 meter sama dengan 100 cm.)*
+
+**Petunjuk:** Berapa cm dalam 1 meter?
+
+### ha22 · HOTS [perlu diperiksa guru]
+
+> Sebuah ember berisi 5 liter air. Isinya dituang ke botol berukuran 500 mL.
+
+**Soal:** Banyak botol yang terisi penuh adalah …
+
+Jawaban:
+
+- ✔ 10
+- 100 *(5 liter adalah 5.000 mL, bukan 50.000 mL.)*
+- 2 *(Botol 500 mL lebih kecil daripada 1 liter, jadi jumlahnya lebih dari 5.)*
+
+Alasan:
+
+- ✔ 5.000 mL dibagi 500 mL.
+- Liter dan mL bisa langsung dibagi: 500 : 5. *(Satuannya harus disamakan.)*
+
+**Petunjuk:** Ubah liter ke mL.
+
+### ha23 · MOTS [perlu diperiksa guru]
+
+> Dari 100 pohon, 25 pohon jati.
+
+**Soal:** Persentase pohon jati adalah …
+
+Jawaban:
+
+- ✔ 25%
+- 75% *(Itu pohon yang bukan jati.)*
+- 4% *(4 adalah banyak kelompok 25, bukan persennya.)*
+
+Alasan:
+
+- ✔ Persen berarti per seratus.
+- Persen dihitung 100 dibagi 25. *(Itu tidak menghasilkan bagian per seratus.)*
+
+**Petunjuk:** Persen artinya per seratus.
+
+### ha24 · HOTS [perlu diperiksa guru]
+
+> Harga tas Rp80.000 mendapat potongan 25%.
+
+**Soal:** Harga setelah potongan adalah …
+
+Jawaban:
+
+- ✔ Rp60.000
+- Rp55.000 *(Potongan 25% bukan potongan Rp25.000.)*
+- Rp20.000 *(Itu besar potongannya.)*
+
+Alasan:
+
+- ✔ 25% dari 80.000 adalah 20.000, lalu dikurangkan.
+- 25% selalu berarti Rp25.000. *(Persen bergantung harga awal.)*
+
+**Petunjuk:** 25% sama dengan seperempat.
+
+### ha25 · MOTS [perlu diperiksa guru]
+
+> Dara membagi 24 biji untuk 6 pot sama banyak.
+
+**Soal:** Banyak biji tiap pot adalah …
+
+Jawaban:
+
+- ✔ 4
+- 18 *(Itu 24 − 6, padahal dibagi sama banyak.)*
+- 144 *(Itu 24 × 6.)*
+
+Alasan:
+
+- ✔ Dibagi sama banyak berarti 24 : 6.
+- Dibagi sama banyak berarti dikurangi sekali. *(Pembagian membagi ke semua pot.)*
+
+**Petunjuk:** Operasi apa untuk membagi rata?
+
+### ha26 · HOTS [perlu diperiksa guru]
+
+> 50 anak akan naik perahu. Satu perahu memuat 8 anak.
+
+**Soal:** Perahu paling sedikit yang diperlukan adalah …
+
+Jawaban:
+
+- ✔ 7
+- 6 *(Enam perahu hanya memuat 48 anak, masih ada 2 yang tertinggal.)*
+- 8 *(Tujuh perahu sudah cukup memuat 56 anak.)*
+
+Alasan:
+
+- ✔ 50 : 8 bersisa 2, dan sisa itu tetap perlu satu perahu.
+- Sisa pembagian selalu diabaikan. *(Anak yang tersisa tetap harus naik.)*
+
+**Petunjuk:** Apakah 6 perahu cukup?
+
+### ha27 · MOTS [perlu diperiksa guru]
+
+> Satu kotak berisi 12 kapur. Ada 5 kotak.
+
+**Soal:** Banyak kapur seluruhnya adalah …
+
+Jawaban:
+
+- ✔ 60
+- 17 *(Itu 12 + 5, padahal ada 5 kelompok berisi 12.)*
+- 7 *(Itu 12 − 5.)*
+
+Alasan:
+
+- ✔ 5 kelompok yang masing-masing 12 dihitung dengan perkalian.
+- Seluruhnya selalu dicari dengan penjumlahan dua angka di soal. *(Arti ceritanya menentukan operasinya.)*
+
+**Petunjuk:** Jumlahkan 12 sebanyak 5 kali.
+
+### ha28 · HOTS [perlu diperiksa guru]
+
+> Lampu merah menyala setiap 6 detik dan lampu biru setiap 8 detik. Sekarang keduanya menyala bersamaan.
+
+**Soal:** Keduanya menyala bersamaan lagi setelah …
+
+Jawaban:
+
+- ✔ 24 detik
+- 14 detik *(14 bukan kelipatan 6 maupun 8.)*
+- 48 detik *(Itu bersamaan juga, tetapi bukan yang pertama.)*
+
+Alasan:
+
+- ✔ 24 adalah kelipatan persekutuan terkecil dari 6 dan 8.
+- Jawabannya selalu hasil kali kedua bilangan. *(Bisa ada kelipatan bersama yang lebih kecil.)*
+
+**Petunjuk:** Tulis kelipatan 6 dan 8.
+
+### ha29 · MOTS [perlu diperiksa guru]
+
+> Bilangan 4.305 dibaca empat ribu tiga ratus lima.
+
+**Soal:** Nilai angka 3 pada bilangan itu adalah …
+
+Jawaban:
+
+- ✔ 300
+- 30 *(Angka 3 berada di tempat ratusan.)*
+- 3.000 *(Tempat ribuan diisi angka 4.)*
+
+Alasan:
+
+- ✔ Angka 3 berada pada tempat ratusan.
+- Nilai angka selalu sama dengan angkanya. *(Nilai bergantung tempatnya.)*
+
+**Petunjuk:** Urutkan: ribuan, ratusan, puluhan, satuan.
+
+### ha30 · HOTS [perlu diperiksa guru]
+
+> Dara punya kartu 5, 0, 8, dan 2.
+
+**Soal:** Bilangan empat angka terkecil yang bisa dibuat, tanpa diawali 0, adalah …
+
+Jawaban:
+
+- ✔ 2.058
+- 0258 *(Bilangan tidak boleh diawali 0.)*
+- 2.085 *(Masih ada susunan yang lebih kecil, yaitu 2.058.)*
+
+Alasan:
+
+- ✔ Mulai dengan angka bukan nol terkecil, lalu urutkan sisanya dari kecil.
+- Angka terbesar ditaruh di depan agar kecil. *(Angka depan yang besar membuat bilangan besar.)*
+
+**Petunjuk:** Angka apa yang boleh di depan?
+
+### ha31 · MOTS [perlu diperiksa guru]
+
+> Tiga bilangan: −5, 2, dan −1.
+
+**Soal:** Bilangan yang paling kecil adalah …
+
+Jawaban:
+
+- ✔ −5
+- −1 *(Pada garis bilangan, −1 berada di kanan −5.)*
+- 2 *(2 positif dan paling besar.)*
+
+Alasan:
+
+- ✔ −5 berada paling kiri pada garis bilangan.
+- Tanda negatif tidak memengaruhi besar bilangan. *(Bilangan negatif lebih kecil dari positif.)*
+
+**Petunjuk:** Gambar garis bilangan.
+
+### ha32 · HOTS [perlu diperiksa guru]
+
+> Dalam permainan, jawaban benar bernilai 5 dan jawaban salah bernilai −2. Tika benar 6 dan salah 4.
+
+**Soal:** Nilai Tika adalah …
+
+Jawaban:
+
+- ✔ 22
+- 38 *(Jawaban salah mengurangi, bukan menambah.)*
+- 30 *(Nilai jawaban salah belum dihitung.)*
+
+Alasan:
+
+- ✔ 6 × 5 = 30 dan 4 × (−2) = −8, jumlahnya 22.
+- Salah tidak berpengaruh karena nilainya negatif. *(Nilai negatif mengurangi jumlah.)*
+
+**Petunjuk:** Hitung benar dan salah terpisah.
+
+### ha33 · MOTS [perlu diperiksa guru]
+
+> Pecahan 6/9.
+
+**Soal:** Bentuk paling sederhananya adalah …
+
+Jawaban:
+
+- ✔ 2/3
+- 3/2 *(Pembilang dan penyebut tertukar.)*
+- 1/3 *(6 dibagi 3 adalah 2, bukan 1.)*
+
+Alasan:
+
+- ✔ Pembilang dan penyebut sama-sama dibagi 3.
+- Kurangi keduanya dengan 3: 3/6. *(Menyederhanakan memakai pembagian, bukan pengurangan.)*
+
+**Petunjuk:** Bilangan apa yang membagi 6 dan 9?
+
+### ha34 · HOTS [perlu diperiksa guru]
+
+> Kebun dibagi: 2/5 ditanami cabai, 1/5 tomat, sisanya bayam. Luas kebun 100 m².
+
+**Soal:** Luas tanaman bayam adalah …
+
+Jawaban:
+
+- ✔ 40 m²
+- 60 m² *(Itu luas cabai dan tomat.)*
+- 20 m² *(Itu luas tomat.)*
+
+Alasan:
+
+- ✔ Sisanya 2/5, dan 2/5 dari 100 adalah 40.
+- Sisa kebun selalu setengah. *(Harus dihitung dari bagian yang terpakai.)*
+
+**Petunjuk:** Berapa bagian untuk bayam?
+
+### ha35 · MOTS [perlu diperiksa guru]
+
+> 1 1/2 kue dipotong menjadi potongan setengahan.
+
+**Soal:** Banyak potongan setengah adalah …
+
+Jawaban:
+
+- ✔ 3
+- 2 *(Satu kue saja sudah 2 potong, masih ada setengah lagi.)*
+- 6 *(Potongannya setengah, bukan seperempat.)*
+
+Alasan:
+
+- ✔ 1 1/2 sama dengan 3/2, yaitu tiga setengahan.
+- 1 1/2 sama dengan 1/3. *(1 1/2 lebih dari satu.)*
+
+**Petunjuk:** Satu kue berisi berapa setengahan?
+
+### ha36 · HOTS [perlu diperiksa guru]
+
+> Dara punya 3/4 kg gula. Satu adonan memerlukan 1/8 kg.
+
+**Soal:** Banyak adonan yang bisa dibuat adalah …
+
+Jawaban:
+
+- ✔ 6
+- 3 *(Itu hanya pembilang 3/4.)*
+- 8 *(8 adonan memerlukan 1 kg.)*
+
+Alasan:
+
+- ✔ 3/4 sama dengan 6/8, berisi enam bagian 1/8.
+- Dibagi berarti 1/8 dikali 3/4. *(Yang dicari berapa 1/8 ada di dalam 3/4.)*
+
+**Petunjuk:** Ubah 3/4 menjadi perdelapanan.
+
+### ha37 · MOTS [perlu diperiksa guru]
+
+> Satu resep memerlukan 1/3 gelas santan. Dara membuat 2 resep.
+
+**Soal:** Santan yang diperlukan adalah …
+
+Jawaban:
+
+- ✔ 2/3 gelas
+- 2/6 gelas *(Penyebut tidak ikut dikali.)*
+- 1/6 gelas *(Dua resep memerlukan lebih banyak, bukan lebih sedikit.)*
+
+Alasan:
+
+- ✔ 2 × 1/3 = 2/3.
+- Dua resep berarti dibagi 2. *(Dua resep berarti dikali 2.)*
+
+**Petunjuk:** Jumlahkan 1/3 dan 1/3.
+
+### ha38 · HOTS [perlu diperiksa guru]
+
+> Dari 30 anak, 2/3 suka membaca. Dari yang suka membaca, setengahnya suka komik.
+
+**Soal:** Banyak anak yang suka membaca komik adalah …
+
+Jawaban:
+
+- ✔ 10
+- 15 *(Setengahnya diambil dari yang suka membaca, bukan dari 30.)*
+- 20 *(Itu yang suka membaca.)*
+
+Alasan:
+
+- ✔ 2/3 dari 30 adalah 20, lalu setengahnya 10.
+- Setengahnya dihitung dari semua 30 anak. *(Setengahnya diambil dari 20 anak yang suka membaca.)*
+
+**Petunjuk:** Cari dulu yang suka membaca.
+
+### ha39 · MOTS [perlu diperiksa guru]
+
+> Bilangan 0,75.
+
+**Soal:** Dalam bentuk persen menjadi …
+
+Jawaban:
+
+- ✔ 75%
+- 7,5% *(Koma digeser dua tempat, bukan satu.)*
+- 0,75% *(Angka desimal harus dikali 100.)*
+
+Alasan:
+
+- ✔ 0,75 × 100% = 75%.
+- Desimal dan persen ditulis sama saja. *(Persen berarti per seratus.)*
+
+**Petunjuk:** Berapa per seratus nilainya?
+
+### ha40 · HOTS [perlu diperiksa guru]
+
+> Tiga toko memberi potongan untuk sandal yang harganya sama: toko A 1/4 harga, toko B 20%, toko C 0,3 dari harga.
+
+**Soal:** Toko yang potongannya paling besar adalah …
+
+Jawaban:
+
+- ✔ Toko C
+- Toko A *(1/4 sama dengan 25%, masih di bawah 30%.)*
+- Toko B *(20% adalah yang paling kecil.)*
+
+Alasan:
+
+- ✔ Ketiganya menjadi 25%, 20%, dan 30%.
+- Angka 4 pada 1/4 paling besar, jadi potongannya terbesar. *(Ubah dulu ke bentuk yang sama.)*
+
+**Petunjuk:** Ubah semuanya ke persen.
+
+### ha41 · MOTS [perlu diperiksa guru]
+
+> 3,5 kg beras ditambah 1,25 kg beras.
+
+**Soal:** Berat seluruhnya adalah …
+
+Jawaban:
+
+- ✔ 4,75 kg
+- 1,60 kg *(Koma harus sejajar saat menjumlahkan.)*
+- 4,30 kg *(0,5 sama dengan 0,50, lalu ditambah 0,25.)*
+
+Alasan:
+
+- ✔ 3,50 + 1,25 dengan koma sejajar.
+- Angka belakang koma dijumlahkan sebagai 5 + 25 = 30. *(0,5 berarti 50 perseratus.)*
+
+**Petunjuk:** Tulis 3,50.
+
+### ha42 · HOTS [perlu diperiksa guru]
+
+> Dari tali sepanjang 10 m, Dara memotong 4 potong, masing-masing 1,75 m.
+
+**Soal:** Sisa tali adalah …
+
+Jawaban:
+
+- ✔ 3 m
+- 7 m *(Itu panjang yang terpakai.)*
+- 8,25 m *(Potongannya empat, bukan satu.)*
+
+Alasan:
+
+- ✔ 4 × 1,75 = 7, lalu 10 − 7 = 3.
+- 4 potong berarti 1,75 + 4. *(Empat potong berarti dikali 4.)*
+
+**Petunjuk:** Hitung panjang empat potongan.
+
+### ha43 · MOTS [perlu diperiksa guru]
+
+> Sebuah petak persegi panjang terdiri dari 4 baris, tiap baris 7 pohon.
+
+**Soal:** Banyak pohon adalah …
+
+Jawaban:
+
+- ✔ 28
+- 11 *(Itu 4 + 7, padahal ada 4 baris berisi 7.)*
+- 22 *(Itu 2 × (4 + 7), cara menghitung keliling, bukan banyak pohon.)*
+
+Alasan:
+
+- ✔ Susunan baris dan kolom dihitung dengan perkalian.
+- Banyak pohon sama dengan banyak baris. *(Tiap baris berisi 7 pohon.)*
+
+**Petunjuk:** Bayangkan 4 baris berisi 7.
+
+### ha44 · HOTS [perlu diperiksa guru]
+
+> Dara memikirkan sebuah bilangan. Dikali 3, lalu ditambah 5, hasilnya 26.
+
+**Soal:** Bilangan itu adalah …
+
+Jawaban:
+
+- ✔ 7
+- 31 *(Kebalikan dari ditambah 5 adalah dikurangi 5.)*
+- 63 *(Kebalikan dari dikali 3 adalah dibagi 3.)*
+
+Alasan:
+
+- ✔ 26 − 5 = 21, lalu 21 : 3 = 7.
+- Kerjakan lagi operasi yang sama pada 26. *(Untuk mencari awal, operasinya dibalik.)*
+
+**Petunjuk:** Mundur dari 26.
+
+### ha45 · MOTS [perlu diperiksa guru]
+
+> Timbangan seimbang: di kiri sebuah batu dan 2 kg, di kanan 9 kg.
+
+**Soal:** Berat batu adalah …
+
+Jawaban:
+
+- ✔ 7 kg
+- 11 kg *(Beban 2 kg dikurangkan dari 9 kg.)*
+- 9 kg *(Di kiri juga ada 2 kg.)*
+
+Alasan:
+
+- ✔ Batu + 2 = 9, jadi batu = 9 − 2.
+- Timbangan seimbang berarti batu sama dengan 2 kg. *(Jumlah kiri sama dengan jumlah kanan.)*
+
+**Petunjuk:** Apa yang membuat kiri sama dengan kanan?
+
+### ha46 · HOTS [perlu diperiksa guru]
+
+> Dua apel dan satu jeruk beratnya 500 g. Berat tiap apel 180 g.
+
+**Soal:** Berat satu jeruk adalah …
+
+Jawaban:
+
+- ✔ 140 g
+- 320 g *(Apelnya dua, bukan satu.)*
+- 360 g *(Itu berat dua apel.)*
+
+Alasan:
+
+- ✔ 2 × 180 = 360, lalu 500 − 360 = 140.
+- Berat jeruk sama dengan setengah berat seluruhnya. *(Tidak ada petunjuk begitu.)*
+
+**Petunjuk:** Hitung berat dua apel.
+
+### ha47 · MOTS [perlu diperiksa guru]
+
+> Rata-rata dari 6, 8, dan 10.
+
+**Soal:** Nilainya adalah …
+
+Jawaban:
+
+- ✔ 8
+- 24 *(Itu jumlahnya, belum dibagi.)*
+- 10 *(Itu nilai terbesar.)*
+
+Alasan:
+
+- ✔ 24 dibagi banyak data, yaitu 3.
+- Rata-rata selalu angka terbesar. *(Rata-rata berada di antara data.)*
+
+**Petunjuk:** Jumlahkan lalu bagi tiga.
+
+### ha48 · HOTS [perlu diperiksa guru]
+
+> Nilai Beni pada tiga ulangan 70, 80, dan 75. Ia ingin rata-rata 80 setelah ulangan keempat.
+
+**Soal:** Nilai ulangan keempat yang diperlukan adalah …
+
+Jawaban:
+
+- ✔ 95
+- 80 *(Dengan 80, rata-ratanya baru 76,25.)*
+- 85 *(Dengan 85, rata-ratanya 77,5.)*
+
+Alasan:
+
+- ✔ Jumlah yang diperlukan 4 × 80 = 320, sedangkan sudah ada 225.
+- Nilai keempat sama dengan target rata-rata. *(Nilai sebelumnya di bawah 80 harus ditutup.)*
+
+**Petunjuk:** Berapa jumlah empat nilai jika rata-ratanya 80?
+
+### ha49 · MOTS [perlu diperiksa guru]
+
+> Pukul 09.00 jarum pendek menunjuk 9 dan jarum panjang menunjuk 12.
+
+**Soal:** Sudut antara kedua jarum adalah …
+
+Jawaban:
+
+- ✔ 90°
+- 9° *(Tiap angka jam berjarak 30°, bukan 1°.)*
+- 180° *(Itu sudut lurus, seperti pukul 06.00.)*
+
+Alasan:
+
+- ✔ Selisih 3 angka, masing-masing 30°.
+- Sudutnya sama dengan angka jamnya. *(Angka jam bukan ukuran derajat.)*
+
+**Petunjuk:** Satu putaran 360° dibagi 12.
+
+### ha50 · HOTS [perlu diperiksa guru]
+
+> Sebuah pagar lurus 20 m dipasangi tiang setiap 4 m, termasuk di kedua ujung.
+
+**Soal:** Banyak tiang yang diperlukan adalah …
+
+Jawaban:
+
+- ✔ 6
+- 5 *(Itu banyak jaraknya. Ujung awal juga perlu tiang.)*
+- 4 *(Jaraknya 4 m, bukan banyak tiangnya.)*
+
+Alasan:
+
+- ✔ Ada 5 jarak, dan tiang selalu satu lebih banyak pada pagar lurus.
+- Tiang sama banyak dengan jarak. *(Di ujung awal ada tambahan satu tiang.)*
+
+**Petunjuk:** Gambar tiang di 0, 4, 8, dan seterusnya.
+
+### ha51 · MOTS [perlu diperiksa guru]
+
+> Di hutan ada 45 burung. Terbang 18 ekor.
+
+**Soal:** Burung yang masih ada adalah …
+
+Jawaban:
+
+- ✔ 27
+- 63 *(Burung yang terbang mengurangi jumlah.)*
+- 33 *(Periksa: 33 + 18 = 51, bukan 45.)*
+
+Alasan:
+
+- ✔ Yang pergi dikurangkan dari jumlah awal.
+- Terbang berarti ditambahkan. *(Yang terbang tidak ada lagi di tempat.)*
+
+**Petunjuk:** Bertambah atau berkurang?
+
+### ha52 · HOTS [perlu diperiksa guru]
+
+> Di kebun ada 36 pohon mangga. Pohon jambu 12 lebih sedikit daripada mangga.
+
+**Soal:** Jumlah seluruh pohon adalah …
+
+Jawaban:
+
+- ✔ 60
+- 48 *(Itu 36 + 12. Banyak jambu 36 − 12 = 24, lalu dijumlahkan dengan mangga.)*
+- 24 *(Itu banyak pohon jambu saja.)*
+
+Alasan:
+
+- ✔ Jambu 24 pohon, ditambah mangga 36 pohon.
+- Kata lebih berarti selalu dijumlahkan. *("Lebih sedikit" berarti dikurangi.)*
+
+**Petunjuk:** Cari banyak pohon jambu dulu.
+
+### ha53 · MOTS [perlu diperiksa guru]
+
+> Harga 1 buku Rp3.000.
+
+**Soal:** Harga 6 buku adalah …
+
+Jawaban:
+
+- ✔ Rp18.000
+- Rp9.000 *(Itu 3.000 + 6.000, bukan 6 buku.)*
+- Rp2.000 *(Enam buku lebih mahal daripada satu.)*
+
+Alasan:
+
+- ✔ 6 × 3.000.
+- Harga 6 buku adalah 3.000 : 6. *(Makin banyak buku, makin besar harganya.)*
+
+**Petunjuk:** Enam kali harga satu buku.
+
+### ha54 · HOTS [perlu diperiksa guru]
+
+> Satu bungkus berisi 4 pensil seharga Rp10.000. Pensil satuan dijual Rp3.000 per batang.
+
+**Soal:** Cara paling hemat membeli 8 pensil adalah …
+
+Jawaban:
+
+- ✔ 2 bungkus
+- 8 satuan *(Delapan satuan Rp24.000, lebih mahal daripada Rp20.000.)*
+- 1 bungkus dan 4 satuan *(Totalnya Rp22.000, masih lebih mahal.)*
+
+Alasan:
+
+- ✔ Dua bungkus hanya Rp20.000.
+- Membeli satuan selalu lebih murah. *(Bandingkan total harganya.)*
+
+**Petunjuk:** Hitung harga tiap cara.
+
+### ha55 · MOTS [perlu diperiksa guru]
+
+> Bilangan: 2, 4, 8, 16, …
+
+**Soal:** Bilangan berikutnya adalah …
+
+Jawaban:
+
+- ✔ 32
+- 18 *(Selisihnya tidak tetap 2.)*
+- 24 *(Polanya dikali dua, bukan ditambah 8.)*
+
+Alasan:
+
+- ✔ Setiap bilangan dua kali sebelumnya.
+- Selisihnya selalu 8. *(Selisihnya 2, 4, 8.)*
+
+**Petunjuk:** Bandingkan 4 dengan 2.
+
+### ha56 · HOTS [perlu diperiksa guru]
+
+> Pak Wira menyusun batu: susunan pertama 5 batu, kedua 8, ketiga 11.
+
+**Soal:** Banyak batu pada susunan ke-10 adalah …
+
+Jawaban:
+
+- ✔ 32
+- 50 *(Batu tidak dikali 10 dari susunan pertama.)*
+- 35 *(Dari susunan 1 ke 10 ada 9 langkah, bukan 10.)*
+
+Alasan:
+
+- ✔ 5 ditambah 9 langkah, tiap langkah 3.
+- Susunan ke-10 sama dengan 10 × 3. *(Susunan pertama sudah 5 batu.)*
+
+**Petunjuk:** Berapa langkah dari susunan 1 ke 10?
+
+### ha57 · MOTS [perlu diperiksa guru]
+
+> Jarak desa ke sungai 1,5 km.
+
+**Soal:** Dalam meter jaraknya …
+
+Jawaban:
+
+- ✔ 1.500 m
+- 150 m *(1 km adalah 1.000 m.)*
+- 15.000 m *(Terlalu besar sepuluh kali.)*
+
+Alasan:
+
+- ✔ 1,5 × 1.000 m.
+- 1 km sama dengan 100 m. *(1 km sama dengan 1.000 m.)*
+
+**Petunjuk:** Berapa meter dalam 1 km?
+
+### ha58 · HOTS [perlu diperiksa guru]
+
+> Dara berjalan mengelilingi lapangan persegi bersisi 25 m sebanyak 3 putaran.
+
+**Soal:** Jarak yang ditempuh adalah …
+
+Jawaban:
+
+- ✔ 300 m
+- 100 m *(Itu satu putaran saja.)*
+- 75 m *(Satu putaran melewati empat sisi.)*
+
+Alasan:
+
+- ✔ Satu putaran 4 × 25 m, lalu dikali 3.
+- Satu putaran sama dengan satu sisi. *(Persegi punya empat sisi.)*
+
+**Petunjuk:** Berapa sisi yang dilewati satu putaran?
+
+### ha59 · MOTS [perlu diperiksa guru]
+
+> Ubin persegi bersisi 1 satuan menutupi lantai berukuran 6 satuan kali 5 satuan.
+
+**Soal:** Banyak ubin yang diperlukan adalah …
+
+Jawaban:
+
+- ✔ 30
+- 11 *(Itu 6 + 5.)*
+- 22 *(Itu keliling lantai, bukan isinya.)*
+
+Alasan:
+
+- ✔ Luas lantai 6 × 5.
+- Ubin dihitung dari panjang sisi luar. *(Ubin menutup seluruh permukaan.)*
+
+**Petunjuk:** Ada berapa baris dan berapa ubin per baris?
+
+### ha60 · HOTS [perlu diperiksa guru]
+
+> Dua petak berkeliling sama, 20 m. Petak A persegi. Petak B berukuran 7 m × 3 m.
+
+**Soal:** Petak mana yang lebih luas?
+
+Jawaban:
+
+- ✔ Petak A
+- Petak B *(Luas B 21 m², sedangkan A 25 m².)*
+- keduanya sama luas *(Keliling sama belum tentu luasnya sama.)*
+
+Alasan:
+
+- ✔ Sisi A 5 m sehingga luasnya 25 m².
+- Keliling sama berarti luas sama. *(Bentuknya memengaruhi luas.)*
+
+**Petunjuk:** Cari sisi persegi dari kelilingnya.
+
+### ha61 · MOTS [perlu diperiksa guru]
+
+> Dadu memiliki angka 1 sampai 6.
+
+**Soal:** Peluang muncul angka genap adalah …
+
+Jawaban:
+
+- ✔ 3/6
+- 1/6 *(Angka genap ada tiga, bukan satu.)*
+- 2/6 *(2, 4, dan 6 ada tiga angka.)*
+
+Alasan:
+
+- ✔ Ada 3 angka genap dari 6 kemungkinan.
+- Peluang genap sama dengan angka terbesar. *(Peluang membandingkan kejadian dengan semua kemungkinan.)*
+
+**Petunjuk:** Sebutkan angka genapnya.
+
+### ha62 · HOTS [perlu diperiksa guru]
+
+> Kantong A berisi 2 bola merah dari 5 bola. Kantong B berisi 3 bola merah dari 10 bola.
+
+**Soal:** Kantong yang memberi peluang lebih besar untuk mengambil bola merah adalah …
+
+Jawaban:
+
+- ✔ kantong A
+- kantong B *(3/10 lebih kecil daripada 4/10.)*
+- keduanya sama *(2/5 sama dengan 4/10, bukan 3/10.)*
+
+Alasan:
+
+- ✔ 2/5 = 4/10, lebih besar daripada 3/10.
+- Bola merah lebih banyak selalu berarti peluang lebih besar. *(Banyak seluruh bola juga diperhitungkan.)*
+
+**Petunjuk:** Samakan penyebutnya.
+
+### ha63 · MOTS [perlu diperiksa guru]
+
+> Dalam tabel, Senin terkumpul 12 botol bekas dan Selasa 19 botol.
+
+**Soal:** Selisihnya adalah …
+
+Jawaban:
+
+- ✔ 7
+- 31 *(Itu jumlahnya.)*
+- 12 *(Itu banyak botol hari Senin.)*
+
+Alasan:
+
+- ✔ Selisih dicari dengan 19 − 12.
+- Selisih berarti menambahkan. *(Selisih adalah hasil pengurangan.)*
+
+**Petunjuk:** Berapa lebih banyak hari Selasa?
+
+### ha64 · HOTS [perlu diperiksa guru]
+
+> Tabel hasil panen: Senin 15 kg, Selasa 25 kg, Rabu 20 kg, Kamis 40 kg.
+
+**Soal:** Pernyataan yang benar adalah …
+
+Jawaban:
+
+- ✔ panen Kamis sama dengan Senin ditambah Selasa
+- panen Rabu dua kali panen Senin *(Dua kali 15 adalah 30, bukan 20.)*
+- panen naik setiap hari *(Dari Selasa ke Rabu panen turun.)*
+
+Alasan:
+
+- ✔ 15 + 25 = 40, sama dengan panen Kamis.
+- Hari terakhir selalu paling banyak dan itu cukup sebagai bukti. *(Tiap pernyataan harus dihitung.)*
+
+**Petunjuk:** Periksa tiap pernyataan dengan angka di tabel.
+
+### ha65 · MOTS [perlu diperiksa guru]
+
+> Dara membaca 15 halaman setiap hari.
+
+**Soal:** Dalam satu minggu ia membaca …
+
+Jawaban:
+
+- ✔ 105 halaman
+- 75 halaman *(Satu minggu ada 7 hari, bukan 5.)*
+- 22 halaman *(Itu 15 + 7.)*
+
+Alasan:
+
+- ✔ 7 × 15.
+- Satu minggu sama dengan 10 hari. *(Satu minggu 7 hari.)*
+
+**Petunjuk:** Berapa hari dalam seminggu?
+
+### ha66 · HOTS [perlu diperiksa guru]
+
+> Sebuah buku tebalnya 120 halaman. Dara sudah membaca 45 halaman dan ingin menyelesaikan sisanya dalam 5 hari.
+
+**Soal:** Halaman yang perlu dibaca tiap hari adalah …
+
+Jawaban:
+
+- ✔ 15
+- 24 *(Yang dibagi hanya halaman yang belum dibaca.)*
+- 9 *(Itu 45 : 5, halaman yang sudah dibaca.)*
+
+Alasan:
+
+- ✔ Sisa 75 halaman dibagi 5 hari.
+- Semua halaman selalu dibagi banyak hari. *(Yang sudah dibaca tidak perlu diulang.)*
+
+**Petunjuk:** Berapa halaman yang tersisa?
+
+### ha67 · MOTS [perlu diperiksa guru]
+
+> Semua anak di kelas Dara akan duduk berpasangan, dan tidak boleh ada yang sendirian.
+
+**Soal:** Banyak anak yang mungkin adalah …
+
+Jawaban:
+
+- ✔ 28
+- 27 *(27 dibagi 2 bersisa 1, jadi satu anak sendirian.)*
+- 31 *(31 dibagi 2 bersisa 1, jadi satu anak sendirian.)*
+
+Alasan:
+
+- ✔ 28 habis dibagi 2, jadi semua anak mendapat pasangan.
+- Semua bilangan habis dibagi 2. *(7 dibagi 2 bersisa 1.)*
+
+**Petunjuk:** Bilangan mana yang habis dibagi 2?
+
+### ha68 · HOTS [perlu diperiksa guru]
+
+> Dara menjumlahkan dua bilangan ganjil, misalnya 7 + 5, lalu 9 + 3.
+
+**Soal:** Kesimpulan yang berlaku untuk jumlah dua bilangan ganjil adalah …
+
+Jawaban:
+
+- ✔ selalu genap
+- selalu ganjil *(Contoh 7 + 5 = 12 sudah genap.)*
+- kadang genap dan kadang ganjil *(Dua sisa 1 selalu menjadi pasangan.)*
+
+Alasan:
+
+- ✔ Tiap bilangan ganjil bersisa satu, dan dua sisa itu berpasangan.
+- Dua contoh saja sudah membuktikan semua bilangan. *(Contoh membantu, tetapi alasannya ada pada sisa yang berpasangan.)*
+
+**Petunjuk:** Apa yang terjadi pada dua sisa satu?
+
+### ha69 · MOTS [perlu diperiksa guru]
+
+> Bilangan 2, 3, 4, dan 9.
+
+**Soal:** Yang termasuk bilangan prima dan ganjil adalah …
+
+Jawaban:
+
+- ✔ 3
+- 2 *(2 prima, tetapi genap.)*
+- 9 *(9 punya faktor 3 sehingga bukan prima.)*
+
+Alasan:
+
+- ✔ 3 hanya habis dibagi 1 dan 3.
+- Semua bilangan ganjil prima. *(9 ganjil tetapi bukan prima.)*
+
+**Petunjuk:** Cari faktor tiap bilangan.
+
+### ha70 · HOTS [perlu diperiksa guru]
+
+> 18 anak laki-laki dan 24 anak perempuan dibagi habis ke dalam kelompok. Banyak anak laki-laki di setiap kelompok sama, begitu pula banyak anak perempuannya.
+
+**Soal:** Kelompok terbanyak yang bisa dibuat adalah …
+
+Jawaban:
+
+- ✔ 6
+- 3 *(Bisa dibuat 3 kelompok, tetapi masih bisa lebih banyak.)*
+- 72 *(Kelompok tidak boleh lebih banyak daripada anaknya.)*
+
+Alasan:
+
+- ✔ 6 adalah faktor persekutuan terbesar dari 18 dan 24.
+- Kelompok terbanyak dicari dengan kelipatan terkecil. *(Yang membagi habis adalah faktor, bukan kelipatan.)*
+
+**Petunjuk:** Tulis faktor 18 dan 24.
+
+### ha71 · MOTS [perlu diperiksa guru]
+
+> Kue dipotong menjadi 10 bagian sama. Dimakan 7 bagian.
+
+**Soal:** Bagian yang dimakan dalam desimal adalah …
+
+Jawaban:
+
+- ✔ 0,7
+- 7,0 *(7,0 berarti tujuh kue utuh.)*
+- 0,07 *(Itu tujuh perseratus.)*
+
+Alasan:
+
+- ✔ 7/10 ditulis 0,7.
+- Desimal ditulis dengan menukar pembilang dan penyebut. *(7/10 berarti tujuh persepuluh.)*
+
+**Petunjuk:** Persepuluhan punya satu angka di belakang koma.
+
+### ha72 · HOTS [perlu diperiksa guru]
+
+> Tiga potong papan: 0,8 m, 3/4 m, dan 78 cm.
+
+**Soal:** Papan yang paling panjang adalah …
+
+Jawaban:
+
+- ✔ 0,8 m
+- 3/4 m *(3/4 m sama dengan 75 cm, lebih pendek dari 80 cm.)*
+- 78 cm *(78 cm masih lebih pendek daripada 80 cm.)*
+
+Alasan:
+
+- ✔ Dalam cm panjangnya 80, 75, dan 78.
+- Angka 78 paling besar, jadi paling panjang. *(Satuannya harus disamakan.)*
+
+**Petunjuk:** Ubah semuanya ke cm.
+
+### ha73 · MOTS [perlu diperiksa guru]
+
+> Tabungan Dara Rp25.000, lalu dipakai Rp8.500.
+
+**Soal:** Sisa tabungannya adalah …
+
+Jawaban:
+
+- ✔ Rp16.500
+- Rp17.500 *(Periksa: 17.500 + 8.500 = 26.000, bukan 25.000.)*
+- Rp33.500 *(Uang yang dipakai mengurangi tabungan.)*
+
+Alasan:
+
+- ✔ 25.000 − 8.500.
+- Memakai uang menambah tabungan. *(Memakai uang mengurangi tabungan.)*
+
+**Petunjuk:** Berkurang atau bertambah?
+
+### ha74 · HOTS [perlu diperiksa guru]
+
+> Tika mengatakan 1/3 + 1/3 = 2/6.
+
+**Soal:** Apa yang perlu diperbaiki?
+
+Jawaban:
+
+- ✔ penyebutnya tetap 3
+- pembilangnya tetap 1 *(Dua bagian sepertiga menjadi dua sepertiga.)*
+- tidak ada yang salah *(2/6 sama dengan 1/3, padahal dua bagian sepertiga lebih banyak.)*
+
+Alasan:
+
+- ✔ Ukuran bagian tidak berubah saat digabung, jadi hasilnya 2/3.
+- Penyebut dijumlahkan karena ada dua pecahan. *(Penyebut menyatakan ukuran bagian.)*
+
+**Petunjuk:** Gambar satu kue dibagi tiga.
+
+### ha75 · MOTS [perlu diperiksa guru]
+
+> 1 lusin telur berisi 12 butir. Ibu membeli setengah lusin.
+
+**Soal:** Banyak telur yang dibeli adalah …
+
+Jawaban:
+
+- ✔ 6
+- 12 *(Itu satu lusin penuh.)*
+- 24 *(Itu dua lusin.)*
+
+Alasan:
+
+- ✔ Setengah dari 12 adalah 6.
+- Setengah lusin berarti 12 × 2. *(Setengah berarti dibagi dua.)*
+
+**Petunjuk:** Berapa isi satu lusin?
+
+### ha76 · HOTS [perlu diperiksa guru]
+
+> Pedagang membeli 2 lusin gelas. Saat dibawa, 3 pecah. Sisanya dimasukkan ke kotak yang masing-masing memuat 7 gelas.
+
+**Soal:** Banyak kotak yang terisi penuh adalah …
+
+Jawaban:
+
+- ✔ 3
+- 4 *(Empat kotak memerlukan 28 gelas.)*
+- 21 *(Itu banyak gelas yang utuh.)*
+
+Alasan:
+
+- ✔ 24 − 3 = 21, lalu 21 : 7 = 3.
+- Gelas pecah tetap dimasukkan ke kotak. *(Gelas pecah dikurangkan dulu.)*
+
+**Petunjuk:** Berapa gelas yang utuh?
+
+### ha77 · MOTS [perlu diperiksa guru]
+
+> Pak Wira berumur 60 tahun dan Dara 12 tahun.
+
+**Soal:** Umur Pak Wira berapa kali umur Dara?
+
+Jawaban:
+
+- ✔ 5 kali
+- 48 kali *(48 adalah selisih umur, bukan perbandingannya.)*
+- 72 kali *(72 adalah jumlah umur.)*
+
+Alasan:
+
+- ✔ "Berapa kali" dicari dengan pembagian 60 : 12.
+- "Berapa kali" dicari dengan pengurangan. *(Pengurangan mencari selisih.)*
+
+**Petunjuk:** Berapa 12 yang ada dalam 60?
+
+### ha78 · HOTS [perlu diperiksa guru]
+
+> Sekarang Dara 12 tahun dan adiknya 8 tahun.
+
+**Soal:** Sepuluh tahun lagi, selisih umur mereka adalah …
+
+Jawaban:
+
+- ✔ 4 tahun
+- 14 tahun *(Kedua umur sama-sama bertambah 10.)*
+- 24 tahun *(Selisih tidak ditambah 20.)*
+
+Alasan:
+
+- ✔ Keduanya bertambah sama banyak sehingga selisihnya tetap.
+- Selisih umur bertambah setiap tahun. *(Yang bertambah umur masing-masing.)*
+
+**Petunjuk:** Hitung umur keduanya nanti.
+
+### ha79 · MOTS [perlu diperiksa guru]
+
+> Angka Romawi di gerbang tertulis XIV.
+
+**Soal:** Nilainya adalah …
+
+Jawaban:
+
+- ✔ 14
+- 16 *(16 ditulis XVI.)*
+- 114 *(Angka Romawi tidak digabung seperti angka biasa.)*
+
+Alasan:
+
+- ✔ X bernilai 10 dan IV bernilai 4.
+- Semua lambang selalu dijumlahkan. *(I di depan V berarti dikurangkan.)*
+
+**Petunjuk:** I sebelum V artinya lima kurang satu.
+
+### ha80 · HOTS [perlu diperiksa guru]
+
+> Seekor siput naik tiang 5 m. Siang naik 3 m, malam turun 2 m.
+
+**Soal:** Pada hari ke berapa siput mencapai puncak?
+
+Jawaban:
+
+- ✔ ke-3
+- ke-5 *(Pada hari ketiga ia sudah sampai sebelum sempat turun.)*
+- ke-2 *(Pada siang hari kedua ia baru mencapai 4 m.)*
+
+Alasan:
+
+- ✔ Setelah dua hari ia di 2 m, lalu naik 3 m menjadi 5 m.
+- Setiap hari naik bersih 1 m, jadi selalu 5 hari. *(Di hari terakhir ia tidak turun lagi.)*
+
+**Petunjuk:** Catat posisinya tiap siang.
+
+### ha81 · MOTS [perlu diperiksa guru]
+
+> Sebuah segitiga memiliki tiga sisi: 5 cm, 6 cm, dan 7 cm.
+
+**Soal:** Kelilingnya adalah …
+
+Jawaban:
+
+- ✔ 18 cm
+- 30 cm *(Keliling bukan hasil kali dua sisi.)*
+- 11 cm *(Semua sisi harus dijumlahkan.)*
+
+Alasan:
+
+- ✔ Keliling adalah jumlah panjang semua sisi.
+- Keliling segitiga cukup dua sisi. *(Ada tiga sisi.)*
+
+**Petunjuk:** Telusuri semua tepinya.
+
+### ha82 · HOTS [perlu diperiksa guru]
+
+> Kawat 36 cm dibentuk menjadi persegi.
+
+**Soal:** Luas persegi itu adalah …
+
+Jawaban:
+
+- ✔ 81 cm²
+- 36 cm² *(36 cm adalah kelilingnya, bukan luasnya.)*
+- 9 cm² *(9 cm adalah panjang sisinya.)*
+
+Alasan:
+
+- ✔ Sisinya 36 : 4 = 9 cm, lalu luasnya 9 × 9.
+- Luas sama dengan keliling. *(Keliling mengukur tepi, luas mengukur permukaan.)*
+
+**Petunjuk:** Cari panjang sisinya.
+
+### ha83 · MOTS [perlu diperiksa guru]
+
+> Bilangan 125 dibagi 5.
+
+**Soal:** Hasilnya adalah …
+
+Jawaban:
+
+- ✔ 25
+- 20 *(20 × 5 baru 100.)*
+- 625 *(Itu 125 × 5.)*
+
+Alasan:
+
+- ✔ 25 × 5 = 125.
+- Hasil bagi selalu lebih besar daripada bilangan yang dibagi. *(Dibagi 5 membuatnya lebih kecil.)*
+
+**Petunjuk:** Periksa dengan perkalian.
+
+### ha84 · HOTS [perlu diperiksa guru]
+
+> Hasil 398 × 5 ingin dihitung tepat dengan cara cepat.
+
+**Soal:** Cara dan hasil yang paling tepat adalah …
+
+Jawaban:
+
+- ✔ 400 × 5 − 10 = 1.990
+- 300 × 5 = 1.500 *(398 jauh lebih dekat ke 400 daripada ke 300.)*
+- 400 × 5 + 2 = 2.002 *(Karena 398 kurang dari 400, hasilnya harus di bawah 2.000.)*
+
+Alasan:
+
+- ✔ 398 adalah 400 − 2, sehingga hasilnya 2.000 − 10.
+- Bulatkan lalu biarkan selisihnya. *(Selisih 2 dikali 5 perlu dikurangkan untuk hasil tepat.)*
+
+**Petunjuk:** 398 kurang berapa dari 400?
+
+### ha85 · MOTS [perlu diperiksa guru]
+
+> Pecahan 3/5 dan 4/5.
+
+**Soal:** Yang lebih besar adalah …
+
+Jawaban:
+
+- ✔ 4/5
+- 3/5 *(Penyebut sama, jadi lihat pembilangnya.)*
+- keduanya sama *(Pembilangnya berbeda.)*
+
+Alasan:
+
+- ✔ Dari bagian yang sama besar, 4 bagian lebih banyak daripada 3.
+- Pecahan dengan pembilang kecil lebih besar. *(Pada penyebut sama, pembilang besar lebih besar.)*
+
+**Petunjuk:** Bandingkan banyak bagiannya.
+
+### ha86 · MOTS [perlu diperiksa guru]
+
+> Dua kue sama besar. Dara mendapat 1/3 kue pertama, Tika 1/5 kue kedua.
+
+**Soal:** Siapa yang bagiannya lebih besar?
+
+Jawaban:
+
+- ✔ Dara
+- Tika, karena 5 lebih besar daripada 3 *(Dibagi lebih banyak orang, potongannya makin kecil.)*
+- sama, karena pembilangnya 1 *(Ukuran bagiannya berbeda.)*
+
+Alasan:
+
+- ✔ Dibagi 3 menghasilkan potongan lebih besar daripada dibagi 5.
+- Penyebut besar berarti pecahan besar. *(Penyebut besar berarti potongan kecil.)*
+
+**Petunjuk:** Gambar dua kue.
+
+### ha87 · MOTS [perlu diperiksa guru]
+
+> Sebuah bus berangkat membawa 32 penumpang. Di halte, 9 penumpang turun dan 5 orang naik.
+
+**Soal:** Banyak penumpang sekarang adalah …
+
+Jawaban:
+
+- ✔ 28
+- 46 *(Orang yang turun dikurangkan.)*
+- 18 *(Orang yang naik ditambahkan.)*
+
+Alasan:
+
+- ✔ 32 − 9 + 5.
+- Turun dan naik sama-sama dikurangkan. *(Naik menambah penumpang.)*
+
+**Petunjuk:** Mana yang menambah?
+
+### ha88 · HOTS [perlu diperiksa guru]
+
+> Dara punya uang logam Rp500 dan Rp1.000, seluruhnya 6 keping bernilai Rp4.500.
+
+**Soal:** Banyak keping Rp1.000 adalah …
+
+Jawaban:
+
+- ✔ 3
+- 4 *(Empat keping Rp1.000 dan dua keping Rp500 bernilai Rp5.000.)*
+- 2 *(Dua Rp1.000 dan empat Rp500 hanya Rp4.000.)*
+
+Alasan:
+
+- ✔ Tiga keping Rp1.000 dan tiga keping Rp500 bernilai Rp4.500.
+- Keping Rp1.000 selalu separuh dari semua keping. *(Harus dicek dengan nilai uangnya.)*
+
+**Petunjuk:** Coba dan periksa jumlahnya.
+
+### ha89 · MOTS [perlu diperiksa guru]
+
+> Suhu air 25°C, lalu naik 40°C.
+
+**Soal:** Suhunya sekarang …
+
+Jawaban:
+
+- ✔ 65°C
+- 15°C *(Suhu naik, bukan turun.)*
+- 100°C *(Kenaikannya hanya 40 derajat.)*
+
+Alasan:
+
+- ✔ 25 + 40.
+- Naik berarti dikurangi. *(Naik berarti bertambah.)*
+
+**Petunjuk:** Bertambah atau berkurang?
+
+### ha90 · HOTS [perlu diperiksa guru]
+
+> Pak Wira menanam 4 baris bibit, tiap baris 9 bibit. Seperenam dari semua bibit layu.
+
+**Soal:** Banyak bibit yang masih segar adalah …
+
+Jawaban:
+
+- ✔ 30
+- 6 *(Itu banyak bibit yang layu.)*
+- 36 *(Itu seluruh bibit, sebelum ada yang layu.)*
+
+Alasan:
+
+- ✔ Ada 36 bibit, seperenamnya 6, dan 36 − 6 = 30.
+- Seperenam berarti selalu mengurangi 6 dari 9. *(Seperenam diambil dari seluruh bibit.)*
+
+**Petunjuk:** Hitung seluruh bibit dulu.
+
+### ha91 · HOTS [perlu diperiksa guru]
+
+> Harga buku Rp20.000. Toko menaikkannya 10%, lalu memberi potongan 10% dari harga baru.
+
+**Soal:** Harga akhirnya adalah …
+
+Jawaban:
+
+- ✔ Rp19.800
+- Rp20.000 *(Potongan 10% dihitung dari harga yang sudah naik, jadi lebih besar daripada kenaikannya.)*
+- Rp18.000 *(Kenaikan 10% belum dihitung.)*
+
+Alasan:
+
+- ✔ Naik menjadi 22.000, lalu dipotong 2.200.
+- Naik 10% dan turun 10% selalu saling menghapus. *(Persennya dihitung dari harga yang berbeda.)*
+
+**Petunjuk:** Hitung satu langkah setiap kali.
+
+### ha92 · MOTS [perlu diperiksa guru]
+
+> Latihan olahraga selama satu jam dibagi menjadi 4 kegiatan yang sama lama.
+
+**Soal:** Lama tiap kegiatan adalah …
+
+Jawaban:
+
+- ✔ 15 menit
+- 25 menit *(Satu jam adalah 60 menit, bukan 100.)*
+- 4 menit *(4 adalah banyak kegiatan.)*
+
+Alasan:
+
+- ✔ 60 menit dibagi 4.
+- Satu jam sama dengan 40 menit. *(Satu jam sama dengan 60 menit.)*
+
+**Petunjuk:** Berapa menit dalam satu jam?
 
 ## Perpustakaan: Sorot Inti (gagasan utama)
 

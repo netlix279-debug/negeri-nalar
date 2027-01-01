@@ -18,7 +18,7 @@ Game RPG edukasi untuk persiapan masuk SMP/MTs. Pemain membangun kemampuan berpi
 - **Balai Cermin:** survei karakter tanpa benar-salah (`docs/survei-karakter.md`), perlu ditinjau psikolog atau guru BK
 - **Tiga segel** berisi soal misi, dan **satu penjaga wilayah**
 - **Level, koin, toko, dan barang**
-- **508 soal:** 499 soal singkat, 3 soal misi, 6 soal Penjaga
+- **600 soal:** 591 soal singkat, 3 soal misi, 6 soal Penjaga
 
 ## Struktur Folder
 

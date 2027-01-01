@@ -33,3 +33,9 @@ Model Opus membaca 100 soal, lalu memeriksa ulang 31 soal pengganti.
 ## Survei karakter (12 situasi)
 Model Opus meninjau bahasa dan risikonya. Ini **bukan** pengganti tinjauan psikolog anak atau guru BK, yang belum dilakukan.
 Temuan diterapkan: peringatan bahwa orang lain di HP yang sama bisa membaca catatan, situasi pot pecah dipindahkan dari rumah ke kelas, urutan pilihan divariasikan, konfirmasi sebelum menghapus, dan bahasa. Perbaikan tidak dibaca ulang oleh Opus.
+
+## Hutan Angka (92 soal matematika baru)
+- Semua kunci dihitung ulang oleh model Opus dan benar.
+- 5 soal wajib diperbaiki (ha38, ha43, ha62, ha73, ha92) beserta saran bahasanya. Semua diterapkan, tidak dibaca ulang oleh Opus.
+- Dua label diturunkan ke MOTS. Hasil 100 soal Hutan: 55 MOTS, 45 HOTS.
+- Perlu dilihat guru: peluang sebagai pecahan (ha61) dan bilangan negatif (ha11, ha12, ha32) mungkin belum diajarkan di semua SD/MI.
