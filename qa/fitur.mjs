@@ -6,6 +6,8 @@ const b = await chromium.launch();
 const p = await (await b.newContext({ viewport: { width: 390, height: 780 }, hasTouch: true, isMobile: true })).newPage();
 const galat = []; p.on('pageerror', e => galat.push(e.message));
 await p.route(/fonts\.g/, r => r.abort());
+// Uji ini berjalan tanpa server.
+await p.addInitScript(() => window.KCC_SERVER = { apiKey: '', db: '' });
 const url = new URL('../prototipe/index.html', import.meta.url).href;
 const cek = (ok, nama) => { console.log((ok ? 'OK     ' : 'GAGAL  ') + nama); if (!ok) process.exitCode = 1; };
 const klik = t => p.locator('button:visible', { hasText: t }).first().click();

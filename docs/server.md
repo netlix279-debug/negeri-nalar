@@ -1,6 +1,6 @@
 # Akun dan main bareng
 
-Akun memakai nama samaran yang dipilihkan game (misalnya "Kancil Ceria 47") dan PIN 6 angka. Tidak ada nama asli, email, atau nomor HP. Fitur ini mati selama `SERVER` di `prototipe/index.html` masih kosong.
+Akun memakai nama samaran yang dipilihkan game (misalnya "Kancil Ceria 47") dan PIN 6 angka. Tidak ada nama asli, email, atau nomor HP. `SERVER` di `prototipe/index.html` sudah diisi dengan project Firebase `negeri-nalar`.
 
 ## Memasang server (sekali saja, paket gratis)
 
@@ -8,7 +8,7 @@ Akun memakai nama samaran yang dipilihkan game (misalnya "Kancil Ceria 47") dan 
 2. **Authentication → Sign-in method:** aktifkan **Email/Password** (dipakai di belakang layar untuk nama dan PIN).
 3. **Realtime Database → Create database:** pilih lokasi **Singapore**, mode terkunci.
 4. Tab **Rules:** tempel isi `server/database.rules.json`, lalu **Publish**.
-5. **Project settings → Your apps → Web:** salin `apiKey` dan `databaseURL`, lalu isikan ke `SERVER={apiKey:'',db:''}`. Nilai ini boleh terbaca publik.
+5. **Project settings → Your apps → Web:** salin `apiKey` dan `databaseURL`, lalu isikan ke `SERVER` (sudah dilakukan). Nilai ini boleh terbaca publik.
 
 ## Memasang game
 
