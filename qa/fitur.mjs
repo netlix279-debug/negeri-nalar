@@ -16,7 +16,7 @@ const S = () => p.evaluate(() => JSON.parse(JSON.stringify(window.NN.S)));
 await p.goto(url); await p.click('#main');
 cek(await p.locator('.tokoh button').count() === 4, 'pemain baru memilih satu dari 4 tokoh');
 await klik('Raka'); cek((await S()).tokoh === 'raka', 'tokoh tersimpan');
-await klik('Lanjut'); await klik('Tutup');
+await klik('Lanjut'); await klik('Lanjut'); await klik('Tutup');
 
 await p.click('#pesan'); await klik('Ayo semangat!'); await p.waitForTimeout(300);
 await p.screenshot({ path: '/tmp/w/f-balon.png' });
@@ -50,5 +50,47 @@ await p.reload(); await p.click('#main'); await p.waitForSelector('.jurus');
 cek((await S()).laga?.hp === 1, 'pertarungan dilanjutkan setelah ditutup');
 await p.click('.jurus .lemah'); await p.waitForSelector('#isi .pil');
 cek((await S()).tunda === soal, 'soal yang belum dijawab muncul lagi');
+// Penjaga menolak sebelum latihan cukup, dan jurus harus bergiliran.
+await p.reload(); await p.click('#main'); await p.waitForTimeout(500);
+await p.evaluate(() => { const N = window.NN; N.S.laga = null; N.S.belajar = {}; N.S.bukti = {}; });
+const keBos = () => p.evaluate(() => { const N = window.NN; N.masuk('pustaka', 11, 20); const e = N.musuh.find(m => m.id === 'bos'); N.masuk('pustaka', e.x, e.y + 1.2); });
+for (let i = 0; i < 3 && await p.locator('.jurus').isVisible(); i++) await klik('Kabur');
+await keBos(); await p.waitForTimeout(3500);
+cek((await p.locator('#bicaraisi').innerText()).includes('belum bisa'), 'penjaga menolak sebelum latihan cukup');
+await klik('Lanjut'); await klik('Lanjut'); await klik('Tutup');
+await p.evaluate(() => { for (const k of ['L1', 'L2', 'L3']) window.NN.S.belajar[k] = { benar: 5, salah: 0, petunjuk: 0 }; window.NN.S.jurusLalu = 'L2'; });
+await keBos(); await p.waitForSelector('.jurus', { timeout: 15000 });
+cek(await p.locator('.jurus button', { hasText: 'Pisah Fakta' }).isDisabled() && await p.locator('.jurus button:not(:disabled)').count() === 2, 'jurus yang baru dipakai terkunci');
+
+// Soal tidak berulang sampai satu materi habis, juga setelah game ditutup.
+const ambil = n => p.evaluate(n => Array.from({ length: n }, () => { const s = window.NN.soalBerikut('V2'); window.NN.selesaiSoal(s, true); return s.id; }), n);
+const total = await p.evaluate(() => window.NN.SEMUA.filter(s => s.komp === 'V2').length);
+await p.evaluate(() => { window.NN.S.antre = {}; window.NN.S.laga = null; });
+const awal = await ambil(Math.floor(total / 2));
+await p.waitForTimeout(5500); await p.reload(); await p.click('#main'); await p.waitForTimeout(500);
+const sisa = await ambil(total - awal.length);
+cek(new Set([...awal, ...sisa]).size === total, `${total} soal satu materi keluar tanpa berulang, juga setelah ditutup`);
+const ulang = await p.evaluate(() => { const N = window.NN, s = N.soalBerikut('V1'); N.selesaiSoal(s, false); const urut = []; const n = N.SEMUA.filter(x => x.komp === 'V1').length; for (let i = 0; i < n; i++) { const q = N.soalBerikut('V1'); urut.push(q.id === s.id); N.selesaiSoal(q, true); } return urut.indexOf(true); });
+cek(ulang >= 20, 'soal yang salah baru muncul lagi sesudah semua soal lain');
+cek(await p.evaluate(() => { const N = window.NN; N.S.jurusLalu = null; N.S.belajar = { V1: { benar: 5 }, V2: { benar: 5 }, E1: { benar: 5 } }; N.S.bukti = {}; return N.materiBerikut('kata'); }) === 'E2', 'materi yang belum 5/5 didahulukan');
+// Semua pintu gedung terbuka sejak awal.
+cek(await p.evaluate(() => { const N = window.NN; N.masuk('hutan'); N.S.menang = 0;
+  return [...'MQZIJLB'].every(c => { const y = N.P.b.findIndex(r => r.includes(c)), x = N.P.b[y].indexOf(c); return c === 'L' || N.lewat(x, y); }); }), 'semua gedung terbuka sejak awal');
+// Monster di tiap wilayah hanya memakai jurus dari satu mata pelajaran.
+const salah = await p.evaluate(() => {
+  const mapel = { hutan: 'M', pustaka: 'L', niaga: 'P', alam: 'I', taman: 'VE', nusa: 'N', balai: '' };
+  return Object.entries(window.NN.PETA).flatMap(([n, P]) => P.ak.filter(a => a.j === 'musuh').map(a => [n, a.id]))
+    .filter(([n, id]) => { const d = window.NN.MUSUH[id]; return ![d.lemah, ...window.NN.KELOMPOK[d.set || 'dasar']].every(k => mapel[n].includes(k[0])); }).map(x => x.join(':'));
+});
+cek(!salah.length, 'jurus sesuai mata pelajaran wilayah ' + salah.join(' '));
+cek(await p.evaluate(() => window.NN.PETA.hutan.ak.some(a => a.j === 'npc' && a.id === 'tika')), 'Tika ada di hutan');
+// Tombol layar dan tombol tutup di pojok popup.
+await p.evaluate(() => window.NN.masuk('hutan'));
+for (const [id, judul] of [['#bajub', 'Lemari Baju'], ['#bukub', 'Buku Kompetensi']]) {
+  await p.click(id); const ada = await p.locator('#bicaraisi h2', { hasText: judul }).isVisible(); await p.click('#tutupx');
+  cek(ada && await p.locator('#bicara').isHidden(), `${judul} dibuka dari layar dan ditutup dengan ✕`);
+}
+await p.click('#jedab'); await p.click('#jedax'); cek(await p.locator('#jeda').isHidden(), 'layar jeda ditutup dengan ✕');
+cek(/Catatan uji: \d+% main/.test(await p.locator('#catatan').textContent()), 'catatan uji tampil di layar');
 cek(!galat.length, 'tanpa galat skrip ' + galat.join('; '));
 await b.close();

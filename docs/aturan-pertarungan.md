@@ -24,13 +24,21 @@ Setiap petunjuk mengurangi kekuatan jurus 20%, dan jawaban dengan petunjuk tidak
 
 ## Angka
 
-- Level tertinggi 16. Di Pasar Angka dan Laboratorium Alam, empat jurus diganti jurus matematika atau IPA.
+- Level tertinggi 16.
+- Jurus mengikuti wilayah: Hutan Angka matematika (Belah Pecahan), Perpustakaan Kota literasi (tiga jurus), Pasar Angka matematika, Laboratorium Alam IPA, Taman Kata bahasa, Kerajaan Nusantara IPS.
 - HP 30, bertambah 6 per level. Attack 5, bertambah 2 per level.
 - Menyergap (menebas monster di peta) memotong 25% HP musuh.
 - Penjaga Kutipan hanya menerima 25% kerusakan dari Tebas.
 - Segel: salah menjawab mengurangi 4 HP (tidak sampai 0) dan segel tetap tertutup.
 - Ramuan memulihkan 20 HP, harga 8 koin. Pedang 30 koin (+3 Attack). Perisai 25 koin (serangan musuh −2).
 - HP habis: Dara kembali ke api unggun dengan HP penuh. Level dan barang tetap.
+
+## Agar semua materi dikerjakan
+
+- Jurus yang baru dipakai terkunci sampai jurus lain dipakai. Hutan Angka hanya punya satu jurus, jadi tidak dikunci.
+- Penjaga wilayah (dan Raksasa Pecahan) baru bisa ditantang setelah setiap materinya dijawab benar beserta alasannya minimal 5 kali.
+- Kemajuan per materi ada di **Tas → Buku Kompetensi**.
+- Semua gedung terbuka sejak awal dan jembatan sudah utuh. Batu Angka menjadi misi tambahan di Hutan Angka (hadiah 30 koin).
 
 ## Agar soal tidak dilewati
 
@@ -53,7 +61,9 @@ Setiap petunjuk mengurangi kekuatan jurus 20%, dan jawaban dengan petunjuk tidak
 
 ## Pengulangan dan lencana
 
-- Soal yang salah tidak muncul dua kali berturut-turut, dan didahulukan di sesi berikutnya.
+- Tiap materi punya antrean soal yang ikut tersimpan. Satu soal tidak muncul lagi sebelum semua soal materi itu keluar.
+- Soal yang salah masuk ke akhir antrean, jadi baru muncul lagi sesudah semua soal lain.
+- Kelemahan monster biasa dan soal gerbang mengikuti materi yang belum 5/5 dan paling jarang muncul.
 - Lencana: tiga soal berbeda dari satu kompetensi dijawab benar beserta alasannya, tanpa petunjuk, dalam dua sesi berbeda. Hanya percobaan pertama tiap sesi yang dihitung.
 - Sesi baru dimulai jika permainan dibuka lagi setelah berhenti 30 menit.
 
