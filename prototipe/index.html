@@ -1713,7 +1713,7 @@ async function tanya(s,atasan=[]){
   const anak=[...kepala,el('div','soal',judul),d];
   if(bantu){const kot=el('div','umpan');kot.hidden=true;const b=tombol('Petunjuk',()=>{kot.hidden=false;kot.append(el('p','',petunjuk[pakaiPetunjuk++]));if(pakaiPetunjuk>=petunjuk.length)b.disabled=true;else b.textContent='Petunjuk lagi';kot.scrollIntoView({block:'nearest'})},'sepi');anak.push(kot,b)}
   isi.replaceChildren(...anak);$('panel').scrollTop=0});
- const lanjut=(...x)=>new Promise(r=>{const b=tombol('Lanjut',r);if(laju){b.disabled=true;setTimeout(()=>b.disabled=false,2500*laju)}isi.querySelectorAll(':scope>button').forEach(z=>z.remove());isi.append(...x,b);b.scrollIntoView({block:'nearest'})});
+ const lanjut=(...x)=>new Promise(r=>{const b=tombol('Lanjut',r);if(laju){b.disabled=true;setTimeout(()=>b.disabled=false,2500*laju)}isi.querySelectorAll(':scope>button').forEach(z=>z.remove());isi.append(...x,b);$('panel').scrollTop=$('panel').scrollHeight});
  const o=await pilih(s.soal,s.jawaban,true);await tunda(260);let h;
  if(!o.k){bunyi.salah();await lanjut(el('h3','','Belum tepat'),el('div','umpan',o.n));h={benar:false,alasan:false}}
  else{bunyi.koin();const kunci=s.alasan.find(x=>x.k),lain=acak(s.alasan.filter(x=>!x.k))[0];
@@ -1728,7 +1728,7 @@ async function tanya(s,atasan=[]){
 
 /* Tanda geser muncul selama masih ada isi panel di bawah layar. */
 function cekGeser(){const k=$('panel');$('geser').hidden=k.scrollHeight-k.scrollTop-k.clientHeight<12}
-$('panel').addEventListener('scroll',cekGeser);new MutationObserver(cekGeser).observe($('isi'),{childList:true,subtree:true});new ResizeObserver(cekGeser).observe($('panel'));
+$('panel').addEventListener('scroll',cekGeser);new MutationObserver(cekGeser).observe($('isi'),{childList:true,subtree:true});if(window.ResizeObserver)new ResizeObserver(cekGeser).observe($('panel'));
 /* ================= Segel: soal sebagai pembuka jalan ================= */
 async function bukaSegel(a){
  const id=P.soalSegel[P.segel.indexOf(a.ty)],niaga=P.nama==='niaga',alam=P.nama==='alam',taman=P.nama==='taman',nusa=P.nama==='nusa';
