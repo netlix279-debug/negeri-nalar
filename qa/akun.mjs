@@ -18,7 +18,7 @@ async function buat(p, pin) {
   await p.click('#main'); await klik(p, 'Buat akun baru');
   const nama = await p.locator('#bicaraisi h2').innerText();
   await p.fill('input[aria-label="PIN 6 angka"]', pin); await p.fill('input[aria-label="Ulangi PIN"]', pin); await klik(p, 'Buat akun');
-  await p.waitForSelector('.tokoh'); await klik(p, 'Bintang'); await klik(p, 'Lanjut'); await klik(p, 'Lanjut'); await klik(p, 'Tutup');
+  await klik(p, 'Lanjut'); await klik(p, 'Tutup'); await p.waitForSelector('.tokoh'); await klik(p, 'Bintang'); await klik(p, 'Lanjut'); await klik(p, 'Tutup');
   return nama;
 }
 await fetch(`${DB}/.json?ns=${NS}`, { method: 'DELETE', headers: { authorization: 'Bearer owner' } });
@@ -43,7 +43,9 @@ cek(true, 'PIN salah ditolak');
 await e.fill('input[aria-label="PIN 6 angka"]', '123456'); await klik(e, 'Masuk'); await e.waitForFunction(() => window.NN.S.koin === 77);
 cek(true, 'kemajuan dilanjutkan di HP lain');
 
-// Main bareng.
+// Main bareng. Tanpa mengatur apa pun, dua pemain berakun saling terlihat di ruang umum.
+await c.waitForTimeout(2500); await c.click('#tas'); await klik(c, 'Main bareng');
+cek((await c.locator('#bicaraisi').innerText()).includes(namaA), 'saling terlihat otomatis di ruang umum'); await klik(c, 'Tutup');
 await a.click('#tas'); await klik(a, 'Main bareng'); await klik(a, 'Buat ruang baru');
 const kode = (await a.locator('#bicaraisi h2').innerText()).split(' ')[1]; await klik(a, 'Tutup');
 await c.click('#tas'); await klik(c, 'Main bareng'); await c.fill('input[aria-label="Kode ruang"]', kode.toLowerCase()); await klik(c, 'Gabung');
@@ -52,7 +54,7 @@ cek((await c.locator('#bicaraisi').innerText()).includes(namaA), 'teman terlihat
 await a.click('#pesan'); await klik(a, 'Ayo semangat!'); await c.waitForTimeout(1200);
 await c.screenshot({ path: process.env.FOTO || 'qa-bareng.png' });
 await a.click('#tas'); await klik(a, 'Main bareng'); cek((await a.locator('#bicaraisi').innerText()).includes(namaC), 'saling terlihat');
-await klik(a, 'Keluar dari ruang'); await klik(a, 'Tutup'); await a.waitForTimeout(800);
+await klik(a, 'Kembali ke ruang umum'); await klik(a, 'Tutup'); await a.waitForTimeout(800);
 cek(Object.keys(await admin('ruang/' + kode) || {}).length === 1, 'keluar ruang menghapus jejak');
 
 // Aturan keamanan: pemain lain dan data bebas ditolak.

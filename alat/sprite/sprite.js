@@ -122,7 +122,7 @@ for(const [nama,[tembok,alas,atap,atap2]] of Object.entries(GAYA)){const g=new T
 
 /* ---------- gabung jadi satu lembar ---------- */
 export function lembar(){
- daftar.sort((a,b)=>b.sh-a.sh);const LB=2048,jarak=2;let x=0,y=0,t=0;const peta={};
+ daftar.sort((a,b)=>b.sh-a.sh);const LB=4096,jarak=2;let x=0,y=0,t=0;const peta={};
  for(const s of daftar){if(x+s.sw>LB){x=0;y+=t+jarak;t=0}s.X=x;s.Y=y;x+=s.sw+jarak;t=Math.max(t,s.sh)}
  const c=document.createElement('canvas');c.width=LB;c.height=y+t;const g=c.getContext('2d');
  const bl=v=>Math.round(v*10)/10;

@@ -9,6 +9,7 @@
 <style>
 :root{--malam:#1d1436;--ungu:#4b2f7f;--kertas:#fffaf0;--tinta:#23183d;--kuning:#ffd23f;--merah:#d9402f;--hijau:#2f9e5b;--toska:#1f9aa5;--garis:#d9cbe8;--atas:env(safe-area-inset-top,0px);--bawah:env(safe-area-inset-bottom,0px);--kiri:env(safe-area-inset-left,0px);--kanan:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--malam)}
 body{position:fixed;inset:0;color-scheme:light;color:#fff;font:600 16px/1.4 Nunito,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button,h1,h2,h3,.angka{font-family:"Baloo 2",Nunito,system-ui,sans-serif}
@@ -33,7 +34,7 @@ body.laga #hud .menu{display:none}
 .bar.xp{height:5px}.bar.xp i{background:#7fe0e6}
 #hud .kanan{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 #hud .kanan>div{display:flex;gap:8px;align-items:center}
-.koin{background:#1d1436d9;border-radius:12px;padding:6px 12px;font-size:16px;line-height:1.3}
+.koin{white-space:nowrap;background:#1d1436d9;border-radius:12px;padding:6px 12px;font-size:16px;line-height:1.3}
 .koin::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--kuning);box-shadow:inset -2px -2px 0 #d99a12;margin-right:6px;vertical-align:-1px}
 #hud button{pointer-events:auto;font-size:15px;min-height:44px;padding:6px 14px}
 #peta{width:78px;border-radius:10px;border:2px solid #1d1436d9;display:block;opacity:.9}
@@ -97,19 +98,21 @@ body.laga #hud .menu{display:none}
 #judul button{min-width:220px;min-height:56px;font-size:21px}
 @media(orientation:landscape) and (max-height:560px){
  #laga .kotak{left:42%;top:0;max-height:none;border-radius:22px 0 0 22px;padding-top:calc(12px + var(--atas))}
- #laga #musuhbar{left:20%;width:36%}
+ #laga #musuhbar{left:21%;width:38%}
+ #panel .dlm{gap:7px}#panel .teks{font-size:15px;line-height:1.4;padding:7px 12px}#panel .soal{font-size:17px}
+ #panel .pil{gap:6px}#panel .pil button{min-height:40px;font-size:15px;padding:6px 12px}
+ #bicara{left:max(6px,calc(50% - 340px));right:max(6px,calc(50% - 340px));max-height:calc(100% - 8px)}
+ .menu{flex-direction:row}#peta{max-height:84px;width:auto;height:auto}
+ #pesan{right:calc(128px + var(--kanan));bottom:calc(100px + var(--bawah))}
  body.laga #hud{right:58%}body.laga #hud .koin{display:none}
- #tujuan{max-width:36vw}#judul h1{font-size:46px}
- #peta{width:60px}
+ #tujuan{max-width:36vw;top:calc(100px + var(--atas));font-size:13px}#judul h1{font-size:46px}
 }
-#kabur i{position:fixed;left:0;right:0;pointer-events:none;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-#kabur i:first-child{top:0;height:24%;-webkit-mask-image:linear-gradient(#000 35%,#0000);mask-image:linear-gradient(#000 35%,#0000)}
-#kabur i:last-child{bottom:0;height:9%;-webkit-mask-image:linear-gradient(#0000,#000);mask-image:linear-gradient(#0000,#000)}
+@media(max-width:400px){.stat{width:146px}#hud{gap:6px}#hud .kanan>div{gap:6px}#hud button{padding:6px 10px}.koin{padding:6px 8px}}
+body.laga #catatan{display:none}
 </style>
 </head>
 <body>
 <canvas id="layar" aria-label="Dunia permainan"></canvas>
-<div id="kabur" hidden aria-hidden="true"><i></i><i></i></div>
 <div id="kendali" hidden>
  <div id="stik"><div id="alas"><div id="knop"></div></div></div>
  <button id="pesan">Pesan</button><button id="lari">Lari</button><button id="aksi">Tebas</button>
@@ -123,7 +126,7 @@ body.laga #hud .menu{display:none}
 <div class="kotak" id="bicara" hidden><button id="tutupx" aria-label="Tutup jendela">✕</button><div class="dlm" id="bicaraisi"></div></div>
 <div id="jeda" hidden></div>
 <div id="kabar" role="status"></div>
-<div id="judul"><h1>Kota Cerdas Ceria</h1><p>Pilih gedung, latih tiap materi, lalu kalahkan penjaganya!</p><button id="main">Mulai bertualang</button><p id="ketjudul"></p></div>
+<div id="judul"><h1>Kota Cerdas Ceria</h1><p>Pilih gedung, latih tiap materi, lalu kalahkan penjaganya!</p><button id="main" disabled>Memuat…</button><p id="ketjudul"></p></div>
 
 <!-- Soal panjang: tiga misi (segel) dan enam soal Penjaga. k = kunci, n = umpan balik. Salinan terbaca: content/perpustakaan-kota.md -->
 <script type="application/json" id="soal">
@@ -751,6 +754,12 @@ body.laga #hud .menu{display:none}
 {"id": "ha92", "komp": "M1", "teks": "Latihan olahraga selama satu jam dibagi menjadi 4 kegiatan yang sama lama.", "soal": "Lama tiap kegiatan adalah …", "petunjuk": "Berapa menit dalam satu jam?", "jawaban": [{"t": "15 menit", "k": true}, {"t": "25 menit", "n": "Satu jam adalah 60 menit, bukan 100."}, {"t": "4 menit", "n": "4 adalah banyak kegiatan."}], "alasan": [{"t": "60 menit dibagi 4.", "k": true}, {"t": "Satu jam sama dengan 40 menit.", "n": "Satu jam sama dengan 60 menit."}], "lv": "MOTS"}
 ]
 </script>
+<script>
+// Kalau ada galat, tampilkan di layar, jangan dibiarkan gelap.
+addEventListener('error',e=>{if(!e.message)return;const diJudul=!document.getElementById('judul').hidden,k=document.getElementById(diJudul?'ketjudul':'kabar');k.textContent='Ada masalah: '+e.message+'. Muat ulang halaman.';if(!diJudul)k.classList.add('ada')});
+// HP lama belum punya roundRect; tanpa ini dunia permainan tidak tergambar sama sekali.
+if(window.CanvasRenderingContext2D&&!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.max(0,Math.min(+[r].flat()[0]||0,w/2,h/2));this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this};
+</script>
 <script src="gambar.js"></script>
 <script>
 {
@@ -1163,6 +1172,7 @@ function layarKelola(){
   tombol('Keluar dari akun',keluarAkun),tombol('Hapus akun',()=>buka(el('h3','','Hapus akun ini?'),el('p','','Kemajuan di server ikut terhapus dan tidak bisa dikembalikan.'),tombol('Batal',layarKelola),tombol('Ya, hapus',hapusAkun,'sepi')),'sepi'),tombol('Tutup',tutupBicara,'sepi'))}
 
 /* ---------- Main bareng: pemain satu ruang saling terlihat dan bisa mengirim pesan siap pilih. ---------- */
+const UMUM='KCCCR'; // ruang bersama: semua yang masuk dengan akun saling terlihat
 const kodeAcak=()=>Array.from({length:5},()=>'BCDFGHJKLMNPQRSTVWXZ'[Math.random()*20|0]).join('');
 function masukRuang(kode){
  tinggalkanRuang();ruang={kode,teman:{},selisih:0,terakhir:'',kapan:0,aliran:null,putus:false};siarkan(true).then(()=>dengarkan(ruang))}
@@ -1196,10 +1206,14 @@ function gambarTeman(daftar){
   const rupa=Object.assign({},TOKOH[o.t]||TOKOH.dara,...String(o.k||'').split(',').map(id=>KOSTUM.find(k=>k.id===id)?.o));
   daftar.push([p.y,()=>{cx.save();cx.translate(p.x*U,p.y*U+10);orang(cx,rupa,o.a|0,p.f,jalan);cx.restore();teksKanvas(o.n,p.x*U,p.y*U-48,11,'#bff3f6');if(PESAN[o.p])balonDi(p.x*U,p.y*U-66,PESAN[o.p])}])}}
 function layarBareng(){
- if(ruang){const t=temanAktif();return buka(el('h2','','Ruang '+ruang.kode),el('p','',ruang.putus?'Sambungan terputus, mencoba lagi…':'Bagikan kode ini ke temanmu.'),el('p','',t.length?'Di ruang ini: '+t.map(([,o])=>o.n).join(', '):'Belum ada teman di ruang ini.'),tombol('Perbarui daftar',layarBareng,'sepi'),tombol('Keluar dari ruang',()=>{tinggalkanRuang();layarBareng()},'sepi'),tombol('Tutup',tutupBicara))}
+ const t=temanAktif(),umum=ruang?.kode===UMUM,daftar=t.length?`${umum?'Sedang bermain':'Di ruang ini'} (${t.length}): `+t.slice(0,20).map(([,o])=>o.n).join(', '):'Belum ada teman yang terlihat.';
+ if(ruang&&!umum)return buka(el('h2','','Ruang '+ruang.kode),el('p','',ruang.putus?'Sambungan terputus, mencoba lagi…':'Bagikan kode ini ke temanmu.'),el('p','',daftar),tombol('Perbarui daftar',layarBareng,'sepi'),tombol('Kembali ke ruang umum',()=>{masukRuang(UMUM);layarBareng()},'sepi'),tombol('Tutup',tutupBicara));
  const i=el('input');i.maxLength=5;i.placeholder='Kode ruang';i.setAttribute('aria-label','Kode ruang');i.autocapitalize='characters';const ket=el('p','','');
- buka(el('h2','','Main bareng'),el('p','','Teman satu ruang terlihat di peta dan bisa saling kirim pesan siap pilih. Bagikan kode hanya ke teman yang kamu kenal.'),
+ buka(el('h2','','Main bareng'),el('p','',ruang?.putus?'Sambungan terputus, mencoba lagi…':umum?'Kamu di ruang umum. Pemain lain di wilayah yang sama terlihat di peta.':'Kamu sedang tidak di ruang mana pun.'),el('p','',daftar),tombol('Perbarui daftar',layarBareng,'sepi'),
+  ...(umum?[tombol('Sembunyikan aku',()=>{tinggalkanRuang();layarBareng()},'sepi')]:[tombol('Masuk ruang umum',()=>{masukRuang(UMUM);layarBareng()})]),el('p','','Mau main berdua saja? Buat ruang sendiri dan bagikan kodenya ke teman yang kamu kenal.'),
   tombol('Buat ruang baru',()=>{masukRuang(kodeAcak());layarBareng()}),i,ket,tombol('Gabung',()=>{const k=i.value.trim().toUpperCase();if(!/^[BCDFGHJKLMNPQRSTVWXZ]{5}$/.test(k))return ket.textContent='Kode ruang terdiri dari 5 huruf.';masukRuang(k);layarBareng()},'sepi'),tombol('Tutup',tutupBicara,'sepi'))}
+// Saat game ditutup, jejak di ruang dihapus supaya tidak tertinggal di peta teman.
+addEventListener('pagehide',()=>{if(ruang&&akun?.token)fetch(`${SERVER.db}/ruang/${ruang.kode}/${akun.uid}.json?auth=${akun.token}${SERVER.ns?'&ns='+SERVER.ns:''}`,{method:'DELETE',keepalive:true}).catch(()=>{})});
 if(ADA_SERVER){setInterval(siarkan,700);setInterval(sinkron,15000)}
 
 /* ================= Suara ================= */
@@ -1447,8 +1461,6 @@ function suasanaHD(){
   isi(q.createRadialGradient(W/2,H*.46,H*.3,W/2,H*.46,H*.75),[[0,'#14103c00'],[1,'#14103c55']]);q.fillRect(0,0,W,H);lapisCahaya=c}
  cx.drawImage(lapisCahaya,0,0,W,H);
  if(!tenang)for(let i=0;i<18;i++){const x=(acakHD(i,1,2)*W+Math.sin(t*.4+i)*30),y=((acakHD(i,3,4)*H-t*(5+i%4*2))%H+H)%H;cahayaHD(x,y,4+i%3*2,i%2?'#fff2a8':'#d9ffb0')}}
-let kaburAda=false;
-const kaburHD=v=>{if(v!==kaburAda){kaburAda=v;$('kabur').hidden=!v}};
 let latarHD=null;
 const HD_LATAR={
  hutan:{langit:['#9fd8ee','#fdf0c4'],tanah:['#a5da64','#4f9c48'],jejer:['pohon0','pohon1','pohon2']},
@@ -1517,7 +1529,7 @@ function masuk(nama,x,y){
  isiMusuh();lukisDasar();cam.x=S.x;cam.y=S.y;kebal=1.5;perbarui()}
 function isiMusuh(){musuh=P.ak.filter(a=>a.j==='musuh'&&!S.ambil[a.kunci]).map(a=>({a,id:a.id,d:MUSUH[a.id],x:a.rx,y:a.ry,t:Math.random()*6,vx:0,vy:0,g:0}))}
 function lukisDasar(){
- const s=Math.min(1.5,Math.sqrt(6e6/(P.w*P.h*U*U)));dasar=document.createElement('canvas');dasar.width=P.w*U*s;dasar.height=P.h*U*s;dasar.s=s;const g=dasar.getContext('2d');g.scale(s,s);
+ const s=Math.min(1.5,Math.sqrt(6e6/(P.w*P.h*U*U)),4096/(Math.max(P.w,P.h)*U));dasar=document.createElement('canvas');dasar.width=P.w*U*s;dasar.height=P.h*U*s;dasar.s=s;const g=dasar.getContext('2d');g.scale(s,s);
  const acakTitik=(x,y,n)=>((x*73856093^y*19349663^n*83492791)>>>0)%1000/1000;
  if(hd())lukisLantai(g,s);else for(let y=0;y<P.h;y++)for(let x=0;x<P.w;x++){const c=P.b[y][x],X=x*U,Y=y*U,h=P.nama==='hutan';
   if(P.nama==='niaga'){kotak(g,X,Y,U+1,U+1,0,'=_DN'.includes(c)?'#e9cf95':(x+y)%2?'#c9b7a6':'#c1ae9c');g.fillStyle='#00000014';for(let i=0;i<2;i++)g.fillRect(X,Y+i*24,U+1,2);g.fillRect(X+(y%2?12:36),Y,2,24);g.fillRect(X+(y%2?36:12),Y+24,2,24)}
@@ -1897,7 +1909,7 @@ function perbarui(){
 function teksKanvas(s,x,y,u,w){cx.font=`700 ${u}px "Baloo 2",sans-serif`;cx.textAlign='center';cx.lineWidth=u/4.5;cx.lineJoin='round';cx.strokeStyle='#1d1436';cx.strokeText(s,x,y);cx.fillStyle=w;cx.fillText(s,x,y)}
 function gambar(){
  cx.setTransform(dpr,0,0,dpr,0,0);
- if(mode==='laga'&&L){kaburHD(false);return gambarLaga()}
+ if(mode==='laga'&&L){return gambarLaga()}
  const sg=zoom*U;let kx=cam.x*sg-W/2,ky=cam.y*sg-H*(mode==='segel'?.22:mode==='bicara'?.36:.46);
  const Mw=P.w*sg,Mh=P.h*sg;kx=Mw<W?(Mw-W)/2:Math.max(0,Math.min(Mw-W,kx));ky=Math.max(-150,Math.min(Mh-H*.6,ky));
  if(guncang>0&&!tenang){kx+=Math.sin(t*70)*guncang*14;ky+=Math.cos(t*60)*guncang*10}
@@ -1948,7 +1960,7 @@ function gambar(){
  for(const p of partikel)bulat(cx,p.x*U,p.y*U,5*p.u+1,p.w);
  for(const p of angka)teksKanvas(p.s,p.x*U,p.y*U-(1-p.u)*26,p.s==='!'?34:17,p.w);
  cx.restore();
- if(hd())suasanaHD();kaburHD(hd());
+ if(hd())suasanaHD();
  if(P.nama==='pustaka'&&!S.menang){const g=cx.createRadialGradient(W/2,H*.45,Math.min(W,H)*.3,W/2,H*.45,Math.max(W,H)*.72);g.addColorStop(0,'#1d143600');g.addColorStop(1,'#1d1436a8');cx.fillStyle=g;cx.fillRect(0,0,W,H)}
  if(mini&&mode==='jelajah'){const m=mini.getContext('2d');m.putImageData(mini.dasar,0,0);m.fillStyle='#fff';m.fillRect(S.x*4-4,S.y*4-4,9,9);m.fillStyle='#d9402f';m.fillRect(S.x*4-2,S.y*4-2,5,5)}}
 function gambarLaga(){
@@ -1985,7 +1997,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){jedakan();
 function mulaiMain(){
  tutupBicara();masuk(S.peta,S.x,S.y);
  if(!S.tokoh&&!adaSimpanan)kata('Kabut menyerbu kota',['Suatu pagi, kabut tebal menyerbu Kota Cerdas Ceria. Semua orang jadi bingung dan asal menebak.','Kabut hanya bisa diusir dengan berpikir. Kota butuh seorang pahlawan!']).then(()=>pilihTokoh(()=>{tutupBicara();kata(namaku(),['Latihan dulu: kalahkan 1 monster di hutan ini. Ikuti panah kuning.','Geser jempol kiri untuk berjalan. Tombol kanan untuk menebas, membuka peti, dan berbicara.'])}));
- else lanjutkanLaga();simpan()}
+ else lanjutkanLaga();if(akun&&!ruang)masukRuang(UMUM);simpan()}
 let sudahMulai=false;
 $('main').onclick=async()=>{
  if(sudahMulai)return;sudahMulai=true;
@@ -1996,13 +2008,16 @@ $('main').onclick=async()=>{
 // Pertarungan dan soal yang belum dijawab tidak hilang saat permainan ditutup.
 function lanjutkanLaga(){
  if(!S.laga)return;const e=musuh.find(m=>m.a.kunci===S.laga.k);if(e)mulaiLaga(e,false,S.laga);else S.laga=null}
-if(adaSimpanan||akun)$('main').textContent='Lanjutkan petualangan';
+$('main').textContent=adaSimpanan||akun?'Lanjutkan petualangan':'Mulai bertualang';$('main').disabled=false;
 if(ADA_SERVER)$('ketjudul').dataset.server='1';
 $('ketjudul').textContent=akun?`Masuk sebagai ${akun.nama}.`:ADA_SERVER?'Buat akun nama samaran atau main tanpa akun.':bisaSimpan?'Kemajuan disimpan di HP ini saja.':'Peramban ini tidak menyimpan kemajuan.';
 
 /* ================= Jalan ================= */
 ukur();masuk(S.peta,S.x,S.y);kebal=0;
-let akhir=0,otomatis=true;function bingkai(n){const dt=Math.min(.05,(n-akhir)/1000||0);akhir=n;if(otomatis&&!dijeda)langkah(dt);if(mode==='laga'&&otomatis&&!dijeda)S.main+=dt*($('isi').querySelector('.pil')?0:1);gambar();requestAnimationFrame(bingkai)}requestAnimationFrame(bingkai);
+let akhir=0,otomatis=true;function bingkai(n){const dt=Math.min(.05,(n-akhir)/1000||0);akhir=n;requestAnimationFrame(bingkai);if(otomatis&&!dijeda)langkah(dt);if(mode==='laga'&&otomatis&&!dijeda)S.main+=dt*($('isi').querySelector('.pil')?0:1);if(cv.clientWidth!==W||cv.clientHeight!==H)ukur();gambar()}requestAnimationFrame(bingkai);
+// Sebagian HP membuang isi kanvas saat game ditinggal, lalu layarnya hitam.
+function pulihkan(){if(!P)return;latarHD=null;lapisCahaya=null;for(const k in stempel)delete stempel[k];for(const k in stempelCahaya)delete stempelCahaya[k];lukisDasar();ukur()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pulihkan()});addEventListener('pageshow',e=>{if(e.persisted)pulihkan()});cv.addEventListener('contextrestored',pulihkan);
 setInterval(()=>{if(mode==='jelajah')simpan()},5000);
 // Pegangan untuk qa/main-otomatis.mjs.
 window.NN={MUSUH,KELOMPOK,soalBerikut,selesaiSoal,materiBerikut,get S(){return S},get P(){return P},get mode(){return mode},get musuh(){return musuh},PETA,SEMUA,joy,lewat,dekat,aksi,langkah,masuk,perbarui,misi,cepat(){laju=0;otomatis=false},normal(){laju=1;otomatis=true}};
