@@ -757,12 +757,15 @@ body.laga #catatan{display:none}
 <script>
 // Kalau ada galat, tampilkan di layar, jangan dibiarkan gelap.
 addEventListener('error',e=>{if(!e.message)return;const diJudul=!document.getElementById('judul').hidden,k=document.getElementById(diJudul?'ketjudul':'kabar');k.textContent='Ada masalah: '+e.message+'. Muat ulang halaman.';if(!diJudul)k.classList.add('ada')});
+// iOS di bawah 16 belum punya AbortSignal.timeout; tanpa ini akun dan main bareng gagal.
+if(window.AbortSignal&&!AbortSignal.timeout)AbortSignal.timeout=ms=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal};
 // HP lama belum punya roundRect; tanpa ini dunia permainan tidak tergambar sama sekali.
 if(window.CanvasRenderingContext2D&&!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.max(0,Math.min(+[r].flat()[0]||0,w/2,h/2));this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this};
 </script>
 <script src="gambar.js"></script>
 <script>
-{
+// Harus fungsi, bukan blok { }: Safari iOS lama kehilangan variabel let di dalam fungsi yang ditulis di blok (WebKit 227281).
+(()=>{
 'use strict';
 const $=id=>document.getElementById(id);
 const PANJANG=JSON.parse($('soal').textContent), SINGKAT=JSON.parse($('soal-singkat').textContent);
@@ -2021,7 +2024,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)pulihkan()
 setInterval(()=>{if(mode==='jelajah')simpan()},5000);
 // Pegangan untuk qa/main-otomatis.mjs.
 window.NN={MUSUH,KELOMPOK,soalBerikut,selesaiSoal,materiBerikut,get S(){return S},get P(){return P},get mode(){return mode},get musuh(){return musuh},PETA,SEMUA,joy,lewat,dekat,aksi,langkah,masuk,perbarui,misi,cepat(){laju=0;otomatis=false},normal(){laju=1;otomatis=true}};
-}
+})();
 </script>
 </body>
 </html>
