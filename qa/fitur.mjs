@@ -104,12 +104,12 @@ cek(!salah.length, 'jurus sesuai mata pelajaran wilayah ' + salah.join(' '));
 cek(await p.evaluate(() => window.NN.PETA.hutan.ak.some(a => a.j === 'npc' && a.id === 'tika')), 'Tika ada di hutan');
 // Tombol layar dan tombol tutup di pojok popup.
 await p.click('#tutupx'); await p.evaluate(() => window.NN.masuk('hutan'));
-for (const [id, judul] of [['#bajub', 'Lemari Baju'], ['#bukub', 'Buku Kompetensi']]) {
-  await p.click(id); const ada = await p.locator('#bicaraisi h2', { hasText: judul }).isVisible(); await p.click('#tutupx');
-  cek(ada && await p.locator('#bicara').isHidden(), `${judul} dibuka dari layar dan ditutup dengan ✕`);
+for (const [nama, judul] of [['Lemari Baju', 'Lemari Baju'], ['Buku Kompetensi', 'Buku Kompetensi']]) {
+  await p.click('#tas'); await klik(nama); const ada = await p.locator('#bicaraisi h2', { hasText: judul }).isVisible(); await p.click('#tutupx');
+  cek(ada && await p.locator('#bicara').isHidden(), `${judul} dibuka dari Tas dan ditutup dengan ✕`);
 }
 await p.click('#jedab'); await p.click('#jedax'); cek(await p.locator('#jeda').isHidden(), 'layar jeda ditutup dengan ✕');
-cek(/Catatan uji: \d+% main/.test(await p.locator('#catatan').textContent()), 'catatan uji tampil di layar');
+await p.click('#tas'); cek(/Catatan uji: \d+% waktu bermain/.test(await p.locator('#bicaraisi').textContent()), 'catatan uji tampil di Tas'); await p.click('#tutupx');
 // Info kompetensi muncul setiap kali masuk wilayah.
 for (let i = 0; i < 2; i++) {
   await p.evaluate(() => { window.NN.masuk('hutan', 15.5, 5.5); window.NN.misi('pustaka'); });
