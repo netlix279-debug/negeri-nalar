@@ -24,10 +24,6 @@ button.sepi{background:#e8def5}
 
 #hud{position:absolute;top:0;left:0;right:0;padding:calc(8px + var(--atas)) calc(10px + var(--kanan)) 0 calc(10px + var(--kiri));display:flex;gap:10px;align-items:flex-start;pointer-events:none}
 .stat{background:#1d1436d9;border-radius:14px;padding:6px 12px 8px;width:172px}
-#catatan{display:block;font-size:11px;line-height:1.3;margin-top:4px;opacity:.85}
-#hud .kanan>.bawah{align-items:flex-start}
-.menu{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-body.laga #hud .menu{display:none}
 .stat .atas{display:flex;justify-content:space-between;font-size:14px;line-height:1.3}
 .bar{height:10px;border-radius:5px;background:#ffffff2b;overflow:hidden;margin-top:3px}
 .bar i{display:block;height:100%;background:#ff5d4a;border-radius:5px;transition:width .25s}
@@ -43,7 +39,7 @@ body.laga #hud .menu{display:none}
 #tutupx{position:sticky;top:0;float:right;z-index:2}
 #bicaraisi>:first-child{padding-right:52px}
 #jeda #jedax{position:absolute;min-width:44px;top:calc(12px + var(--atas));right:calc(12px + var(--kanan))}
-#tujuan{white-space:pre-line;position:absolute;left:calc(10px + var(--kiri));top:calc(106px + var(--atas));max-width:min(calc(100vw - 230px),340px);background:#1d1436d9;border-left:0;border-radius:12px;padding:6px 12px;font-size:14px;line-height:1.35;pointer-events:none}
+#tujuan{white-space:pre-line;position:absolute;left:calc(10px + var(--kiri));top:calc(76px + var(--atas));max-width:min(calc(100vw - 230px),340px);background:#1d1436d9;border-left:0;border-radius:12px;padding:6px 12px;font-size:14px;line-height:1.35;pointer-events:none}
 #kabar{position:absolute;left:50%;top:32%;transform:translateX(-50%);background:var(--kuning);color:var(--tinta);border-radius:14px;padding:8px 18px;text-align:center;width:max-content;max-width:86vw;pointer-events:none;opacity:0;transition:opacity .2s}
 #kabar.ada{opacity:1}
 
@@ -68,6 +64,9 @@ body.laga #hud .menu{display:none}
 .pil button.ok{background:#d6f3df;border-color:var(--hijau)}.pil button.no{background:#fbdfda;border-color:var(--merah)}
 .umpan{border-radius:12px;padding:10px 14px;background:#fff1c4}
 .ucap{background:var(--ungu);color:#fff;border-radius:12px;padding:8px 14px;font-size:15px}
+#panel{max-height:calc(100% - 64px - var(--atas))}
+#geser{position:sticky;bottom:0;height:0;pointer-events:none}
+#geser span{position:absolute;bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--ungu);color:#fff;border-radius:999px;padding:5px 14px;font-size:14px;box-shadow:0 3px 10px #0006}
 .jurus{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .jurus button{color:#fff;min-height:62px;text-align:left;padding:8px 12px}
 .jurus small{display:block;font:600 13px/1.25 Nunito,sans-serif}
@@ -102,13 +101,12 @@ body.laga #hud .menu{display:none}
  #panel .dlm{gap:7px}#panel .teks{font-size:15px;line-height:1.4;padding:7px 12px}#panel .soal{font-size:17px}
  #panel .pil{gap:6px}#panel .pil button{min-height:40px;font-size:15px;padding:6px 12px}
  #bicara{left:max(6px,calc(50% - 340px));right:max(6px,calc(50% - 340px));max-height:calc(100% - 8px)}
- .menu{flex-direction:row}#peta{max-height:84px;width:auto;height:auto}
+ #peta{max-height:84px;width:auto;height:auto}
  #pesan{right:calc(128px + var(--kanan));bottom:calc(100px + var(--bawah))}
  body.laga #hud{right:58%}body.laga #hud .koin{display:none}
- #tujuan{max-width:36vw;top:calc(100px + var(--atas));font-size:13px}#judul h1{font-size:46px}
+ #tujuan{max-width:36vw;top:calc(70px + var(--atas));font-size:13px}#judul h1{font-size:46px}
 }
 @media(max-width:400px){.stat{width:146px}#hud{gap:6px}#hud .kanan>div{gap:6px}#hud button{padding:6px 10px}.koin{padding:6px 8px}}
-body.laga #catatan{display:none}
 </style>
 </head>
 <body>
@@ -118,11 +116,11 @@ body.laga #catatan{display:none}
  <button id="pesan">Pesan</button><button id="lari">Lari</button><button id="aksi">Tebas</button>
 </div>
 <div id="hud" hidden>
- <div class="stat"><div class="atas"><b id="lv"></b><span id="hpteks"></span></div><div class="bar"><i id="hpbar"></i></div><div class="bar xp"><i id="xpbar"></i></div><small id="catatan"></small></div>
- <div class="kanan"><div><span class="koin angka" id="koin"></span><button id="jedab">Jeda</button><button id="tas">Tas</button></div><div class="bawah"><div class="menu"><button id="bukub">Kompetensi</button><button id="bajub">Baju</button></div><canvas id="peta" aria-hidden="true"></canvas></div></div>
+ <div class="stat"><div class="atas"><b id="lv"></b><span id="hpteks"></span></div><div class="bar"><i id="hpbar"></i></div><div class="bar xp"><i id="xpbar"></i></div></div>
+ <div class="kanan"><div><span class="koin angka" id="koin"></span><button id="jedab">Jeda</button><button id="tas">Tas</button></div><canvas id="peta" aria-hidden="true"></canvas></div>
 </div>
 <div id="tujuan" hidden></div>
-<div id="laga" hidden><div id="musuhbar"></div><div class="kotak" id="panel"><div class="dlm" id="isi"></div></div></div>
+<div id="laga" hidden><div id="musuhbar"></div><div class="kotak" id="panel"><div class="dlm" id="isi"></div><div id="geser" aria-hidden="true" hidden><span>▼ Geser ke bawah</span></div></div></div>
 <div class="kotak" id="bicara" hidden><button id="tutupx" aria-label="Tutup jendela">✕</button><div class="dlm" id="bicaraisi"></div></div>
 <div id="jeda" hidden></div>
 <div id="kabar" role="status"></div>
@@ -1715,9 +1713,9 @@ async function tanya(s,atasan=[]){
   const anak=[...kepala,el('div','soal',judul),d];
   if(bantu){const kot=el('div','umpan');kot.hidden=true;const b=tombol('Petunjuk',()=>{kot.hidden=false;kot.append(el('p','',petunjuk[pakaiPetunjuk++]));if(pakaiPetunjuk>=petunjuk.length)b.disabled=true;else b.textContent='Petunjuk lagi';kot.scrollIntoView({block:'nearest'})},'sepi');anak.push(kot,b)}
   isi.replaceChildren(...anak);$('panel').scrollTop=0});
- const lanjut=(...x)=>new Promise(r=>{const b=tombol('Lanjut',r);if(laju){b.disabled=true;setTimeout(()=>b.disabled=false,2500*laju)}isi.replaceChildren(...x,b);$('panel').scrollTop=0});
+ const lanjut=(...x)=>new Promise(r=>{const b=tombol('Lanjut',r);if(laju){b.disabled=true;setTimeout(()=>b.disabled=false,2500*laju)}isi.querySelectorAll(':scope>button').forEach(z=>z.remove());isi.append(...x,b);$('panel').scrollTop=$('panel').scrollHeight});
  const o=await pilih(s.soal,s.jawaban,true);await tunda(260);let h;
- if(!o.k){bunyi.salah();await lanjut(el('h3','','Belum tepat'),el('p','',`Pilihanmu: ${o.t}`),el('div','umpan',o.n));h={benar:false,alasan:false}}
+ if(!o.k){bunyi.salah();await lanjut(el('h3','','Belum tepat'),el('div','umpan',o.n));h={benar:false,alasan:false}}
  else{bunyi.koin();const kunci=s.alasan.find(x=>x.k),lain=acak(s.alasan.filter(x=>!x.k))[0];
   const a=await pilih(`Tepat! Kenapa "${o.t.replace(/^"|"$/g,'')}"?`,[kunci,lain],false);await tunda(260);
   if(!a.k)await lanjut(el('h3','','Jawabanmu tepat, alasannya belum'),el('div','umpan',a.n),el('p','',`Alasan yang lebih kuat: ${kunci.t}`));
@@ -1728,6 +1726,9 @@ async function tanya(s,atasan=[]){
  else if(!S.ingatan.includes(s.id))S.ingatan.push(s.id);
  S.soal+=(performance.now()-mulai-(lamaJeda-jedaAwal))/1000;return h}
 
+/* Tanda geser muncul selama masih ada isi panel di bawah layar. */
+function cekGeser(){const k=$('panel');$('geser').hidden=k.scrollHeight-k.scrollTop-k.clientHeight<12}
+$('panel').addEventListener('scroll',cekGeser);new MutationObserver(cekGeser).observe($('isi'),{childList:true,subtree:true});if(window.ResizeObserver)new ResizeObserver(cekGeser).observe($('panel'));
 /* ================= Segel: soal sebagai pembuka jalan ================= */
 async function bukaSegel(a){
  const id=P.soalSegel[P.segel.indexOf(a.ty)],niaga=P.nama==='niaga',alam=P.nama==='alam',taman=P.nama==='taman',nusa=P.nama==='nusa';
@@ -1904,9 +1905,7 @@ async function akhirCerita(){if(!sisaWilayah().length)await kata('Kabut hilang!'
 function misi(n){const baru=!S.kenal['misi-'+n]&&!DENAH[n].selesai();S.kenal['misi-'+n]=1;
  kata(NAMA_WILAYAH[n],['Yang dilatih di sini:\n'+daftarMateri(KELOMPOK[DENAH[n].set]),...(baru?[langkahMisi(n)[0]]:[])])}
 const kabarHutan=()=>kabar('Hutan Angka. Dilatih: '+daftarMateri(KELOMPOK.hutan).slice(2),3000);
-function catatanUji(){const tot=S.main+S.soal||1;$('catatan').textContent=`Catatan uji: ${Math.round(S.main/tot*100)}% main, ${Math.round(S.soal/tot*100)}% soal, ${Math.max(1,Math.round(tot/60))} mnt`}
 function perbarui(){
- catatanUji();
  $('lv').textContent='Level '+S.lv;$('hpteks').textContent=`${S.hp}/${hpMaks()} HP`;$('hpbar').style.width=S.hp/hpMaks()*100+'%';
  const a=XP[S.lv-1],b=XP[S.lv]??a+1;$('xpbar').style.width=Math.min(100,(S.xp-a)/(b-a)*100)+'%';$('koin').textContent=S.koin;pandu=null;$('tujuan').textContent=tujuan()}
 function teksKanvas(s,x,y,u,w){cx.font=`700 ${u}px "Baloo 2",sans-serif`;cx.textAlign='center';cx.lineWidth=u/4.5;cx.lineJoin='round';cx.strokeStyle='#1d1436';cx.strokeText(s,x,y);cx.fillStyle=w;cx.fillText(s,x,y)}
@@ -1990,7 +1989,7 @@ function joyLepas(){jid=null;joy.x=joy.y=0;knop.style.transform='';alas.style.cs
 stik.addEventListener('pointerdown',e=>{if(jid!==null)return;jid=e.pointerId;try{stik.setPointerCapture(jid)}catch{}const r=stik.getBoundingClientRect();jx=Math.max(70,Math.min(r.width-40,e.clientX-r.left))+r.left;jy=Math.max(60,Math.min(r.height-70,e.clientY-r.top))+r.top;alas.style.cssText=`left:${jx-r.left-62}px;top:${jy-r.top-62}px;bottom:auto`;gerak(e)});
 function gerak(e){if(e.pointerId!==jid)return;let x=(e.clientX-jx)/46,y=(e.clientY-jy)/46;const m=Math.hypot(x,y);if(m>1){x/=m;y/=m}joy.x=x;joy.y=y;knop.style.transform=`translate(${x*40}px,${y*40}px)`}
 stik.addEventListener('pointermove',gerak);for(const n of ['pointerup','pointercancel','lostpointercapture'])stik.addEventListener(n,e=>{if(e.pointerId===jid)joyLepas()});
-$('tutupx').onclick=()=>tutupX();$('bajub').onclick=()=>{if(mode==='jelajah')lemari()};$('bukub').onclick=()=>{if(mode==='jelajah')bukuKompetensi()};setInterval(catatanUji,5000);$('pesan').onclick=pilihPesan;$('jedab').onclick=jedakan;
+$('tutupx').onclick=()=>tutupX();$('pesan').onclick=pilihPesan;$('jedab').onclick=jedakan;
 $('aksi').addEventListener('pointerdown',e=>{e.preventDefault();aksi()});$('lari').addEventListener('pointerdown',e=>{e.preventDefault();lari()});$('tas').onclick=tas;
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;if(e.key==='Escape'||e.key==='p')return dijeda?teruskan():jedakan();if(dijeda)return;kibar[e.key.length===1?e.key.toLowerCase():e.key]=true;if(mode!=='jelajah'||e.repeat)return;if(e.key===' '||e.key==='Enter'){e.preventDefault();aksi()}if(e.key==='Shift')lari();if(e.key==='i')tas()});
 addEventListener('keyup',e=>{delete kibar[e.key.length===1?e.key.toLowerCase():e.key]});
