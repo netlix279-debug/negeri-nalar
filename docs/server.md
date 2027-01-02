@@ -27,7 +27,7 @@ Jawaban Balai Cermin tidak dikirim. Pemain bisa menghapus akunnya dari Tas.
 
 ## Batas
 
-- Main bareng: teman satu ruang saling terlihat di peta dan mengirim pesan siap pilih. Pertarungan masih sendiri-sendiri.
+- Main bareng: pemain berakun otomatis masuk ruang umum (`KCCCR`) dan saling terlihat di wilayah yang sama, dengan nama samaran dan pesan siap pilih. Bisa bersembunyi atau membuat ruang sendiri berkode. Pertarungan masih sendiri-sendiri.
 - Paket gratis: 100 sambungan bersamaan, 1 GB simpanan, 10 GB unduhan per bulan.
 - PIN 6 angka cukup untuk permainan, bukan untuk menyimpan hal rahasia. Yang lupa nama atau PIN tidak bisa dipulihkan.
 - Di HP bersama, ketuk **Keluar dari akun** setelah bermain.
